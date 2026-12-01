@@ -54,6 +54,8 @@ const localizedUi = {
         firstTime: "hace 30 s",
         secondTime: "hace 8 s",
         thirdTime: "ahora",
+        secondsAgo: "hace {n} s",
+        minutesAgo: "hace {n} min",
         bikeSearch: "Bici eléctrica",
         headphonesSearch: "Cascos Sony",
         scooterSearch: "Moto 125",
@@ -66,6 +68,8 @@ const localizedUi = {
         firstTime: "30s ago",
         secondTime: "8s ago",
         thirdTime: "now",
+        secondsAgo: "{n}s ago",
+        minutesAgo: "{n} min ago",
         bikeSearch: "E-bike",
         headphonesSearch: "Sony headphones",
         scooterSearch: "125cc scooter",
@@ -78,6 +82,8 @@ const localizedUi = {
         firstTime: "il y a 30 s",
         secondTime: "il y a 8 s",
         thirdTime: "maintenant",
+        secondsAgo: "il y a {n} s",
+        minutesAgo: "il y a {n} min",
         bikeSearch: "Vélo élec",
         headphonesSearch: "Casque Sony",
         scooterSearch: "Scooter 125",
@@ -90,6 +96,8 @@ const localizedUi = {
         firstTime: "30 s fa",
         secondTime: "8 s fa",
         thirdTime: "ora",
+        secondsAgo: "{n} s fa",
+        minutesAgo: "{n} min fa",
         bikeSearch: "Bici elettrica",
         headphonesSearch: "Cuffie Sony",
         scooterSearch: "Scooter 125",
@@ -102,6 +110,8 @@ const localizedUi = {
         firstTime: "30 s temu",
         secondTime: "8 s temu",
         thirdTime: "teraz",
+        secondsAgo: "{n} s temu",
+        minutesAgo: "{n} min temu",
         bikeSearch: "E-rower",
         headphonesSearch: "Słuchawki",
         scooterSearch: "Skuter 125",
@@ -174,6 +184,12 @@ const heroNotifications = isAd
 // Mobile ad landing: the phone mockup sits below the fold, so a single
 // notification card above the CTA slowly cycles through categories.
 const priceFormatter = new Intl.NumberFormat(lang, { maximumFractionDigits: 0 });
+const liveUi = {
+    lang,
+    now: localizedUi.thirdTime,
+    secondsAgo: localizedUi.secondsAgo,
+    minutesAgo: localizedUi.minutesAgo,
+};
 const tickerNotifications = [
     { platform: "Vinted", title: localizedUi.headphonesSearch, price: 40, image: HeadphonesListingImage },
     { platform: "Wallapop", title: localizedUi.bikeSearch, price: 750, image: EbikeListingImage },
@@ -269,48 +285,27 @@ const seoSolutionLinks = solutionPages.slice(0, 3).map((page) => ({
                 {hero.description}
             </p>
             {isAd && (
-                <div class="relative h-16 lg:hidden" aria-hidden="true">
+                <div class="hero-ticker relative h-16 lg:hidden" aria-hidden="true">
                     {tickerNotifications.map((notification, index) => (
-                        <div class:list={["hero-ticker-item absolute inset-0 flex items-center gap-3 rounded-2xl border border-white/10 bg-white/[0.06] px-3 backdrop-blur-xl", index === 0 && "is-active"]}>
+                        <a tabindex="-1" class:list={["hero-ticker-item absolute inset-0 flex items-center gap-3 rounded-2xl border border-white/10 bg-white/[0.06] px-3 backdrop-blur-xl", index === 0 && "is-active"]}>
                             <div class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#0C1014] ring-1 ring-white/10">
                                 <img src="/favicon-d.svg" alt="" class="h-4 w-4 object-contain" />
                             </div>
                             <div class="min-w-0 flex-1">
                                 <div class="flex items-center justify-between gap-2 text-[11px]">
                                     <p class="truncate font-semibold text-white/70">
-                                        Vallax · <span class="text-white/50">{notification.platform}</span>
+                                        Vallax · <span class="text-white/50" data-live-platform>{notification.platform}</span>
                                     </p>
                                     <p class="shrink-0 text-white/45">{localizedUi.thirdTime}</p>
                                 </div>
-                                <p class="truncate text-sm font-semibold text-white">
-                                    {notification.title}
-                                    <span class="font-medium text-white/60"> · {priceFormatter.format(notification.price)} €</span>
+                                <p class="flex min-w-0 text-sm font-semibold text-white">
+                                    <span class="truncate" data-live-title>{notification.title}</span>
+                                    <span class="shrink-0 whitespace-pre font-medium text-white/60"> · <span data-live-price>{priceFormatter.format(notification.price)} €</span></span>
                                 </p>
                             </div>
-                            <img src={notification.image.src} alt="" class="h-10 w-10 shrink-0 rounded-lg object-cover" />
-                        </div>
+                            <img src={notification.image.src} alt="" referrerpolicy="no-referrer" class="h-10 w-10 shrink-0 rounded-lg object-cover" data-live-image />
+                        </a>
                     ))}
-                    <script is:inline>
-                        (() => {
-                            const items = document.querySelectorAll(".hero-ticker-item");
-                            if (items.length < 2 || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-                                return;
-                            }
-
-                            let current = 0;
-                            setInterval(() => {
-                                if (document.hidden) {
-                                    return;
-                                }
-
-                                const leaving = items[current];
-                                leaving.classList.replace("is-active", "is-leaving");
-                                setTimeout(() => leaving.classList.remove("is-leaving"), 600);
-                                current = (current + 1) % items.length;
-                                items[current].classList.add("is-active");
-                            }, 4000);
-                        })();
-                    </script>
                 </div>
             )}
             {isAd && (
@@ -425,7 +420,7 @@ const seoSolutionLinks = solutionPages.slice(0, 3).map((page) => ({
         <div class:list={["relative mt-10 lg:col-span-5 lg:mt-0", isAd && "hidden lg:block"]}>
             <div class="relative flex min-h-[560px] w-full items-center justify-center">
                 <div class="absolute inset-x-[14%] top-[7%] h-[72%] rounded-full bg-primary/10 blur-3xl"></div>
-                <div class="phone-shell relative z-10 w-[76%] max-w-[340px]">
+                <div class="phone-shell relative z-10 w-[88%] max-w-[340px] sm:w-[76%]">
                     <div class="screen-shadow overflow-hidden rounded-[2.8rem] border-[7px] border-[#1C2127] bg-[#0C1014] p-2">
                         <div class="relative aspect-[9/19] overflow-hidden rounded-[2.15rem] bg-[radial-gradient(circle_at_top,#314f8b_0%,#16233f_36%,#0d1320_72%,#091019_100%)]">
                             <div class="absolute left-1/2 top-3 h-7 w-[42%] -translate-x-1/2 rounded-full bg-black/80"></div>
@@ -433,14 +428,14 @@ const seoSolutionLinks = solutionPages.slice(0, 3).map((page) => ({
                             <div class="relative flex h-full flex-col px-5 pb-6 pt-12">
                                 <div class="text-center text-white/80">
                                     <p class="text-sm font-semibold">{localizedUi.lockDate}</p>
-                                    <p class="mt-2 text-7xl font-black tracking-tighter text-white/85">
+                                    <p class="mt-2 text-6xl font-black tracking-tighter text-white/85 md:text-7xl">
                                         9:41
                                     </p>
                                 </div>
 
-                                <div class="notification-stack mt-10">
+                                <div class="notification-stack mt-6 md:mt-10">
                                     {heroNotifications.map((notification) => (
-                                        <div class:list={["notification-card rounded-[1.2rem] border p-2 backdrop-blur-xl md:rounded-[1.45rem] md:p-2.5", notification.stackClass]}>
+                                        <a class:list={["notification-card block rounded-[1.2rem] border p-2 backdrop-blur-xl md:rounded-[1.45rem] md:p-2.5", notification.stackClass]}>
                                             <div class="flex items-start gap-2 md:gap-2.5">
                                                 <div class="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#0C1014] ring-1 ring-white/10 md:h-7 md:w-7">
                                                     <img
@@ -452,35 +447,37 @@ const seoSolutionLinks = solutionPages.slice(0, 3).map((page) => ({
                                                 <div class="min-w-0 flex-1">
                                                     <div class="flex items-center justify-between gap-2">
                                                         <p class="truncate text-[10px] font-semibold text-white/78 md:text-[11px]">
-                                                            Vallax · <span class="text-white/55">{notification.platform}</span>
+                                                            <span class="hidden md:inline">Vallax · </span><span class="text-white/55" data-live-platform>{notification.platform}</span>
                                                         </p>
-                                                        <p class="shrink-0 text-[9px] text-white/50 md:text-[10px]">
+                                                        <p class="shrink-0 text-[9px] text-white/50 md:text-[10px]" data-live-time>
                                                             {notification.time}
                                                         </p>
                                                     </div>
                                                     <div class="mt-0.5 flex items-start gap-2 md:mt-1 md:gap-2.5">
                                                         <div class="min-w-0 flex-1">
-                                                            <p class="truncate text-[12px] font-semibold leading-4 text-white md:text-[13px] md:leading-4.5">
+                                                            <p class="line-clamp-2 min-h-8 text-[12px] font-semibold leading-4 text-white [overflow-wrap:anywhere] md:min-h-9 md:text-[13px] md:leading-4.5" data-live-title>
                                                                 {notification.title}
                                                             </p>
                                                             <p class="flex whitespace-nowrap text-[11px] font-medium leading-3.5 text-white/74 md:mt-0.5 md:text-[12px] md:leading-4">
                                                                 {notification.listing && (
-                                                                    <span class="hidden min-w-0 truncate md:inline">{notification.listing}&nbsp;·&nbsp;</span>
+                                                                    <span class="hidden min-w-0 truncate md:inline" data-live-listing>{notification.listing}&nbsp;·&nbsp;</span>
                                                                 )}
-                                                                <span class="shrink-0">{notification.price} €</span>
+                                                                <span class="shrink-0" data-live-price>{notification.price} €</span>
                                                             </p>
                                                         </div>
                                                         <div class="h-9 w-9 shrink-0 overflow-hidden rounded-[0.7rem] md:h-11 md:w-11 md:rounded-[0.85rem]">
                                                             <img
                                                                 src={notification.image.src}
                                                                 alt={`${notification.alt} en una notificacion de Vallax`}
+                                                                referrerpolicy="no-referrer"
+                                                                data-live-image
                                                                 class="h-full w-full object-cover"
                                                             />
                                                         </div>
                                                     </div>
                                                 </div>
                                             </div>
-                                        </div>
+                                        </a>
                                     ))}
                                 </div>
                             </div>
@@ -490,21 +487,401 @@ const seoSolutionLinks = solutionPages.slice(0, 3).map((page) => ({
             </div>
         </div>
     </div>
-    <script is:inline>
+    <script is:inline define:vars={{ liveUi }}>
         (() => {
+            // Hero notifications are real new listings from a live marketplace feed:
+            // the phone starts empty and each listing slides in as it arrives. The
+            // static cards rendered above only play if the feed doesn't answer in time.
+            const FEED_URL = "wss://api.lurk.insomnis.dev/v1/demo?format=normalized";
+            const PLATFORM_NAMES = {
+                wallapop: "Wallapop",
+                vinted: "Vinted",
+                milanuncios: "Milanuncios",
+                todocoleccion: "Todocoleccion",
+            };
+            const PLATFORM_ORDER = Object.keys(PLATFORM_NAMES);
+            const MAX_CARDS = 3;
+            // Gap between notifications: short while the phone fills up, then steady.
+            const FILL_GAP_MS = 1200;
+            const STEADY_GAP_MS = 4000;
+            const FALLBACK_MS = 5000;
+            // On connect the feed replays a short backlog; anything older than this
+            // (compared to the newest listing seen, so client clock skew doesn't matter)
+            // would not be an honest "now".
+            const MAX_AGE_MS = 120000;
+            // The backlog arrives oldest platform first, so wait for it to finish
+            // before judging what's fresh.
+            const BACKLOG_SETTLE_MS = 500;
+            const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+            const priceFormatter = new Intl.NumberFormat(liveUi.lang, { maximumFractionDigits: 2 });
+
             const phone = document.querySelector(".phone-shell");
-            if (!phone || !("IntersectionObserver" in window)) {
+            const stack = phone?.querySelector(".notification-stack");
+            const ticker = document.querySelector(".hero-ticker");
+            const tickerItems = [...document.querySelectorAll(".hero-ticker-item")];
+            const canGoLive = "IntersectionObserver" in window && "WebSocket" in window;
+
+            if (!canGoLive) {
                 return;
             }
 
-            phone.classList.add("is-waiting");
-            const observer = new IntersectionObserver(([entry]) => {
-                if (entry.isIntersecting) {
-                    phone.classList.remove("is-waiting");
-                    observer.disconnect();
+            let phoneVisible = false;
+            let phoneNear = false;
+            let tickerVisible = false;
+            let introDone = true;
+            let phoneCards = null;
+            let staticCards = [];
+            let cardTemplate = null;
+            let phoneFallbackTimer = null;
+            let tickerFallbackTimer = null;
+            let lastPhonePush = 0;
+            let lastTickerPush = 0;
+
+            if (stack) {
+                cardTemplate = stack.querySelector(".notification-card-third").cloneNode(true);
+                cardTemplate.classList.remove("notification-card-third");
+                staticCards = [...stack.querySelectorAll(".notification-card")];
+                staticCards.forEach((card) => card.remove());
+                stack.classList.add("is-live");
+                phone.classList.add("intro-done");
+                phoneCards = [];
+            }
+
+            // Feed down: play the original intro with the static cards.
+            const playStaticIntro = () => {
+                if (!phoneCards || phoneCards.length) {
+                    return;
                 }
-            }, { threshold: 0.5 });
-            observer.observe(phone);
+                phoneCards = null;
+                introDone = reducedMotion;
+                stack.classList.remove("is-live");
+                phone.classList.remove("intro-done");
+                staticCards.forEach((card) => stack.append(card));
+            };
+
+            if (phone) {
+                new IntersectionObserver(([entry]) => {
+                    phoneVisible = entry.isIntersecting;
+                    if (phoneVisible && !phoneFallbackTimer) {
+                        phoneFallbackTimer = setTimeout(playStaticIntro, FALLBACK_MS);
+                    }
+                    syncFeed();
+                }).observe(phone);
+                new IntersectionObserver(([entry]) => {
+                    phoneNear = entry.isIntersecting;
+                    syncFeed();
+                }, { rootMargin: "600px 0px" }).observe(phone);
+                phone.addEventListener("animationend", (event) => {
+                    if (event.target === phone && event.animationName.startsWith("phone-buzz")) {
+                        introDone = true;
+                        phone.classList.add("intro-done");
+                        phone.classList.remove("is-buzzing");
+                    }
+                });
+            }
+
+            if (ticker && tickerItems.length) {
+                ticker.classList.add("is-pending");
+                new IntersectionObserver(([entry]) => {
+                    tickerVisible = entry.isIntersecting;
+                    if (tickerVisible && !tickerFallbackTimer) {
+                        tickerFallbackTimer = setTimeout(() => ticker.classList.remove("is-pending"), FALLBACK_MS);
+                    }
+                    syncFeed();
+                }).observe(ticker);
+            }
+
+            // Feed: newest listings per platform, consumed round-robin so one busy
+            // marketplace doesn't take over the phone.
+            const queues = new Map(PLATFORM_ORDER.map((platform) => [platform, []]));
+            const seen = new Set();
+            let nextPlatform = 0;
+            let newestSampledAt = 0;
+            let settledAt = 0;
+            let ready = null;
+            let preparing = false;
+
+            const cleanTitle = (title) => {
+                const text = title.replace(/\s+/g, " ").trim();
+                if (/\p{L}/u.test(text) && text === text.toLocaleUpperCase(liveUi.lang)) {
+                    const lower = text.toLocaleLowerCase(liveUi.lang);
+                    return lower.charAt(0).toLocaleUpperCase(liveUi.lang) + lower.slice(1);
+                }
+                return text;
+            };
+
+            const enqueue = (platform, item, sampledAt) => {
+                const queue = queues.get(platform);
+                const image = item.url_photo?.[0];
+                if (!queue || !image || !item.title || !item.url || !(item.price_in_cent > 0)) {
+                    return;
+                }
+                const key = `${platform}:${item.id}`;
+                if (seen.has(key)) {
+                    return;
+                }
+                if (seen.size > 500) {
+                    seen.clear();
+                }
+                seen.add(key);
+                queue.push({
+                    platform: PLATFORM_NAMES[platform],
+                    title: cleanTitle(item.title),
+                    price: `${priceFormatter.format(item.price_in_cent / 100)} €`,
+                    image,
+                    url: item.url,
+                    sampledAt,
+                });
+                if (queue.length > 4) {
+                    queue.shift();
+                }
+                prepareNext();
+            };
+
+            const isStale = (listing) => listing.sampledAt < newestSampledAt - MAX_AGE_MS;
+
+            const takeQueued = () => {
+                for (let offset = 0; offset < PLATFORM_ORDER.length; offset++) {
+                    const index = (nextPlatform + offset) % PLATFORM_ORDER.length;
+                    const queue = queues.get(PLATFORM_ORDER[index]);
+                    while (queue.length && isStale(queue[queue.length - 1])) {
+                        queue.pop();
+                    }
+                    if (queue.length) {
+                        nextPlatform = (index + 1) % PLATFORM_ORDER.length;
+                        return queue.pop();
+                    }
+                }
+                return null;
+            };
+
+            // Preload one listing ahead so its photo is never shown half-loaded.
+            const prepareNext = () => {
+                if (ready || preparing || !settledAt || Date.now() < settledAt) {
+                    return;
+                }
+                const listing = takeQueued();
+                if (!listing) {
+                    return;
+                }
+                preparing = true;
+                const img = new Image();
+                img.referrerPolicy = "no-referrer";
+                img.onload = () => {
+                    preparing = false;
+                    if (isStale(listing)) {
+                        prepareNext();
+                    } else {
+                        ready = listing;
+                        show();
+                    }
+                };
+                img.onerror = () => {
+                    preparing = false;
+                    prepareNext();
+                };
+                img.src = listing.image;
+            };
+
+            const takeReady = () => {
+                const listing = ready && !isStale(ready) ? ready : null;
+                ready = null;
+                prepareNext();
+                return listing;
+            };
+
+            let socket = null;
+            let retryTimer = null;
+            let retries = 0;
+
+            const wantFeed = () => !document.hidden && (phoneNear || tickerVisible);
+
+            const connect = () => {
+                if (socket || retryTimer) {
+                    return;
+                }
+                socket = new WebSocket(FEED_URL);
+                socket.onopen = () => {
+                    retries = 0;
+                    if (!settledAt) {
+                        settledAt = Date.now() + BACKLOG_SETTLE_MS;
+                        setTimeout(prepareNext, BACKLOG_SETTLE_MS);
+                    }
+                };
+                socket.onmessage = (event) => {
+                    try {
+                        const message = JSON.parse(event.data);
+                        const sampledAt = Number(message.sampled_at_ms) || 0;
+                        newestSampledAt = Math.max(newestSampledAt, sampledAt);
+                        for (const item of message.items ?? []) {
+                            enqueue(message.platform, item, sampledAt);
+                        }
+                    } catch {
+                        // Ignore malformed frames.
+                    }
+                };
+                socket.onclose = () => {
+                    socket = null;
+                    if (wantFeed()) {
+                        const delay = Math.min(30000, 1000 * 2 ** retries++);
+                        retryTimer = setTimeout(() => {
+                            retryTimer = null;
+                            syncFeed();
+                        }, delay);
+                    }
+                };
+            };
+
+            const disconnect = () => {
+                clearTimeout(retryTimer);
+                retryTimer = null;
+                if (socket) {
+                    socket.onclose = null;
+                    socket.close();
+                    socket = null;
+                }
+            };
+
+            function syncFeed() {
+                if (wantFeed()) {
+                    connect();
+                } else {
+                    disconnect();
+                }
+            }
+
+            document.addEventListener("visibilitychange", syncFeed);
+
+            // Cards are links to the listing on its marketplace.
+            const fillCard = (card, listing) => {
+                card.querySelector("[data-live-platform]").textContent = listing.platform;
+                card.querySelector("[data-live-title]").textContent = listing.title;
+                card.querySelector("[data-live-listing]")?.remove();
+                card.querySelector("[data-live-price]").textContent = listing.price;
+                const image = card.querySelector("[data-live-image]");
+                image.src = listing.image;
+                image.alt = `${listing.title} en una notificacion de Vallax`;
+                card.href = listing.url;
+                card.target = "_blank";
+                card.rel = "noopener noreferrer nofollow";
+            };
+
+            const relativeTime = (timestamp) => {
+                const seconds = Math.floor((Date.now() - timestamp) / 1000);
+                if (seconds < 3) {
+                    return liveUi.now;
+                }
+                if (seconds < 60) {
+                    return liveUi.secondsAgo.replace("{n}", seconds);
+                }
+                return liveUi.minutesAgo.replace("{n}", Math.floor(seconds / 60));
+            };
+
+            const place = (card, index) => {
+                card.style.transform = `translateY(calc(var(--notification-step) * ${index}))`;
+            };
+
+            // After the static intro played, live listings take over from its final stack.
+            const takeOverStaticCards = () => {
+                const now = Date.now();
+                phoneCards = [
+                    [".notification-card-third", 0],
+                    [".notification-card-second", 8000],
+                    [".notification-card-first", 30000],
+                ].map(([selector, age]) => {
+                    const card = stack.querySelector(selector);
+                    card.dataset.liveTimestamp = String(now - age);
+                    return card;
+                });
+                phoneCards.forEach(place);
+                stack.classList.add("is-live");
+            };
+
+            // Phone: newest notification slides in on top, older ones move down.
+            const pushToPhone = (listing) => {
+                if (!phoneCards) {
+                    takeOverStaticCards();
+                }
+                const card = cardTemplate.cloneNode(true);
+                fillCard(card, listing);
+                card.dataset.liveTimestamp = String(Date.now());
+                card.querySelector("[data-live-time]").textContent = liveUi.now;
+                card.style.opacity = "0";
+                card.style.transform = "translateY(-14px) scale(0.96)";
+                stack.prepend(card);
+                card.getBoundingClientRect();
+                card.style.opacity = "";
+                place(card, 0);
+
+                phoneCards.forEach((existing, index) => place(existing, index + 1));
+                phoneCards.unshift(card);
+                if (phoneCards.length > MAX_CARDS) {
+                    const oldest = phoneCards.pop();
+                    oldest.style.opacity = "0";
+                    oldest.style.pointerEvents = "none";
+                    setTimeout(() => oldest.remove(), reducedMotion ? 0 : 500);
+                }
+
+                if (!reducedMotion) {
+                    phone.classList.remove("is-buzzing");
+                    phone.getBoundingClientRect();
+                    phone.classList.add("is-buzzing");
+                }
+            };
+
+            // Mobile ad ticker: the first live listing replaces the hidden placeholder,
+            // later ones fill the next card in the rotation.
+            let tickerIndex = 0;
+
+            const pushToTicker = (listing) => {
+                if (ticker.classList.contains("is-pending")) {
+                    fillCard(tickerItems[tickerIndex], listing);
+                    ticker.classList.remove("is-pending");
+                    return;
+                }
+                const next = reducedMotion ? tickerItems[tickerIndex] : tickerItems[(tickerIndex + 1) % tickerItems.length];
+                if (listing) {
+                    fillCard(next, listing);
+                }
+                if (reducedMotion) {
+                    return;
+                }
+                const leaving = tickerItems[tickerIndex];
+                leaving.classList.replace("is-active", "is-leaving");
+                setTimeout(() => leaving.classList.remove("is-leaving"), 600);
+                tickerIndex = (tickerIndex + 1) % tickerItems.length;
+                next.classList.add("is-active");
+            };
+
+            function show() {
+                if (document.hidden) {
+                    return;
+                }
+                const now = Date.now();
+                const phoneGap = phoneCards && phoneCards.length < MAX_CARDS ? FILL_GAP_MS : STEADY_GAP_MS;
+                if (stack && phoneVisible && introDone && ready && now - lastPhonePush >= phoneGap) {
+                    lastPhonePush = now;
+                    pushToPhone(takeReady());
+                } else if (tickerItems.length > 1 && tickerVisible) {
+                    const pending = ticker.classList.contains("is-pending");
+                    if ((pending && ready) || (!pending && now - lastTickerPush >= STEADY_GAP_MS)) {
+                        lastTickerPush = now;
+                        pushToTicker(takeReady());
+                    }
+                }
+            }
+
+            setInterval(() => {
+                if (document.hidden) {
+                    return;
+                }
+                if (phoneCards) {
+                    for (const card of phoneCards) {
+                        card.querySelector("[data-live-time]").textContent = relativeTime(Number(card.dataset.liveTimestamp));
+                    }
+                }
+                show();
+            }, 500);
         })();
     </script>
 </section>
@@ -515,6 +892,15 @@ const seoSolutionLinks = solutionPages.slice(0, 3).map((page) => ({
         animation-delay: 600ms;
         transform-origin: center center;
         will-change: transform;
+    }
+
+    /* Once the intro is over, each live notification gives a single short buzz. */
+    .phone-shell.intro-done {
+        animation: none;
+    }
+
+    .phone-shell.is-buzzing {
+        animation: phone-buzz-short 450ms linear 1;
     }
 
     /* The hero script adds .is-waiting until the phone scrolls into view, so the
@@ -534,6 +920,10 @@ const seoSolutionLinks = solutionPages.slice(0, 3).map((page) => ({
             opacity: 1;
         }
 
+        .notification-stack.is-live .notification-card {
+            transition: none;
+        }
+
         .notification-card-first {
             transform: translateY(calc(var(--notification-step) + var(--notification-step)));
         }
@@ -544,6 +934,7 @@ const seoSolutionLinks = solutionPages.slice(0, 3).map((page) => ({
     }
 
     .hero-ticker-item {
+        pointer-events: none;
         opacity: 0;
         transform: translateY(8px);
         transition:
@@ -551,7 +942,12 @@ const seoSolutionLinks = solutionPages.slice(0, 3).map((page) => ({
             transform 600ms ease;
     }
 
+    .hero-ticker.is-pending .hero-ticker-item.is-active {
+        opacity: 0;
+    }
+
     .hero-ticker-item.is-active {
+        pointer-events: auto;
         opacity: 1;
         transform: translateY(0);
     }
@@ -562,18 +958,33 @@ const seoSolutionLinks = solutionPages.slice(0, 3).map((page) => ({
     }
 
     .notification-stack {
-        --notification-step: 94px;
+        --notification-step: 108px;
         position: relative;
-        height: 300px;
+        height: 320px;
+    }
+
+    .notification-card[href]:hover {
+        border-color: rgb(255 255 255 / 0.3);
     }
 
     .notification-card {
+        pointer-events: none;
         position: absolute;
         inset-inline: 0;
         top: 0;
         opacity: 0;
         transform: translateY(0);
         will-change: transform, opacity;
+    }
+
+    /* Live mode: the hero script positions cards inline and animates with transitions. */
+    .notification-stack.is-live .notification-card {
+        pointer-events: auto;
+        animation: none;
+        opacity: 1;
+        transition:
+            transform 500ms cubic-bezier(0.2, 0.9, 0.2, 1),
+            opacity 400ms ease;
     }
 
     .notification-card-first {
@@ -650,6 +1061,37 @@ const seoSolutionLinks = solutionPages.slice(0, 3).map((page) => ({
         100% {
             opacity: 1;
             transform: translateY(0) scale(1);
+        }
+    }
+
+    @keyframes phone-buzz-short {
+        0%,
+        100% {
+            transform: translate3d(0, 0, 0) rotate(0deg);
+        }
+
+        15% {
+            transform: translate3d(-2px, 0, 0) rotate(-0.6deg);
+        }
+
+        30% {
+            transform: translate3d(2px, 0, 0) rotate(0.6deg);
+        }
+
+        45% {
+            transform: translate3d(-2px, 0, 0) rotate(-0.5deg);
+        }
+
+        60% {
+            transform: translate3d(2px, 0, 0) rotate(0.5deg);
+        }
+
+        75% {
+            transform: translate3d(-1px, 0, 0) rotate(-0.3deg);
+        }
+
+        90% {
+            transform: translate3d(1px, 0, 0) rotate(0.2deg);
         }
     }
 
@@ -787,7 +1229,8 @@ const seoSolutionLinks = solutionPages.slice(0, 3).map((page) => ({
         }
 
         .notification-stack {
-            --notification-step: 78px;
+            --notification-step: 90px;
+            height: 270px;
         }
     }
 </style>
