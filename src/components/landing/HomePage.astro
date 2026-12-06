@@ -1668,3 +1668,57 @@ const seoSolutionLinks = solutionPages.slice(0, 3).map((page) => ({
         </Fragment>
     )
 }
+
+{
+    !isAd && (
+        <script is:inline define:vars={{ androidStoreHref, appStoreCountry }}>
+            // Visits tagged with UTM parameters (e.g. the Telegram groups) carry the campaign
+            // to the stores, so installs show up per campaign in Play Console and App Store
+            // Connect. The paid-ads landing (variant "ad") keeps its own fixed links.
+            (() => {
+                const key = "vallax_store_campaign";
+                const params = new URLSearchParams(window.location.search);
+                let campaign = null;
+
+                if (params.get("utm_campaign")) {
+                    campaign = {
+                        source: params.get("utm_source") || "web",
+                        medium: params.get("utm_medium") || "referral",
+                        name: params.get("utm_campaign"),
+                    };
+                    try {
+                        sessionStorage.setItem(key, JSON.stringify(campaign));
+                    } catch {}
+                } else {
+                    try {
+                        campaign = JSON.parse(sessionStorage.getItem(key) || "null");
+                    } catch {}
+                }
+
+                if (!campaign) {
+                    return;
+                }
+
+                const referrer = new URLSearchParams({
+                    utm_source: campaign.source,
+                    utm_medium: campaign.medium,
+                    utm_campaign: campaign.name,
+                }).toString();
+                const androidHref = `${androidStoreHref}&referrer=${encodeURIComponent(referrer)}`;
+
+                // App Store Connect campaign tokens are limited to 40 characters.
+                const ct = `${campaign.source}_${campaign.name}`.slice(0, 40);
+                const iosHref =
+                    `https://apps.apple.com/${appStoreCountry}/app/vallax/id6793169829` +
+                    `?pt=129201372&ct=${encodeURIComponent(ct)}&mt=8`;
+
+                document.querySelectorAll('[data-app-store="android"]').forEach((link) => {
+                    link.href = androidHref;
+                });
+                document.querySelectorAll('[data-app-store="ios"]').forEach((link) => {
+                    link.href = iosHref;
+                });
+            })();
+        </script>
+    )
+}
