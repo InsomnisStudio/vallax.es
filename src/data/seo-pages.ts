@@ -21,100 +21,55 @@ export const seoUi: Record<
         platformHubDescription: string;
         solutionHubTitle: string;
         solutionHubDescription: string;
-        cardCta: string;
-        keyPointsTitle: string;
         relatedTitle: string;
-        homeSectionTitle: string;
-        homeSectionDescription: string;
         platformGroupTitle: string;
         solutionGroupTitle: string;
-        openGroup: string;
     }
 > = {
     es: {
         platformHubTitle: "Alertas por plataforma",
-        platformHubDescription:
-            "Explora como usar Vallax en cada marketplace y que ventajas obtienes en cada uno.",
-        solutionHubTitle: "Vallax segun tu caso de uso",
-        solutionHubDescription:
-            "Elige la forma de usar Vallax que mejor encaja contigo: reventa, coleccionismo o caza de chollos.",
-        cardCta: "Ver mas",
-        keyPointsTitle: "Puntos clave",
-        relatedTitle: "Tambien te puede interesar",
-        homeSectionTitle: "Explora Vallax por plataforma o por objetivo",
-        homeSectionDescription:
-            "Una estructura pensada para atacar busquedas mas concretas y ayudarte a llegar antes al contenido que necesitas.",
+        platformHubDescription: "Cómo te ayuda Vallax en cada app de segunda mano.",
+        solutionHubTitle: "Vallax según lo que buscas",
+        solutionHubDescription: "Para quien revende, para quien colecciona y para quien busca chollos.",
+        relatedTitle: "También te puede interesar",
         platformGroupTitle: "Plataformas",
-        solutionGroupTitle: "Casos de uso",
-        openGroup: "Abrir",
+        solutionGroupTitle: "Para quién es",
     },
     en: {
-        platformHubTitle: "Alerts by marketplace",
-        platformHubDescription:
-            "See how Vallax works on each marketplace and what advantage you get from each one.",
-        solutionHubTitle: "Vallax by use case",
-        solutionHubDescription:
-            "Choose the Vallax setup that fits you best: resale, collecting or bargain hunting.",
-        cardCta: "Learn more",
-        keyPointsTitle: "Key points",
+        platformHubTitle: "Alerts by app",
+        platformHubDescription: "How Vallax helps on each second-hand app.",
+        solutionHubTitle: "Vallax for what you're after",
+        solutionHubDescription: "For resellers, collectors and bargain hunters.",
         relatedTitle: "You may also like",
-        homeSectionTitle: "Explore Vallax by marketplace or goal",
-        homeSectionDescription:
-            "A structure designed to target more specific searches and get users to the right content faster.",
-        platformGroupTitle: "Marketplaces",
-        solutionGroupTitle: "Use cases",
-        openGroup: "Open",
+        platformGroupTitle: "Apps",
+        solutionGroupTitle: "Who it's for",
     },
     fr: {
-        platformHubTitle: "Alertes par plateforme",
-        platformHubDescription:
-            "Decouvrez comment Vallax fonctionne sur chaque marketplace et quels avantages vous obtenez.",
-        solutionHubTitle: "Vallax selon votre usage",
-        solutionHubDescription:
-            "Choisissez l'approche Vallax qui vous convient: revente, collection ou bonnes affaires.",
-        cardCta: "Voir plus",
-        keyPointsTitle: "Points cles",
-        relatedTitle: "A voir aussi",
-        homeSectionTitle: "Explorez Vallax par plateforme ou par objectif",
-        homeSectionDescription:
-            "Une structure pensee pour viser des recherches plus precises et guider plus vite vers le bon contenu.",
-        platformGroupTitle: "Plateformes",
-        solutionGroupTitle: "Cas d'usage",
-        openGroup: "Ouvrir",
+        platformHubTitle: "Alertes par appli",
+        platformHubDescription: "Comment Vallax vous aide sur chaque appli d'occasion.",
+        solutionHubTitle: "Vallax selon ce que vous cherchez",
+        solutionHubDescription: "Pour les revendeurs, les collectionneurs et les chasseurs de bonnes affaires.",
+        relatedTitle: "À voir aussi",
+        platformGroupTitle: "Applis",
+        solutionGroupTitle: "Pour qui",
     },
     it: {
-        platformHubTitle: "Avvisi per piattaforma",
-        platformHubDescription:
-            "Scopri come usare Vallax su ogni marketplace e quali vantaggi offre ciascuno.",
-        solutionHubTitle: "Vallax per caso d'uso",
-        solutionHubDescription:
-            "Scegli l'approccio Vallax piu adatto: rivendita, collezionismo o caccia alle occasioni.",
-        cardCta: "Scopri di piu",
-        keyPointsTitle: "Punti chiave",
-        relatedTitle: "Ti puo interessare anche",
-        homeSectionTitle: "Esplora Vallax per piattaforma o obiettivo",
-        homeSectionDescription:
-            "Una struttura pensata per intercettare ricerche piu specifiche e portare prima al contenuto giusto.",
-        platformGroupTitle: "Piattaforme",
-        solutionGroupTitle: "Casi d'uso",
-        openGroup: "Apri",
+        platformHubTitle: "Avvisi per app",
+        platformHubDescription: "Come ti aiuta Vallax su ogni app di seconda mano.",
+        solutionHubTitle: "Vallax in base a ciò che cerchi",
+        solutionHubDescription: "Per chi rivende, chi colleziona e chi cerca affari.",
+        relatedTitle: "Potrebbe interessarti anche",
+        platformGroupTitle: "App",
+        solutionGroupTitle: "Per chi è",
     },
     pl: {
-        platformHubTitle: "Alerty wedlug platformy",
-        platformHubDescription:
-            "Sprawdz, jak Vallax dziala na kazdej platformie i jakie daje przewagi.",
-        solutionHubTitle: "Vallax wedlug zastosowania",
-        solutionHubDescription:
-            "Wybierz podejscie Vallax dla odsprzedazy, kolekcjonowania lub polowania na okazje.",
-        cardCta: "Zobacz wiecej",
-        keyPointsTitle: "Najwazniejsze punkty",
-        relatedTitle: "Moze Cie zainteresowac",
-        homeSectionTitle: "Poznaj Vallax wedlug platformy lub celu",
-        homeSectionDescription:
-            "Struktura przygotowana pod bardziej konkretne wyszukiwania i szybsze dotarcie do wlasciwej tresci.",
-        platformGroupTitle: "Platformy",
-        solutionGroupTitle: "Zastosowania",
-        openGroup: "Otworz",
+        platformHubTitle: "Alerty według aplikacji",
+        platformHubDescription: "Jak Vallax pomaga w każdej aplikacji z drugiej ręki.",
+        solutionHubTitle: "Vallax według tego, czego szukasz",
+        solutionHubDescription: "Dla odsprzedających, kolekcjonerów i łowców okazji.",
+        relatedTitle: "Może Cię też zainteresować",
+        platformGroupTitle: "Aplikacje",
+        solutionGroupTitle: "Dla kogo",
     },
 };
 
@@ -123,69 +78,69 @@ export const platformPages: SeoDetail[] = [
         slug: "wallapop-alerts",
         locale: {
             es: {
-                title: "Alertas de Wallapop para llegar antes que nadie",
+                title: "Alertas de Wallapop para enterarte antes que nadie",
                 description:
-                    "Configura alertas de Wallapop con Vallax y recibe nuevos anuncios al instante para reaccionar antes que otros compradores.",
+                    "Dile a Vallax qué buscas en Wallapop y te avisamos al móvil en cuanto alguien lo pone a la venta. Sin entrar en la app cada cinco minutos.",
                 intro:
-                    "Wallapop se mueve muy rapido. Vallax te ayuda a detectar nuevos anuncios al momento para que no llegues tarde a los mejores precios.",
+                    "En Wallapop lo que está bien de precio vuela. Con Vallax te llega un aviso en cuanto sale, para que escribas al vendedor antes que los demás.",
                 bullets: [
-                    "Detecta nuevas publicaciones en cuanto aparecen.",
-                    "Filtra por precio, palabras clave y exclusiones.",
-                    "Ideal para tecnologia, consolas, moviles y lotes de reventa.",
+                    "Te avisamos en cuanto se publica el anuncio.",
+                    "Tú pones el precio máximo, la zona y las palabras que no quieres ver.",
+                    "Sirve para todo: bicis, carritos, muebles, consolas, móviles…",
                 ],
-                cta: "Crear alerta de Wallapop",
+                cta: "Crea tu alerta de Wallapop",
             },
             en: {
-                title: "Wallapop alerts to get there first",
+                title: "Wallapop alerts so you hear about it first",
                 description:
-                    "Set up Wallapop alerts with Vallax and receive new listings instantly so you can act before other buyers.",
+                    "Tell Vallax what you're looking for on Wallapop and we'll alert your phone the moment someone lists it. No need to open the app every five minutes.",
                 intro:
-                    "Wallapop moves fast. Vallax helps you detect new listings immediately so you do not miss the best prices.",
+                    "On Wallapop, anything well priced goes fast. With Vallax you get an alert as soon as it's listed, so you can message the seller before anyone else.",
                 bullets: [
-                    "Detect new listings as soon as they go live.",
-                    "Filter by price, keywords and exclusions.",
-                    "Great for tech, consoles, phones and resale bundles.",
+                    "We alert you the moment the listing goes up.",
+                    "You set the maximum price, the area and the words you don't want to see.",
+                    "Works for anything: bikes, strollers, furniture, consoles, phones…",
                 ],
-                cta: "Create Wallapop alert",
+                cta: "Create your Wallapop alert",
             },
             fr: {
-                title: "Alertes Wallapop pour arriver avant tout le monde",
+                title: "Alertes Wallapop pour être le premier informé",
                 description:
-                    "Configurez des alertes Wallapop avec Vallax et recevez les nouvelles annonces instantanement.",
+                    "Dites à Vallax ce que vous cherchez sur Wallapop et on vous prévient sur votre téléphone dès que quelqu'un le met en vente. Sans ouvrir l'appli toutes les cinq minutes.",
                 intro:
-                    "Wallapop va tres vite. Vallax vous aide a detecter les nouvelles annonces au bon moment pour ne pas manquer les meilleurs prix.",
+                    "Sur Wallapop, ce qui est bien placé part vite. Avec Vallax, vous recevez une alerte dès la mise en ligne, pour écrire au vendeur avant les autres.",
                 bullets: [
-                    "Detection immediate des nouvelles annonces.",
-                    "Filtres par prix, mots-cles et exclusions.",
-                    "Utile pour tech, consoles, telephones et lots de revente.",
+                    "On vous prévient dès que l'annonce est publiée.",
+                    "Vous fixez le prix maximum, la zone et les mots que vous ne voulez pas voir.",
+                    "Ça marche pour tout : vélos, poussettes, meubles, consoles, téléphones…",
                 ],
-                cta: "Creer une alerte Wallapop",
+                cta: "Créez votre alerte Wallapop",
             },
             it: {
-                title: "Alert Wallapop per arrivare prima degli altri",
+                title: "Avvisi di Wallapop per saperlo prima di tutti",
                 description:
-                    "Configura alert Wallapop con Vallax e ricevi i nuovi annunci subito.",
+                    "Di' a Vallax cosa cerchi su Wallapop e ti avvisiamo sul telefono appena qualcuno lo mette in vendita. Senza aprire l'app ogni cinque minuti.",
                 intro:
-                    "Wallapop e molto rapido. Vallax ti aiuta a intercettare i nuovi annunci in tempo per non perdere i prezzi migliori.",
+                    "Su Wallapop ciò che ha un buon prezzo vola. Con Vallax ricevi un avviso appena esce, così scrivi al venditore prima degli altri.",
                 bullets: [
-                    "Rilevamento immediato dei nuovi annunci.",
-                    "Filtri per prezzo, parole chiave ed esclusioni.",
-                    "Perfetto per tecnologia, console, telefoni e lotti da rivendita.",
+                    "Ti avvisiamo appena l'annuncio viene pubblicato.",
+                    "Scegli tu il prezzo massimo, la zona e le parole che non vuoi vedere.",
+                    "Va bene per tutto: bici, passeggini, mobili, console, telefoni…",
                 ],
-                cta: "Crea alert Wallapop",
+                cta: "Crea il tuo avviso di Wallapop",
             },
             pl: {
-                title: "Alerty Wallapop, aby byc przed innymi",
+                title: "Alerty Wallapop, żeby dowiedzieć się pierwszy",
                 description:
-                    "Skonfiguruj alerty Wallapop w Vallax i otrzymuj nowe ogloszenia natychmiast po publikacji.",
+                    "Powiedz Vallax, czego szukasz na Wallapop, a powiadomimy Cię na telefon, gdy tylko ktoś to wystawi. Bez otwierania aplikacji co pięć minut.",
                 intro:
-                    "Wallapop dziala bardzo szybko. Vallax pomaga wychwycic nowe ogloszenia od razu, zanim znikna najlepsze ceny.",
+                    "Na Wallapop dobre ceny znikają szybko. Z Vallax dostajesz powiadomienie od razu po publikacji, więc piszesz do sprzedawcy przed innymi.",
                 bullets: [
-                    "Natychmiastowe wykrywanie nowych ogloszen.",
-                    "Filtry ceny, slow kluczowych i wykluczen.",
-                    "Dobre dla elektroniki, konsol, telefonow i zestawow do odsprzedazy.",
+                    "Powiadomimy Cię, gdy tylko ogłoszenie się pojawi.",
+                    "Ty ustalasz maksymalną cenę, okolicę i słowa, których nie chcesz widzieć.",
+                    "Sprawdza się przy wszystkim: rowery, wózki, meble, konsole, telefony…",
                 ],
-                cta: "Utworz alert Wallapop",
+                cta: "Utwórz alert Wallapop",
             },
         },
     },
@@ -193,69 +148,69 @@ export const platformPages: SeoDetail[] = [
         slug: "vinted-alerts",
         locale: {
             es: {
-                title: "Alertas de Vinted para detectar oportunidades antes",
+                title: "Alertas de Vinted para encontrar la prenda que buscas",
                 description:
-                    "Usa Vallax para recibir alertas de Vinted y enterarte antes de nuevas prendas, zapatillas y lotes interesantes.",
+                    "Recibe un aviso al móvil en cuanto aparece en Vinted la ropa, las zapatillas o el bolso que buscas, al precio que quieres pagar.",
                 intro:
-                    "Vinted es clave para moda y coleccionables. Con Vallax puedes reaccionar rapido y filtrar mejor lo que realmente quieres comprar.",
+                    "En Vinted lo bueno a buen precio dura poco. Vallax mira por ti y te avisa en cuanto alguien sube lo que buscas.",
                 bullets: [
-                    "Alertas inmediatas cuando aparece un anuncio interesante.",
-                    "Muy util para ropa, sneakers y lotes con margen.",
-                    "Combina palabras clave y exclusiones para afinar resultados.",
+                    "Te avisamos en cuanto se sube la prenda.",
+                    "Busca por marca, modelo y precio máximo.",
+                    "Descarta lo que no quieres con palabras a evitar.",
                 ],
-                cta: "Crear alerta de Vinted",
+                cta: "Crea tu alerta de Vinted",
             },
             en: {
-                title: "Vinted alerts to spot opportunities faster",
+                title: "Vinted alerts to find the piece you want",
                 description:
-                    "Use Vallax to get Vinted alerts and hear about new clothing, sneaker and bundle listings before others.",
+                    "Get an alert on your phone as soon as the clothes, trainers or bag you're after appear on Vinted, at the price you want to pay.",
                 intro:
-                    "Vinted is a strong channel for fashion and collectibles. Vallax helps you react fast and filter what you actually want to buy.",
+                    "On Vinted, good items at good prices don't last. Vallax keeps watch and alerts you as soon as someone uploads what you're looking for.",
                 bullets: [
-                    "Instant alerts when interesting listings appear.",
-                    "Useful for clothing, sneakers and profitable bundles.",
-                    "Combine keywords and exclusions for cleaner results.",
+                    "We alert you as soon as the item is uploaded.",
+                    "Search by brand, model and maximum price.",
+                    "Rule out what you don't want with excluded words.",
                 ],
-                cta: "Create Vinted alert",
+                cta: "Create your Vinted alert",
             },
             fr: {
-                title: "Alertes Vinted pour reperer les bonnes opportunites",
+                title: "Alertes Vinted pour trouver la pièce que vous cherchez",
                 description:
-                    "Recevez des alertes Vinted avec Vallax pour voir les nouvelles annonces avant les autres.",
+                    "Recevez une alerte sur votre téléphone dès que les vêtements, les baskets ou le sac que vous cherchez apparaissent sur Vinted, au prix que vous voulez payer.",
                 intro:
-                    "Vinted est tres utile pour la mode et certains collectibles. Vallax vous aide a reagir vite et a mieux filtrer.",
+                    "Sur Vinted, les bonnes pièces à bon prix ne durent pas. Vallax surveille pour vous et vous prévient dès que quelqu'un publie ce que vous cherchez.",
                 bullets: [
-                    "Alertes instantanees sur les nouvelles annonces.",
-                    "Utile pour vetements, sneakers et lots interessants.",
-                    "Associez mots-cles et exclusions pour plus de precision.",
+                    "On vous prévient dès que l'article est publié.",
+                    "Cherchez par marque, modèle et prix maximum.",
+                    "Écartez ce que vous ne voulez pas avec des mots à exclure.",
                 ],
-                cta: "Creer une alerte Vinted",
+                cta: "Créez votre alerte Vinted",
             },
             it: {
-                title: "Alert Vinted per trovare occasioni piu in fretta",
+                title: "Avvisi di Vinted per trovare il capo che cerchi",
                 description:
-                    "Ricevi alert Vinted con Vallax per vedere nuovi capi, sneakers e lotti prima degli altri.",
+                    "Ricevi un avviso sul telefono appena compaiono su Vinted i vestiti, le scarpe o la borsa che cerchi, al prezzo che vuoi pagare.",
                 intro:
-                    "Vinted e molto utile per moda e alcuni articoli da collezione. Vallax ti aiuta a reagire subito e filtrare meglio.",
+                    "Su Vinted le cose belle a buon prezzo durano poco. Vallax controlla per te e ti avvisa appena qualcuno carica quello che cerchi.",
                 bullets: [
-                    "Alert immediati sui nuovi annunci interessanti.",
-                    "Ideale per abbigliamento, sneakers e lotti interessanti.",
-                    "Combina parole chiave ed esclusioni per maggiore precisione.",
+                    "Ti avvisiamo appena il capo viene caricato.",
+                    "Cerca per marca, modello e prezzo massimo.",
+                    "Scarta ciò che non vuoi con le parole da escludere.",
                 ],
-                cta: "Crea alert Vinted",
+                cta: "Crea il tuo avviso di Vinted",
             },
             pl: {
-                title: "Alerty Vinted, by szybciej znajdowac okazje",
+                title: "Alerty Vinted, żeby znaleźć rzecz, której szukasz",
                 description:
-                    "Korzystaj z Vallax, aby dostawac alerty Vinted o nowych ubraniach, sneakersach i zestawach zanim zrobi to konkurencja.",
+                    "Dostań powiadomienie na telefon, gdy tylko na Vinted pojawią się ubrania, buty albo torebka, których szukasz, w cenie, jaką chcesz zapłacić.",
                 intro:
-                    "Vinted dobrze sprawdza sie przy modzie i wybranych kolekcjach. Vallax pomaga reagowac szybciej i lepiej filtrowac wyniki.",
+                    "Na Vinted dobre rzeczy w dobrej cenie szybko znikają. Vallax pilnuje za Ciebie i powiadamia, gdy tylko ktoś doda to, czego szukasz.",
                 bullets: [
-                    "Natychmiastowe alerty o ciekawych ogloszeniach.",
-                    "Przydatne przy odziezy, sneakersach i zestawach.",
-                    "Lacz slowa kluczowe z wykluczeniami dla lepszej precyzji.",
+                    "Powiadomimy Cię, gdy tylko rzecz zostanie dodana.",
+                    "Szukaj po marce, modelu i maksymalnej cenie.",
+                    "Odrzucaj to, czego nie chcesz, za pomocą wykluczonych słów.",
                 ],
-                cta: "Utworz alert Vinted",
+                cta: "Utwórz alert Vinted",
             },
         },
     },
@@ -263,69 +218,69 @@ export const platformPages: SeoDetail[] = [
         slug: "milanuncios-alerts",
         locale: {
             es: {
-                title: "Alertas de Milanuncios para busquedas mas amplias",
+                title: "Alertas de Milanuncios para no perderte nada",
                 description:
-                    "Recibe alertas de Milanuncios con Vallax y monitoriza anuncios de segunda mano con mas volumen y variedad.",
+                    "Vallax revisa Milanuncios por ti y te avisa al móvil cuando aparece lo que buscas: muebles, herramientas, electrodomésticos, motor…",
                 intro:
-                    "Milanuncios sigue siendo una plataforma enorme para encontrar tecnologia, vehiculos, herramientas y oportunidades locales.",
+                    "En Milanuncios se publica de todo y cuesta estar pendiente. Dinos qué buscas y deja que Vallax mire por ti.",
                 bullets: [
-                    "Vigila un volumen alto de anuncios sin revisar manualmente.",
-                    "Filtra con precision para reducir ruido.",
-                    "Muy util para buscar articulos raros o con poca competencia.",
+                    "Te avisamos en cuanto se publica algo que encaja.",
+                    "Filtra por precio y zona para ver solo lo que te interesa.",
+                    "Perfecto para cosas de casa, herramientas y motor.",
                 ],
-                cta: "Crear alerta de Milanuncios",
+                cta: "Crea tu alerta de Milanuncios",
             },
             en: {
-                title: "Milanuncios alerts for broader searches",
+                title: "Milanuncios alerts so you don't miss a thing",
                 description:
-                    "Get Milanuncios alerts with Vallax and monitor a high volume of second-hand listings with less manual work.",
+                    "Vallax checks Milanuncios for you and alerts your phone when what you want appears: furniture, tools, appliances, vehicles…",
                 intro:
-                    "Milanuncios remains a huge marketplace for tech, vehicles, tools and local opportunities.",
+                    "Milanuncios has listings for everything, and keeping up is hard. Tell us what you're looking for and let Vallax keep watch for you.",
                 bullets: [
-                    "Watch a large volume of listings without manual refresh.",
-                    "Filter precisely to cut noise.",
-                    "Useful for rare items or lower competition niches.",
+                    "We alert you as soon as something that fits is listed.",
+                    "Filter by price and area to see only what interests you.",
+                    "Perfect for home items, tools and vehicles.",
                 ],
-                cta: "Create Milanuncios alert",
+                cta: "Create your Milanuncios alert",
             },
             fr: {
-                title: "Alertes Milanuncios pour des recherches plus larges",
+                title: "Alertes Milanuncios pour ne rien rater",
                 description:
-                    "Recevez des alertes Milanuncios avec Vallax et surveillez un grand volume d'annonces.",
+                    "Vallax parcourt Milanuncios pour vous et vous prévient quand ce que vous cherchez apparaît : meubles, outils, électroménager, véhicules…",
                 intro:
-                    "Milanuncios reste une grande plateforme pour la tech, les outils, les vehicules et les opportunites locales.",
+                    "Sur Milanuncios, on trouve de tout et il est difficile de suivre. Dites-nous ce que vous cherchez et laissez Vallax surveiller pour vous.",
                 bullets: [
-                    "Surveillez beaucoup d'annonces sans rafraichir manuellement.",
-                    "Filtres precis pour reduire le bruit.",
-                    "Utile pour les objets rares ou moins concurrentiels.",
+                    "On vous prévient dès qu'une annonce correspond.",
+                    "Filtrez par prix et par zone pour ne voir que ce qui vous intéresse.",
+                    "Idéal pour la maison, les outils et les véhicules.",
                 ],
-                cta: "Creer une alerte Milanuncios",
+                cta: "Créez votre alerte Milanuncios",
             },
             it: {
-                title: "Alert Milanuncios per ricerche piu ampie",
+                title: "Avvisi di Milanuncios per non perderti niente",
                 description:
-                    "Ricevi alert Milanuncios con Vallax e monitora molti annunci di seconda mano con meno lavoro manuale.",
+                    "Vallax controlla Milanuncios per te e ti avvisa sul telefono quando compare quello che cerchi: mobili, attrezzi, elettrodomestici, motori…",
                 intro:
-                    "Milanuncios resta una piattaforma importante per tecnologia, utensili, veicoli e occasioni locali.",
+                    "Su Milanuncios si pubblica di tutto ed è difficile stare dietro a ogni annuncio. Dicci cosa cerchi e lascia che Vallax controlli per te.",
                 bullets: [
-                    "Controlla molti annunci senza aggiornare a mano.",
-                    "Filtri precisi per ridurre il rumore.",
-                    "Utile per oggetti rari o nicchie con meno concorrenza.",
+                    "Ti avvisiamo appena viene pubblicato qualcosa che fa per te.",
+                    "Filtra per prezzo e zona per vedere solo ciò che ti interessa.",
+                    "Perfetto per casa, attrezzi e motori.",
                 ],
-                cta: "Crea alert Milanuncios",
+                cta: "Crea il tuo avviso di Milanuncios",
             },
             pl: {
-                title: "Alerty Milanuncios do szerszych wyszukiwan",
+                title: "Alerty Milanuncios, żeby nic Ci nie umknęło",
                 description:
-                    "Otrzymuj alerty Milanuncios z Vallax i monitoruj duza liczbe ogloszen bez recznego sprawdzania.",
+                    "Vallax przegląda Milanuncios za Ciebie i powiadamia na telefon, gdy pojawi się to, czego szukasz: meble, narzędzia, AGD, pojazdy…",
                 intro:
-                    "Milanuncios to nadal duza platforma dla elektroniki, narzedzi, pojazdow i lokalnych okazji.",
+                    "Na Milanuncios jest wszystko i trudno za tym nadążyć. Powiedz nam, czego szukasz, a Vallax będzie pilnował za Ciebie.",
                 bullets: [
-                    "Monitoruj duzy wolumen ogloszen bez odswiezania recznego.",
-                    "Precyzyjne filtry ograniczaja szum.",
-                    "Przydatne dla rzadkich przedmiotow i mniej konkurencyjnych nisz.",
+                    "Powiadomimy Cię, gdy tylko pojawi się coś pasującego.",
+                    "Filtruj po cenie i okolicy, żeby widzieć tylko to, co Cię interesuje.",
+                    "Idealne do rzeczy do domu, narzędzi i pojazdów.",
                 ],
-                cta: "Utworz alert Milanuncios",
+                cta: "Utwórz alert Milanuncios",
             },
         },
     },
@@ -333,69 +288,69 @@ export const platformPages: SeoDetail[] = [
         slug: "todocoleccion-alerts",
         locale: {
             es: {
-                title: "Alertas de Todocoleccion para coleccionistas",
+                title: "Alertas de Todocolección para coleccionistas",
                 description:
-                    "Configura alertas de Todocoleccion con Vallax para encontrar piezas, lotes y articulos dificiles de ver a tiempo.",
+                    "Recibe un aviso en cuanto aparece en Todocolección la pieza que te falta: cámaras, discos, juguetes antiguos, cartas, monedas…",
                 intro:
-                    "Todocoleccion es especialmente interesante para objetos raros. Vallax te ayuda a seguir ese mercado con mas rapidez y menos trabajo manual.",
+                    "Las piezas difíciles salen pocas veces y se van rápido. Vallax vigila Todocolección por ti y te avisa al momento.",
                 bullets: [
-                    "Pensado para articulos de coleccion y nichos concretos.",
-                    "Muy util para piezas dificiles de repetir.",
-                    "Recibe avisos rapidos y decide antes que otros compradores.",
+                    "Te avisamos en cuanto sale la pieza que buscas.",
+                    "Afina con palabras clave para nichos muy concretos.",
+                    "Combínalo con Wallapop y Vinted en la misma búsqueda.",
                 ],
-                cta: "Crear alerta de Todocoleccion",
+                cta: "Crea tu alerta de Todocolección",
             },
             en: {
-                title: "Todocoleccion alerts for collectors",
+                title: "Todocolección alerts for collectors",
                 description:
-                    "Set up Todocoleccion alerts with Vallax to catch rare pieces, bundles and niche listings in time.",
+                    "Get an alert as soon as the piece you're missing appears on Todocolección: cameras, records, vintage toys, cards, coins…",
                 intro:
-                    "Todocoleccion is especially valuable for rare objects. Vallax helps you follow that market faster and with less manual effort.",
+                    "Hard-to-find pieces rarely come up and go fast. Vallax watches Todocolección for you and alerts you right away.",
                 bullets: [
-                    "Built for collectibles and narrow niches.",
-                    "Very useful for hard-to-repeat pieces.",
-                    "Get fast alerts and decide before other buyers.",
+                    "We alert you as soon as the piece you want appears.",
+                    "Fine-tune with keywords for very specific niches.",
+                    "Combine it with Wallapop and Vinted in the same search.",
                 ],
-                cta: "Create Todocoleccion alert",
+                cta: "Create your Todocolección alert",
             },
             fr: {
-                title: "Alertes Todocoleccion pour collectionneurs",
+                title: "Alertes Todocolección pour les collectionneurs",
                 description:
-                    "Configurez des alertes Todocoleccion avec Vallax pour reperer des pieces rares et des lots specialises.",
+                    "Recevez une alerte dès que la pièce qui vous manque apparaît sur Todocolección : appareils photo, vinyles, jouets anciens, cartes, monnaies…",
                 intro:
-                    "Todocoleccion est ideal pour les objets difficiles a trouver. Vallax vous aide a suivre ce marche plus vite.",
+                    "Les pièces rares sortent peu et partent vite. Vallax surveille Todocolección pour vous et vous prévient tout de suite.",
                 bullets: [
-                    "Adapte aux collections et niches precises.",
-                    "Tres utile pour des pieces rarement disponibles.",
-                    "Recevez vite les alertes et decidez avant les autres.",
+                    "On vous prévient dès que la pièce que vous cherchez apparaît.",
+                    "Affinez avec des mots-clés pour des niches très précises.",
+                    "Combinez-le avec Wallapop et Vinted dans la même recherche.",
                 ],
-                cta: "Creer une alerte Todocoleccion",
+                cta: "Créez votre alerte Todocolección",
             },
             it: {
-                title: "Alert Todocoleccion per collezionisti",
+                title: "Avvisi di Todocolección per collezionisti",
                 description:
-                    "Configura alert Todocoleccion con Vallax per intercettare pezzi rari e lotti di nicchia in tempo.",
+                    "Ricevi un avviso appena compare su Todocolección il pezzo che ti manca: fotocamere, dischi, giocattoli d'epoca, carte, monete…",
                 intro:
-                    "Todocoleccion e molto interessante per oggetti rari. Vallax ti aiuta a seguire quel mercato piu velocemente.",
+                    "I pezzi rari escono di rado e spariscono in fretta. Vallax controlla Todocolección per te e ti avvisa subito.",
                 bullets: [
-                    "Pensato per collezionabili e nicchie precise.",
-                    "Utile per pezzi difficili da trovare di nuovo.",
-                    "Ricevi avvisi rapidi e decidi prima degli altri.",
+                    "Ti avvisiamo appena esce il pezzo che cerchi.",
+                    "Affina con parole chiave per nicchie molto specifiche.",
+                    "Combinalo con Wallapop e Vinted nella stessa ricerca.",
                 ],
-                cta: "Crea alert Todocoleccion",
+                cta: "Crea il tuo avviso di Todocolección",
             },
             pl: {
-                title: "Alerty Todocoleccion dla kolekcjonerow",
+                title: "Alerty Todocolección dla kolekcjonerów",
                 description:
-                    "Skonfiguruj alerty Todocoleccion w Vallax, aby szybciej lapac rzadkie przedmioty i zestawy.",
+                    "Dostań powiadomienie, gdy tylko na Todocolección pojawi się brakujący egzemplarz: aparaty, płyty, stare zabawki, karty, monety…",
                 intro:
-                    "Todocoleccion jest szczegolnie wartosciowe dla rzadkich obiektow. Vallax pomaga sledzic ten rynek szybciej i wygodniej.",
+                    "Trudne do zdobycia egzemplarze pojawiają się rzadko i szybko znikają. Vallax pilnuje Todocolección za Ciebie i powiadamia od razu.",
                 bullets: [
-                    "Przygotowane pod kolekcje i konkretne nisze.",
-                    "Bardzo przydatne przy trudnych do powtorzenia okazjach.",
-                    "Szybkie alerty pomagaja podjac decyzje przed innymi.",
+                    "Powiadomimy Cię, gdy tylko pojawi się egzemplarz, którego szukasz.",
+                    "Doprecyzuj słowami kluczowymi dla bardzo wąskich nisz.",
+                    "Połącz z Wallapop i Vinted w jednym wyszukiwaniu.",
                 ],
-                cta: "Utworz alert Todocoleccion",
+                cta: "Utwórz alert Todocolección",
             },
         },
     },
@@ -408,67 +363,67 @@ export const solutionPages: SeoDetail[] = [
             es: {
                 title: "Vallax para revendedores que necesitan velocidad",
                 description:
-                    "Usa Vallax para detectar stock interesante antes que otros revendedores y reducir el tiempo perdido revisando anuncios manualmente.",
+                    "Si compras para revender, llegar el primero lo es todo. Vallax te avisa al instante y te dice a cuánto se vende cada artículo.",
                 intro:
-                    "Si revendes, el tiempo importa. Vallax te ayuda a detectar anuncios utiles, priorizar oportunidades y reaccionar antes de que el margen desaparezca.",
+                    "Si revendes, el margen se lo lleva quien escribe primero. Con Plus y Pro el aviso te llega en cuanto se publica el anuncio.",
                 bullets: [
-                    "Ideal para lotes, consolas, moviles y electronica.",
-                    "Filtros avanzados para reducir anuncios poco utiles.",
-                    "Calcula a cuánto se vende un artículo y tu margen con «¿Cuánto cuesta?»; hasta 50 búsquedas con Pro.",
+                    "Avisos al instante con Plus y Pro.",
+                    "Búsquedas ilimitadas y filtros avanzados con Pro.",
+                    "Pulsa «¿Cuánto cuesta?» y sabrás a cuánto se vende y qué margen te queda.",
                 ],
                 cta: "Ver planes Plus y Pro",
             },
             en: {
                 title: "Vallax for resellers who need speed",
                 description:
-                    "Use Vallax to find attractive stock before other resellers and spend less time checking listings manually.",
+                    "If you buy to resell, getting there first is everything. Vallax alerts you instantly and tells you what each item sells for.",
                 intro:
-                    "If you resell, timing matters. Vallax helps you spot useful listings, prioritize opportunities and react before the margin disappears.",
+                    "If you resell, the margin goes to whoever messages first. With Plus and Pro the alert arrives the moment the listing is posted.",
                 bullets: [
-                    "Great for bundles, consoles, phones and electronics.",
-                    "Advanced filters to remove low-value listings.",
-                    "See what an item sells for and your margin with \"How much is it?\"; up to 50 searches with Pro.",
+                    "Instant alerts with Plus and Pro.",
+                    "Unlimited searches and advanced filters with Pro.",
+                    "Tap \"How much is it?\" to see what it sells for and the margin you'd make.",
                 ],
-                cta: "See Plus and Pro plans",
+                cta: "See the Plus and Pro plans",
             },
             fr: {
                 title: "Vallax pour les revendeurs qui ont besoin de vitesse",
                 description:
-                    "Utilisez Vallax pour trouver du stock interessant avant les autres revendeurs.",
+                    "Si vous achetez pour revendre, arriver le premier fait toute la différence. Vallax vous prévient instantanément et vous dit à combien se vend chaque article.",
                 intro:
-                    "En revente, le timing compte. Vallax aide a reperer les annonces utiles et a reagir avant que la marge disparaisse.",
+                    "Quand on revend, la marge revient à celui qui écrit en premier. Avec Plus et Pro, l'alerte arrive dès la publication de l'annonce.",
                 bullets: [
-                    "Pratique pour lots, consoles, telephones et electronique.",
-                    "Filtres avances pour retirer les annonces peu utiles.",
-                    "Découvrez le prix de revente et votre marge avec « Combien ça coûte ? » ; jusqu'à 50 recherches avec Pro.",
+                    "Alertes instantanées avec Plus et Pro.",
+                    "Recherches illimitées et filtres avancés avec Pro.",
+                    "Touchez « Combien ça coûte ? » pour savoir à combien ça se vend et quelle marge il vous reste.",
                 ],
-                cta: "Voir Plus et Pro",
+                cta: "Voir les plans Plus et Pro",
             },
             it: {
-                title: "Vallax per rivenditori che hanno bisogno di velocita",
+                title: "Vallax per rivenditori che hanno bisogno di velocità",
                 description:
-                    "Usa Vallax per trovare stock interessante prima degli altri rivenditori.",
+                    "Se compri per rivendere, arrivare per primo è tutto. Vallax ti avvisa all'istante e ti dice a quanto si vende ogni articolo.",
                 intro:
-                    "Nella rivendita il tempo conta. Vallax aiuta a individuare annunci utili e reagire prima che il margine sparisca.",
+                    "Se rivendi, il margine va a chi scrive per primo. Con Plus e Pro l'avviso arriva appena l'annuncio viene pubblicato.",
                 bullets: [
-                    "Ottimo per lotti, console, telefoni ed elettronica.",
-                    "Filtri avanzati per rimuovere annunci poco utili.",
-                    "Scopri a quanto si rivende un articolo e il tuo margine con «Quanto costa?»; fino a 50 ricerche con Pro.",
+                    "Avvisi istantanei con Plus e Pro.",
+                    "Ricerche illimitate e filtri avanzati con Pro.",
+                    "Tocca «Quanto costa?» per sapere a quanto si vende e che margine ti resta.",
                 ],
-                cta: "Vedi Plus e Pro",
+                cta: "Vedi i piani Plus e Pro",
             },
             pl: {
-                title: "Vallax dla resellerow, ktorzy potrzebuja szybkosci",
+                title: "Vallax dla odsprzedających, którzy potrzebują szybkości",
                 description:
-                    "Uzyj Vallax, aby szybciej znajdowac towar niz inni resellerzy i tracic mniej czasu na reczne sprawdzanie.",
+                    "Jeśli kupujesz, żeby odsprzedać, liczy się bycie pierwszym. Vallax powiadamia natychmiast i mówi, za ile sprzedaje się każdy przedmiot.",
                 intro:
-                    "W odsprzedazy liczy sie czas. Vallax pomaga szybciej wychwycic przydatne ogloszenia i reagowac zanim marza zniknie.",
+                    "Przy odsprzedaży marżę zgarnia ten, kto napisze pierwszy. W Plus i Pro powiadomienie przychodzi, gdy tylko ogłoszenie zostanie opublikowane.",
                 bullets: [
-                    "Dobre dla zestawow, konsol, telefonow i elektroniki.",
-                    "Zaawansowane filtry usuwaja malo wartosciowe wyniki.",
-                    "Sprawdź cenę odsprzedaży i swoją marżę dzięki „Ile to kosztuje?”; do 50 wyszukiwań w Pro.",
+                    "Natychmiastowe powiadomienia w Plus i Pro.",
+                    "Nielimitowane wyszukiwania i zaawansowane filtry w Pro.",
+                    "Dotknij „Ile to kosztuje?”, żeby sprawdzić, za ile to się sprzedaje i jaka zostanie Ci marża.",
                 ],
-                cta: "Zobacz Plus i Pro",
+                cta: "Zobacz plany Plus i Pro",
             },
         },
     },
@@ -478,67 +433,67 @@ export const solutionPages: SeoDetail[] = [
             es: {
                 title: "Vallax para coleccionistas que no quieren llegar tarde",
                 description:
-                    "Recibe alertas rapidas para piezas de coleccion, articulos raros o lotes dificiles de repetir en plataformas de segunda mano.",
+                    "Recibe un aviso en cuanto aparece la pieza que te falta en Wallapop, Vinted, Milanuncios o Todocolección.",
                 intro:
-                    "Cuando buscas algo dificil de encontrar, perder una buena oportunidad duele. Vallax te permite vigilar mas plataformas con menos esfuerzo.",
+                    "Cuando buscas algo difícil de encontrar, perderte una buena ocasión duele. Vallax vigila las cuatro apps por ti.",
                 bullets: [
-                    "Especialmente util para consolas retro, cartas y articulos raros.",
-                    "Recibe alertas antes de que desaparezcan las mejores piezas.",
-                    "Usa filtros para reducir ruido en nichos muy concretos.",
+                    "Ideal para consolas retro, cartas, discos, cámaras y juguetes antiguos.",
+                    "Te avisamos antes de que la pieza desaparezca.",
+                    "Palabras clave y exclusiones para nichos muy concretos.",
                 ],
-                cta: "Crear primera alerta",
+                cta: "Crea tu primera alerta",
             },
             en: {
-                title: "Vallax for collectors who do not want to miss out",
+                title: "Vallax for collectors who don't want to be late",
                 description:
-                    "Get fast alerts for collectibles, rare items and hard-to-repeat bundles across second-hand marketplaces.",
+                    "Get an alert as soon as the piece you're missing appears on Wallapop, Vinted, Milanuncios or Todocolección.",
                 intro:
-                    "When you are looking for something difficult to find, missing a good opportunity hurts. Vallax helps you watch more marketplaces with less effort.",
+                    "When you're hunting for something hard to find, missing a good chance hurts. Vallax watches all four apps for you.",
                 bullets: [
-                    "Useful for retro consoles, cards and rare items.",
-                    "Receive alerts before the best pieces disappear.",
-                    "Use filters to reduce noise in narrow niches.",
+                    "Great for retro consoles, cards, records, cameras and vintage toys.",
+                    "We alert you before the piece disappears.",
+                    "Keywords and exclusions for very specific niches.",
                 ],
-                cta: "Create first alert",
+                cta: "Create your first alert",
             },
             fr: {
-                title: "Vallax pour les collectionneurs qui ne veulent pas rater une piece",
+                title: "Vallax pour les collectionneurs qui ne veulent pas arriver trop tard",
                 description:
-                    "Recevez des alertes rapides pour objets rares, collections et lots difficiles a retrouver.",
+                    "Recevez une alerte dès que la pièce qui vous manque apparaît sur Wallapop, Vinted, Milanuncios ou Todocolección.",
                 intro:
-                    "Quand vous cherchez un objet rare, rater une bonne opportunite coute cher. Vallax vous aide a surveiller plus de plateformes.",
+                    "Quand on cherche quelque chose de rare, rater une bonne occasion fait mal. Vallax surveille les quatre applis pour vous.",
                 bullets: [
-                    "Utile pour consoles retro, cartes et objets rares.",
-                    "Recevez les alertes avant que les meilleures pieces disparaissent.",
-                    "Filtres pour reduire le bruit sur des niches precises.",
+                    "Idéal pour les consoles rétro, les cartes, les vinyles, les appareils photo et les jouets anciens.",
+                    "On vous prévient avant que la pièce ne disparaisse.",
+                    "Mots-clés et exclusions pour des niches très précises.",
                 ],
-                cta: "Creer une premiere alerte",
+                cta: "Créez votre première alerte",
             },
             it: {
                 title: "Vallax per collezionisti che non vogliono arrivare tardi",
                 description:
-                    "Ricevi alert rapidi per oggetti da collezione, articoli rari e lotti difficili da trovare di nuovo.",
+                    "Ricevi un avviso appena compare il pezzo che ti manca su Wallapop, Vinted, Milanuncios o Todocolección.",
                 intro:
-                    "Quando cerchi qualcosa di raro, perdere una buona occasione pesa. Vallax ti aiuta a seguire piu piattaforme con meno sforzo.",
+                    "Quando cerchi qualcosa di difficile da trovare, perdere una buona occasione fa male. Vallax controlla le quattro app per te.",
                 bullets: [
-                    "Utile per console retro, carte e articoli rari.",
-                    "Ricevi alert prima che spariscano i pezzi migliori.",
-                    "Usa i filtri per ridurre il rumore nelle nicchie strette.",
+                    "Ideale per console retrò, carte, dischi, fotocamere e giocattoli d'epoca.",
+                    "Ti avvisiamo prima che il pezzo sparisca.",
+                    "Parole chiave ed esclusioni per nicchie molto specifiche.",
                 ],
-                cta: "Crea il primo alert",
+                cta: "Crea il tuo primo avviso",
             },
             pl: {
-                title: "Vallax dla kolekcjonerow, ktorzy nie chca spoznic sie na okazje",
+                title: "Vallax dla kolekcjonerów, którzy nie chcą się spóźnić",
                 description:
-                    "Otrzymuj szybkie alerty o przedmiotach kolekcjonerskich, rzadkich sztukach i trudnych do powtorzenia zestawach.",
+                    "Dostań powiadomienie, gdy tylko brakujący egzemplarz pojawi się na Wallapop, Vinted, Milanuncios lub Todocolección.",
                 intro:
-                    "Gdy szukasz czegos rzadkiego, przegapienie dobrej okazji boli. Vallax pomaga sledzic wiecej platform przy mniejszym wysilku.",
+                    "Kiedy szukasz czegoś trudnego do zdobycia, przegapiona okazja boli. Vallax pilnuje wszystkich czterech aplikacji za Ciebie.",
                 bullets: [
-                    "Przydatne dla retro konsol, kart i rzadkich przedmiotow.",
-                    "Alerty pojawiaja sie, zanim najlepsze sztuki znikna.",
-                    "Filtry ograniczaja szum w waskich niszach.",
+                    "Idealne do retro konsol, kart, płyt, aparatów i starych zabawek.",
+                    "Powiadomimy Cię, zanim egzemplarz zniknie.",
+                    "Słowa kluczowe i wykluczenia dla bardzo wąskich nisz.",
                 ],
-                cta: "Utworz pierwszy alert",
+                cta: "Utwórz pierwszy alert",
             },
         },
     },
@@ -548,65 +503,65 @@ export const solutionPages: SeoDetail[] = [
             es: {
                 title: "Vallax para cazadores de chollos en segunda mano",
                 description:
-                    "Descubre como Vallax te ayuda a detectar anuncios interesantes antes que otros compradores y sin refrescar paginas manualmente.",
+                    "Descubre cómo Vallax te avisa de los chollos de segunda mano antes que a los demás, sin estar refrescando las apps.",
                 intro:
-                    "Si lo tuyo es encontrar buenas oportunidades, Vallax centraliza varias plataformas y te avisa cuando merece la pena mirar rapido.",
+                    "Si te gusta encontrar buenos precios, Vallax mira Wallapop, Vinted, Milanuncios y Todocolección por ti y te avisa cuando sale algo que merece la pena.",
                 bullets: [
-                    "Sigue varias plataformas desde un mismo punto.",
-                    "Recibe avisos rapidos cuando aparece un anuncio interesante.",
-                    "Perfecto para compras personales con buen precio.",
+                    "Las cuatro apps en una sola búsqueda.",
+                    "Tú decides el precio máximo y la zona.",
+                    "Perfecto para comprar barato para ti o para tu casa.",
                 ],
-                cta: "Empezar gratis",
+                cta: "Empieza gratis",
             },
             en: {
                 title: "Vallax for second-hand bargain hunters",
                 description:
-                    "See how Vallax helps you detect attractive listings before other buyers without manually refreshing pages.",
+                    "See how Vallax alerts you to second-hand bargains before everyone else, without refreshing the apps.",
                 intro:
-                    "If your goal is finding strong deals, Vallax centralizes several marketplaces and alerts you when it is worth checking immediately.",
+                    "If you love finding good prices, Vallax checks Wallapop, Vinted, Milanuncios and Todocolección for you and alerts you when something worth it shows up.",
                 bullets: [
-                    "Track multiple marketplaces from one place.",
-                    "Receive fast alerts when something interesting appears.",
-                    "Perfect for personal purchases at a better price.",
+                    "All four apps in a single search.",
+                    "You set the maximum price and the area.",
+                    "Perfect for buying cheap for yourself or your home.",
                 ],
                 cta: "Start free",
             },
             fr: {
-                title: "Vallax pour les chasseurs de bonnes affaires",
+                title: "Vallax pour les chasseurs de bonnes affaires d'occasion",
                 description:
-                    "Decouvrez comment Vallax vous aide a reperer les bonnes annonces avant les autres acheteurs.",
+                    "Découvrez comment Vallax vous signale les bonnes affaires d'occasion avant les autres, sans rafraîchir les applis.",
                 intro:
-                    "Si votre objectif est de trouver de bonnes affaires, Vallax centralise plusieurs plateformes et vous alerte rapidement.",
+                    "Si vous aimez dénicher les bons prix, Vallax parcourt Wallapop, Vinted, Milanuncios et Todocolección pour vous et vous prévient quand quelque chose en vaut la peine.",
                 bullets: [
-                    "Suivez plusieurs plateformes depuis un meme endroit.",
-                    "Recevez vite les alertes sur les annonces interessantes.",
-                    "Parfait pour les achats personnels a bon prix.",
+                    "Les quatre applis dans une seule recherche.",
+                    "Vous choisissez le prix maximum et la zone.",
+                    "Parfait pour acheter pas cher pour vous ou pour la maison.",
                 ],
                 cta: "Commencer gratuitement",
             },
             it: {
-                title: "Vallax per chi cerca occasioni nell'usato",
+                title: "Vallax per cacciatori di affari di seconda mano",
                 description:
-                    "Scopri come Vallax ti aiuta a trovare annunci interessanti prima degli altri acquirenti.",
+                    "Scopri come Vallax ti segnala gli affari di seconda mano prima degli altri, senza aggiornare le app di continuo.",
                 intro:
-                    "Se il tuo obiettivo e trovare buone occasioni, Vallax centralizza piu piattaforme e ti avvisa quando vale la pena controllare subito.",
+                    "Se ti piace trovare buoni prezzi, Vallax controlla Wallapop, Vinted, Milanuncios e Todocolección per te e ti avvisa quando esce qualcosa che merita.",
                 bullets: [
-                    "Segui piu marketplace da un solo punto.",
-                    "Ricevi alert rapidi quando appare qualcosa di interessante.",
-                    "Perfetto per acquisti personali a prezzo migliore.",
+                    "Le quattro app in una sola ricerca.",
+                    "Decidi tu il prezzo massimo e la zona.",
+                    "Perfetto per comprare a poco per te o per la casa.",
                 ],
                 cta: "Inizia gratis",
             },
             pl: {
-                title: "Vallax dla lowcow okazji z drugiej reki",
+                title: "Vallax dla łowców okazji z drugiej ręki",
                 description:
-                    "Zobacz, jak Vallax pomaga wychwytywac ciekawe ogloszenia przed innymi kupujacymi.",
+                    "Zobacz, jak Vallax powiadamia Cię o okazjach z drugiej ręki przed innymi, bez ciągłego odświeżania aplikacji.",
                 intro:
-                    "Jesli Twoim celem sa okazje, Vallax zbiera kilka platform w jednym miejscu i szybko informuje, kiedy warto reagowac.",
+                    "Jeśli lubisz znajdować dobre ceny, Vallax sprawdza za Ciebie Wallapop, Vinted, Milanuncios i Todocolección i powiadamia, gdy pojawi się coś wartego uwagi.",
                 bullets: [
-                    "Sledz wiele platform z jednego miejsca.",
-                    "Dostawaj szybkie alerty o ciekawych ogloszeniach.",
-                    "Idealne do prywatnych zakupow w lepszej cenie.",
+                    "Cztery aplikacje w jednym wyszukiwaniu.",
+                    "Ty ustalasz maksymalną cenę i okolicę.",
+                    "Idealne do tanich zakupów dla siebie lub do domu.",
                 ],
                 cta: "Zacznij za darmo",
             },

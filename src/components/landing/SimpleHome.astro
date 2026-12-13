@@ -1,0 +1,504 @@
+---
+// Home for casual buyers: real second-hand photos, everyday objects, short
+// copy and no app internals. Follows the visitor's colour scheme.
+import { Image } from "astro:assets";
+import type { ImageMetadata } from "astro";
+import WallapopLogo from "../../images/wallapop.png";
+import VintedLogo from "../../images/vinted.png";
+import MilanunciosLogo from "../../images/milanuncios.png";
+import TodocoleccionLogo from "../../images/todocoleccion.png";
+import BiciPaseo from "../../images/everyday/bici-paseo.jpg";
+import Carrito from "../../images/everyday/carrito.jpg";
+import Sofa from "../../images/everyday/sofa.jpg";
+import Chaqueta from "../../images/everyday/chaqueta.jpg";
+import Camara from "../../images/everyday/camara.jpg";
+import Switch from "../../images/everyday/switch.jpg";
+import BiciInfantil from "../../images/everyday/bici-infantil.jpg";
+import Cafetera from "../../images/everyday/cafetera.jpg";
+import Guitarras from "../../images/everyday/guitarras.jpg";
+import Tocadiscos from "../../images/everyday/tocadiscos.jpg";
+import Ps5 from "../../images/everyday/ps5.jpg";
+import Patinete from "../../images/everyday/patinete.jpg";
+import Mesa from "../../images/everyday/mesa.jpg";
+import TelegramLogo from "../../images/telegram-logo.png";
+import StoreButtons from "./StoreButtons.astro";
+import { featuredReviews, reviewsUi } from "../../data/reviews";
+import { christmas, christmasCopy, isChristmasLive } from "../../data/christmas";
+import type { Locale, Translation } from "../../i18n";
+
+interface Props {
+    lang: Locale;
+    t: Translation;
+}
+
+const { lang, t } = Astro.props as Props;
+const home = t.home;
+
+const appStoreCountry = { es: "es", en: "gb", fr: "fr", it: "it", pl: "pl" }[lang];
+const iosHref = `https://apps.apple.com/${appStoreCountry}/app/vallax/id6793169829`;
+const communityHref = "https://t.me/vallax_group";
+// Only shown where that App Store storefront has ratings.
+const rating = reviewsUi[lang].appStoreRating;
+const euros = new Intl.NumberFormat(lang, { style: "currency", currency: "EUR", maximumFractionDigits: 0 });
+
+interface Listing {
+    image: ImageMetadata;
+    price: number;
+    city: string;
+    platform: string;
+    position?: string;
+}
+
+// Titles come from t.home.slides and t.home.examples.items, in this order.
+const heroSlides: Listing[] = [
+    { image: BiciPaseo, price: 60, city: "Valencia", platform: "Wallapop" },
+    { image: Carrito, price: 90, city: "Madrid", platform: "Wallapop", position: "70% 60%" },
+    { image: Switch, price: 80, city: "Málaga", platform: "Vinted" },
+    { image: Sofa, price: 70, city: "Sevilla", platform: "Milanuncios", position: "40% 60%" },
+];
+
+const listings: Listing[] = [
+    { image: Chaqueta, price: 8, city: "Bilbao", platform: "Vinted", position: "50% 30%" },
+    { image: BiciInfantil, price: 15, city: "Murcia", platform: "Wallapop", position: "65% 60%" },
+    { image: Camara, price: 60, city: "Zaragoza", platform: "Todocolección" },
+    { image: Cafetera, price: 10, city: "Alicante", platform: "Milanuncios", position: "35% 50%" },
+    { image: Guitarras, price: 120, city: "Barcelona", platform: "Wallapop" },
+    { image: Tocadiscos, price: 30, city: "Granada", platform: "Todocolección" },
+    { image: Patinete, price: 5, city: "Valladolid", platform: "Wallapop", position: "45% 70%" },
+    { image: Mesa, price: 40, city: "Madrid", platform: "Milanuncios" },
+];
+
+const logos = [
+    { name: "Wallapop", href: "https://es.wallapop.com/", logo: WallapopLogo },
+    { name: "Vinted", href: "https://www.vinted.es/", logo: VintedLogo },
+    { name: "Milanuncios", href: "https://www.milanuncios.com/", logo: MilanunciosLogo },
+    { name: "Todocolección", href: "https://www.todocoleccion.net/", logo: TodocoleccionLogo },
+];
+
+
+// All of them: the page's FAQPage structured data lists every question.
+const faqs = t.faq.items;
+
+const xmas = isChristmasLive() ? christmasCopy[lang] : undefined;
+const percent = new Intl.NumberFormat(lang, { style: "percent" });
+const centimos = new Intl.NumberFormat(lang, { style: "currency", currency: "EUR", minimumFractionDigits: 2 });
+---
+
+<div class="casual">
+    <!-- Hero -->
+    <section class="mx-auto grid max-w-7xl grid-cols-1 items-center gap-12 px-6 pb-20 pt-32 md:px-16 lg:grid-cols-2 lg:gap-16 lg:pt-40">
+        <div>
+            {xmas && (
+                <a href="#pricing" class="xmas-pill mb-6 inline-flex items-center gap-2 rounded-full py-1.5 pl-2 pr-4 text-sm font-bold" data-xmas>
+                    <span class="material-symbols-outlined xmas-flake text-[20px]" aria-hidden="true">ac_unit</span>
+                    {xmas.heroPill}
+                    <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+                </a>
+            )}
+            <h1 class="font-app text-4xl font-extrabold leading-[1.08] tracking-tight sm:text-5xl lg:text-6xl">
+                {home.titleLead} <span class="accent-text">{home.titleAccent}</span>.
+            </h1>
+            <p class="muted mt-6 max-w-xl text-lg leading-relaxed sm:text-xl">
+                {home.description}
+            </p>
+            <StoreButtons lang={lang} id="download-app" class="mt-8 scroll-mt-32" />
+            <p class="muted mt-5 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm">
+                <span>{home.freeNote}</span>
+                {rating && (
+                    <>
+                        <span aria-hidden="true">·</span>
+                        <a href={iosHref} data-app-store="ios" target="_blank" rel="noreferrer" class="inline-flex items-center gap-1.5 hover:underline">
+                            <span class="tracking-widest text-[#F5B400]" aria-hidden="true">★★★★★</span>
+                            <strong class="strong">{rating.value}</strong> {rating.label}
+                        </a>
+                    </>
+                )}
+            </p>
+        </div>
+
+        <div class="hero-photo relative aspect-[4/3] w-full overflow-hidden rounded-[2rem]" data-slides aria-hidden="true">
+            {heroSlides.map((slide, index) => (
+                <div class:list={["slide absolute inset-0", index === 0 && "is-on"]} data-slide>
+                    <Image
+                        src={slide.image}
+                        alt=""
+                        widths={[640, 960]}
+                        sizes="(min-width: 1024px) 560px, 100vw"
+                        loading={index === 0 ? "eager" : "lazy"}
+                        class="h-full w-full object-cover"
+                        style={slide.position ? `object-position: ${slide.position}` : undefined}
+                    />
+                    <div class="noti absolute inset-x-3 top-3 flex items-center gap-3 rounded-2xl px-3.5 py-3 sm:inset-x-5 sm:top-5">
+                        <img src="/favicon-d.svg" alt="" class="h-9 w-9 shrink-0 rounded-[10px] bg-[#0C1014] p-1.5" />
+                        <div class="min-w-0 flex-1">
+                            <p class="flex justify-between gap-2 text-[11px] font-semibold uppercase tracking-wide text-black/45">
+                                <span>Vallax · {slide.platform}</span><span class="normal-case tracking-normal">{home.now}</span>
+                            </p>
+                            <p class="truncate text-sm font-bold text-black">{home.slides[index].search}</p>
+                            <p class="line-clamp-2 text-sm leading-snug text-black/70">{home.slides[index].title} · {euros.format(slide.price)} · {slide.city}</p>
+                        </div>
+                    </div>
+                </div>
+            ))}
+        </div>
+    </section>
+
+    <!-- Platforms -->
+    <section class="line-y py-14">
+        <div class="mx-auto max-w-2xl px-6 text-center">
+            <h2 class="font-app text-2xl font-extrabold tracking-tight sm:text-3xl">{home.problem.title}</h2>
+            <p class="muted mt-3 text-lg leading-relaxed">{home.problem.description}</p>
+        </div>
+        <div class="mx-auto mt-10 flex max-w-7xl flex-col items-center gap-6 px-6 md:flex-row md:justify-center md:gap-12 md:px-16">
+            <p class="muted text-sm font-semibold">{home.platformsTitle}</p>
+            <div class="flex flex-wrap items-center justify-center gap-x-10 gap-y-5">
+                {logos.map((platform) => (
+                    <a href={platform.href} target="_blank" rel="noreferrer" class="logo-link">
+                        <img src={platform.logo.src} alt={platform.name} class="logo h-7 w-auto object-contain md:h-8" loading="lazy" />
+                    </a>
+                ))}
+            </div>
+        </div>
+    </section>
+
+    <!-- Everyday examples -->
+    <section class="mx-auto max-w-7xl px-6 py-24 md:px-16">
+        <div class="max-w-2xl">
+            <h2 class="font-app text-3xl font-extrabold tracking-tight sm:text-4xl">{home.examples.title}</h2>
+            <p class="muted mt-4 text-lg">{home.examples.description}</p>
+        </div>
+        <ul class="mt-12 grid grid-cols-2 gap-x-4 gap-y-8 sm:gap-x-6 lg:grid-cols-4">
+            {listings.map((item, index) => (
+                <li class="min-w-0">
+                    <div class="relative aspect-[4/3] overflow-hidden rounded-2xl">
+                        <Image
+                            src={item.image}
+                            alt={home.examples.items[index]}
+                            widths={[400, 640]}
+                            sizes="(min-width: 1024px) 280px, 50vw"
+                            class="h-full w-full object-cover"
+                            style={item.position ? `object-position: ${item.position}` : undefined}
+                        />
+                        <span class="absolute left-2 top-2 rounded-full bg-black/55 px-2 py-0.5 text-[11px] font-semibold text-white backdrop-blur">
+                            {item.platform}
+                        </span>
+                    </div>
+                    <p class="mt-3 text-lg font-extrabold">{euros.format(item.price)}</p>
+                    <p class="truncate text-sm">{home.examples.items[index]}</p>
+                    <p class="muted text-sm">{item.city}</p>
+                </li>
+            ))}
+        </ul>
+    </section>
+
+    <!-- How it works -->
+    <section class="alt scroll-mt-20 py-24" id="como-funciona">
+        <div class="mx-auto max-w-7xl px-6 md:px-16">
+            <h2 class="font-app text-3xl font-extrabold tracking-tight sm:text-4xl">{home.stepsTitle}</h2>
+            <ol class="mt-12 grid grid-cols-1 gap-10 md:grid-cols-3 md:gap-12">
+                {home.steps.map((step, index) => (
+                    <li>
+                        <span class="step-num font-app">{index + 1}</span>
+                        <h3 class="font-app mt-5 text-xl font-bold">{step.title}</h3>
+                        <p class="muted mt-2 leading-relaxed">{step.description}</p>
+                    </li>
+                ))}
+            </ol>
+        </div>
+    </section>
+
+    <!-- Why -->
+    <section class="mx-auto grid max-w-7xl scroll-mt-20 grid-cols-1 items-center gap-12 px-6 py-24 md:px-16 lg:grid-cols-2 lg:gap-16" id="features">
+        <div class="aspect-square overflow-hidden rounded-[2rem] lg:aspect-[3/4]">
+            <Image src={Ps5} alt={home.why.imageAlt} widths={[640, 960]} sizes="(min-width: 1024px) 560px, 100vw" class="h-full w-full object-cover object-[50%_45%]" />
+        </div>
+        <div>
+            <h2 class="font-app text-3xl font-extrabold tracking-tight sm:text-4xl">{home.why.title}</h2>
+            <p class="muted mt-4 text-lg leading-relaxed">{home.why.description}</p>
+            <ul class="mt-8 space-y-4 text-lg">
+                {home.why.bullets.map((line) => (
+                    <li class="flex items-start gap-3">
+                        <span class="material-symbols-outlined accent-text mt-0.5" aria-hidden="true">check_circle</span>
+                        <span>{line}</span>
+                    </li>
+                ))}
+            </ul>
+        </div>
+    </section>
+
+    <!-- Pricing -->
+    <section class="alt scroll-mt-20 py-24" id="pricing">
+        <div class="mx-auto max-w-7xl px-6 md:px-16">
+            <h2 class="font-app text-3xl font-extrabold tracking-tight sm:text-4xl">{t.pricing.title}</h2>
+            <p class="muted mt-4 max-w-2xl text-lg">{t.pricing.description}</p>
+            {xmas && (
+                <div class="xmas-strip mt-10 flex flex-col gap-3 rounded-2xl px-5 py-4 sm:flex-row sm:items-center sm:justify-between" data-xmas>
+                    <p class="flex items-start gap-3">
+                        <span class="material-symbols-outlined xmas-flake accent-text mt-0.5" aria-hidden="true">ac_unit</span>
+                        <span><strong class="font-app">{xmas.label}.</strong> {xmas.description}</span>
+                    </p>
+                    <p class="muted shrink-0 text-sm sm:pl-6" data-countdown={christmas.end} data-units={JSON.stringify(xmas.units)}>
+                        {xmas.countdown} <strong class="strong tabular-nums" data-countdown-value></strong>
+                    </p>
+                </div>
+            )}
+            <div class="mt-12 grid grid-cols-1 md:grid-cols-3">
+                {t.pricing.plans.map((plan, index) => {
+                    const promo = xmas && christmas.firstMonth[plan.name];
+                    return (
+                    <div class:list={["plan flex flex-col py-8 md:px-8 md:py-2", index === 0 && "md:pl-0"]}>
+                        <p class="flex items-center gap-3">
+                            <span class="font-app text-lg font-bold">{plan.name}</span>
+                            {promo && <span class="xmas-tag rounded-full px-2.5 py-0.5 text-xs font-bold" data-xmas>{percent.format(-0.5)}</span>}
+                            {plan.badge && <span class="badge rounded-full px-2.5 py-0.5 text-xs font-bold">{plan.badge}</span>}
+                        </p>
+                        {promo && (
+                            <div data-xmas>
+                                <p class="mt-3 flex flex-wrap items-baseline gap-x-2">
+                                    <span class="font-app text-4xl font-extrabold">{centimos.format(promo)}</span>
+                                    <s class="muted text-lg">{plan.price}</s>
+                                    <span class="muted">{xmas.firstMonth}</span>
+                                </p>
+                                <p class="muted mt-1 text-sm">{xmas.then.replace("{price}", plan.price)}</p>
+                            </div>
+                        )}
+                        <div hidden={Boolean(promo)} data-xmas-off={promo ? "" : undefined}>
+                            <p class="mt-3">
+                                <span class="font-app text-4xl font-extrabold">{plan.price}</span>
+                                {plan.period && <span class="muted ml-1">{plan.period}</span>}
+                            </p>
+                            {plan.annualPrice && <p class="muted mt-1 text-sm">{plan.annualPrice}</p>}
+                        </div>
+                        <p class="mt-4 font-semibold">{plan.description}</p>
+                        <ul class="muted mb-6 mt-4 space-y-2 text-sm leading-relaxed">
+                            {plan.features.map((feature) => (
+                                <li class="flex gap-2">
+                                    <span class="material-symbols-outlined accent-text text-[18px]" aria-hidden="true">check</span>
+                                    <span>{feature}</span>
+                                </li>
+                            ))}
+                        </ul>
+                        <a href={plan.ctaHref} class:list={["pill mt-auto self-start", plan.badge ? "pill-fill" : "pill-line"]}>
+                            {plan.ctaLabel}
+                        </a>
+                    </div>
+                    );
+                })}
+            </div>
+        </div>
+    </section>
+
+    <!-- Reviews -->
+    <section class="mx-auto max-w-7xl px-6 py-24 md:px-16">
+        <div class="flex flex-wrap items-end justify-between gap-6">
+            <h2 class="font-app text-3xl font-extrabold tracking-tight sm:text-4xl">{reviewsUi[lang].title}</h2>
+            {rating && (
+                <p class="flex items-center gap-3">
+                    <span class="font-app text-4xl font-extrabold">{rating.value}</span>
+                    <span class="text-sm">
+                        <span class="block tracking-widest text-[#F5B400]" aria-hidden="true">★★★★★</span>
+                        <span class="muted">{rating.label}</span>
+                    </span>
+                </p>
+            )}
+        </div>
+        <div class="mt-12 grid grid-cols-1 gap-10 md:grid-cols-3">
+            {featuredReviews.map((review) => (
+                <figure class="quote pl-5">
+                    <blockquote class="font-app text-xl font-semibold leading-snug">“{review.body}”</blockquote>
+                    <figcaption class="muted mt-3 text-sm">{review.author} · Google Play</figcaption>
+                </figure>
+            ))}
+        </div>
+    </section>
+
+    <!-- Community -->
+    <section class="line-y scroll-mt-20" id="community">
+        <div class="mx-auto flex max-w-7xl flex-col gap-8 px-6 py-16 md:flex-row md:items-center md:justify-between md:px-16">
+            <div class="max-w-xl">
+                <h2 class="font-app text-2xl font-extrabold tracking-tight sm:text-3xl">{t.community.title}</h2>
+                <p class="muted mt-3 leading-relaxed">{t.community.description}</p>
+            </div>
+            <a
+                class="inline-flex shrink-0 items-center justify-center gap-3 self-start rounded-full bg-[#26A5E4] px-6 py-3 font-bold text-white transition hover:brightness-110 md:self-auto"
+                href={communityHref}
+                target="_blank"
+                rel="noreferrer"
+            >
+                <img src={TelegramLogo.src} alt="" class="h-5 w-5 object-contain" />
+                {t.community.button}
+            </a>
+        </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="alt scroll-mt-20 py-24" id="faq">
+        <div class="mx-auto max-w-3xl px-6 md:px-0">
+            <h2 class="font-app text-3xl font-extrabold tracking-tight sm:text-4xl">{t.faq.title}</h2>
+            <div class="mt-10">
+                {faqs.map((item) => (
+                    <details class="faq group py-5">
+                        <summary class="flex cursor-pointer list-none items-center justify-between gap-6 text-lg font-semibold">
+                            {item.question}
+                            <span class="material-symbols-outlined muted transition group-open:rotate-45" aria-hidden="true">add</span>
+                        </summary>
+                        <p class="muted mt-3 leading-relaxed">{item.answer}</p>
+                    </details>
+                ))}
+            </div>
+        </div>
+    </section>
+
+    <!-- Final CTA -->
+    <section class="mx-auto max-w-3xl px-6 py-28 text-center">
+        <h2 class="font-app text-4xl font-extrabold tracking-tight sm:text-5xl">{home.cta.title}</h2>
+        <p class="muted mx-auto mt-4 max-w-xl text-lg">{home.cta.description}</p>
+        <StoreButtons lang={lang} class="mt-8 justify-center" />
+        <p class="muted mt-12 text-sm">
+            {home.cta.resellers} <a href="#pricing" class="accent-text font-semibold hover:underline">{home.cta.resellersLink}</a>.
+        </p>
+    </section>
+</div>
+
+<script>
+    const slides = [...document.querySelectorAll<HTMLElement>("[data-slide]")];
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (slides.length > 1 && !reduceMotion) {
+        let current = 0;
+        setInterval(() => {
+            if (document.hidden) return;
+            slides[current].classList.remove("is-on");
+            current = (current + 1) % slides.length;
+            slides[current].classList.add("is-on");
+        }, 4200);
+    }
+
+    // Christmas offer: live countdown, and back to regular prices once it ends.
+    const countdown = document.querySelector<HTMLElement>("[data-countdown]");
+    if (countdown) {
+        const end = new Date(countdown.dataset.countdown!).getTime();
+        const units = JSON.parse(countdown.dataset.units!);
+        const value = countdown.querySelector<HTMLElement>("[data-countdown-value]")!;
+        const pad = (n: number) => String(n).padStart(2, "0");
+        const tick = () => {
+            const left = end - Date.now();
+            if (left <= 0) {
+                document.querySelectorAll("[data-xmas]").forEach((el) => el.remove());
+                document.querySelectorAll<HTMLElement>("[data-xmas-off]").forEach((el) => (el.hidden = false));
+                return false;
+            }
+            const minutes = Math.floor(left / 60000);
+            const days = Math.floor(minutes / 1440);
+            value.textContent = `${days} ${units.d} ${pad(Math.floor(minutes / 60) % 24)} ${units.h} ${pad(minutes % 60)} ${units.m}`;
+            return true;
+        };
+        if (tick()) {
+            const timer = setInterval(() => tick() || clearInterval(timer), 30000);
+        }
+    }
+</script>
+
+<style>
+    .step-num {
+        display: inline-flex;
+        height: 2.75rem;
+        width: 2.75rem;
+        align-items: center;
+        justify-content: center;
+        border-radius: 999px;
+        background: #07d9c4;
+        color: #0c1014;
+        font-size: 1.25rem;
+        font-weight: 800;
+    }
+
+    .plan + .plan {
+        border-top: 1px solid var(--line);
+    }
+
+    @media (min-width: 48rem) {
+        .plan + .plan {
+            border-top: 0;
+            border-left: 1px solid var(--line);
+        }
+    }
+
+    .badge {
+        background: #e0e938;
+        color: #1d2000;
+    }
+
+    /* Christmas: the brand's yellow and teal. */
+    .xmas-pill {
+        background: #e0e938;
+        color: #1d2000;
+        transition: filter 0.15s;
+    }
+
+    .xmas-pill:hover {
+        filter: brightness(1.05);
+    }
+
+    .xmas-pill .xmas-flake {
+        display: inline-flex;
+        height: 1.75rem;
+        width: 1.75rem;
+        align-items: center;
+        justify-content: center;
+        border-radius: 999px;
+        background: #0c1014;
+        color: #07d9c4;
+    }
+
+    .xmas-strip {
+        background: color-mix(in srgb, #07d9c4 10%, transparent);
+        border: 1px solid color-mix(in srgb, #07d9c4 35%, transparent);
+    }
+
+    .xmas-tag {
+        background: #07d9c4;
+        color: #0c1014;
+    }
+
+    .quote {
+        border-left: 3px solid #07d9c4;
+    }
+
+    .faq {
+        border-bottom: 1px solid var(--line);
+    }
+
+    .faq summary::-webkit-details-marker {
+        display: none;
+    }
+
+    .slide {
+        opacity: 0;
+        transition: opacity 0.8s ease;
+    }
+
+    .slide.is-on {
+        opacity: 1;
+    }
+
+    .noti {
+        opacity: 0;
+        transform: translateY(-120%);
+        transition:
+            opacity 0.4s ease,
+            transform 0.5s cubic-bezier(0.2, 0.9, 0.3, 1.2);
+    }
+
+    .slide.is-on .noti {
+        opacity: 1;
+        transform: none;
+        transition-delay: 0.6s;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .slide,
+        .noti {
+            transition: none;
+        }
+    }
+</style>

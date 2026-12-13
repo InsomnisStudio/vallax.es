@@ -5,9 +5,11 @@ sidebar:
   order: 3
 ---
 
-Vallax has three plans: **Free**, **Plus** and **Pro**. You can start for free and change plan whenever you want from the **Plans** screen in the app.
+Vallax has three plans: **Free**, **Plus** and **Pro**. You can start for free and change plan whenever you want from **Profile → Your plan** in the app.
 
-**Every plan gets listings at the same speed.** Vallax checks the platforms at the same frequency for everyone: no plan is notified before another. What changes is capacity and advanced features.
+**On Plus and Pro, notifications arrive instantly**, as soon as Vallax finds the listing. On the **Free** plan they arrive **about 10 minutes later**. Capacity and advanced features change too.
+
+If several notifications arrive at once on the Free plan, they are grouped into a single notification. And if you switch to Plus or Pro, the notifications that were waiting reach you right then.
 
 ## Comparison
 
@@ -15,9 +17,10 @@ Vallax has three plans: **Free**, **Plus** and **Pro**. You can start for free a
 |---|---|---|---|
 | Monthly price | €0 | €3.99 | €11.99 |
 | Annual price | €0 | €29.99 | €99.99 |
-| Active searches | 1 | 5 | 50 |
-| Keywords per search | 5 | 15 | 50 |
-| Platforms per search | 1 | 4 | 4 |
+| Notifications | 10 min later | Instant | Instant |
+| Active searches | 2 | 5 | Unlimited |
+| Keywords per search | 5 | 15 | Unlimited |
+| Platforms per search | 4 | 4 | 4 |
 | Regex and ignore regex | No | No | Yes |
 | AI tokens included per month | 0 | 0 | 25,000 |
 | Buy AI token packs | Yes | Yes | Yes |
@@ -26,8 +29,8 @@ Prices are those in Spain on the App Store and Google Play, taxes included. In o
 
 ### Which one is right for me?
 
-- **Free:** to watch a single search on one platform.
-- **Plus:** to follow several searches on every platform with more keywords.
+- **Free:** to watch a couple of searches when you are not in a hurry, with notifications 10 minutes later.
+- **Plus:** to follow several searches with instant notifications and more keywords.
 - **Pro:** for deep searching, with many searches, regex and 25,000 AI tokens every month.
 
 ## Pro free trial
@@ -41,13 +44,13 @@ The **Pro monthly** plan may include a **7-day free trial**, managed by the App 
 ## Subscribing, changing and cancelling
 
 - You subscribe from the app and the **App Store or Google Play** charges you. It renews automatically until you cancel.
-- To **cancel** or request a **refund**, use your store's subscription management (there is also a shortcut in **Plans → Manage subscription**).
-- If you change phone or reinstall the app, use **Restore purchase** on the plans screen.
+- To **cancel** or request a **refund**, use your store's subscription management (there is also a shortcut in **Profile → Your plan → Manage subscription**).
+- If you change phone or reinstall the app, use **Restore purchase** in **Profile → Your plan**.
 - Upgrading from Plus to Pro is immediate. If you downgrade from Pro to Plus, you usually keep Pro until the end of the period you already paid for.
 
 ## If you downgrade
 
-When your plan goes down (because you cancel, change plan or some days redeemed with points run out), **Vallax never deletes your searches**. Instead:
+When your plan goes down (because you cancel, change plan or some days redeemed with points run out), **Vallax does not delete your searches**. Instead:
 
 - Searches above the new limit are marked **Paused by your plan**, starting with the most recent.
 - Searches that use regex, or have more keywords or platforms than allowed, are also paused until you edit them to fit.
@@ -55,11 +58,13 @@ When your plan goes down (because you cancel, change plan or some days redeemed 
 
 A search you paused manually does not resume on its own.
 
+Keep in mind that a search that goes **a month without notifications and without you editing it** is deleted, even if it is paused. If you want to keep it, edit it or upgrade again before that month is up. More in [Limits](/en/docs/guides/limits#searches-with-no-notifications-for-a-month).
+
 ## AI tokens
 
 **AI tokens** are the balance used by Vallax's artificial intelligence features:
 
-- The [AI filter](/en/docs/guides/first-alert#ai-filter) in searches.
+- [AI review](/en/docs/guides/first-alert#artificial-intelligence) in searches.
 - The [How much is it?](/en/docs/guides/price-check) button, which estimates what an item sells for.
 
 **You do not need a paid plan to use AI.** Any plan can use it if it has tokens.
@@ -70,7 +75,7 @@ A search you paused manually does not resume on its own.
 |---|---|---|
 | Pro subscription (monthly or annual) | 25,000 per month | Renewed every month on your subscription date. Unused tokens do not roll over and are lost when you leave Pro |
 | Pro free trial | 1,000 | When the trial ends |
-| Basic pack | 10,000 for €2.99 | Never expire |
+| Basic pack | 10,000 for €4.99 | Never expire |
 | Popular pack | 50,000 for €8.99 | Never expire |
 | Pro pack | 100,000 for €14.99 | Never expire |
 | Points shop | 10,000 for 15 points | Never expire |
@@ -83,10 +88,10 @@ On the annual Pro plan you also get 25,000 tokens **every month**, not all at on
 On the **AI tokens** screen your balance is split into three:
 
 - **Monthly:** from your Pro subscription or free trial.
-- **Extra:** gifted with a points shop redemption.
+- **Bonus:** the ones gifted with a points shop redemption.
 - **From packs:** the ones you buy or redeem as a pack.
 
-Vallax spends the ones that expire first (monthly or extra) and leaves pack tokens for last. **Pack tokens never expire and are never lost when you change plan.**
+Vallax spends the ones that expire first (monthly or bonus) and leaves pack tokens for last. **Pack tokens never expire and are never lost when you change plan.**
 
 ## Get days of Plus or Pro for free
 

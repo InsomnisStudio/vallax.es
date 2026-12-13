@@ -1,5 +1,5 @@
 ---
-import HomePage from "../../components/landing/HomePage.astro";
+import SimpleHome from "../../components/landing/SimpleHome.astro";
 import LandingLayout from "../../layouts/LandingLayout.astro";
 import { translations, isLocale, locales, type Locale } from "../../i18n";
 import { featuredReviews, googlePlayUrl } from "../../data/reviews";
@@ -101,6 +101,7 @@ const structuredData = [
   navbar={t.navbar}
   footer={t.footer}
   structuredData={structuredData}
+  adaptiveTheme
 >
-  <HomePage lang={locale} t={t} />
+  <SimpleHome lang={locale} t={t} />
 </LandingLayout>

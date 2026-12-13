@@ -7,7 +7,7 @@ sidebar:
 
 Możesz połączyć konto Vallax z **ChatGPT**, **Claude**, **Gemini**, **Grok** lub dowolnym asystentem zgodnym z **MCP** i prosić o rzeczy własnymi słowami, tak jak prosiłbyś drugą osobę:
 
-- „Daj mi znać, gdy na Vinted pojawi się Nintendo Switch Lite poniżej 90 €”
+- „Daj mi znać, gdy na Wallapop pojawi się Nintendo Switch Lite poniżej 90 €”
 - „Za ile sprzedaje się używany iPhone 13 128 GB?”
 - „Jakie mam aktywne wyszukiwania?”
 - „Wstrzymaj moje wyszukiwania sneakersów”
@@ -63,18 +63,23 @@ Vallax działa z każdym asystentem, który pozwala dodawać konektory **MCP**, 
 ## Co może zrobić asystent
 
 - **Pokazać Twoje wyszukiwania** i wyjaśnić, co obserwuje każde z nich.
-- **Tworzyć nowe wyszukiwania** ze słowami kluczowymi, wykluczonymi słowami, ceną, platformami i kategorią.
+- **Tworzyć nowe wyszukiwania** ze słowami kluczowymi, wykluczonymi słowami, ceną, platformami, kategorią i okolicą. Może też dodać sprzedawców, polecenia dla AI, a w Pro regex. Może utworzyć kilka naraz (do 20).
 - **Zmieniać, wstrzymywać, wznawiać lub usuwać** wyszukiwania.
 - **Szukać ogłoszeń opublikowanych w tej chwili** na Wallapop, Vinted i Todocoleccion.
 - **Powiedzieć, za ile sprzedaje się dana rzecz** z drugiej ręki, zanim utworzysz wyszukiwanie.
 - **Pokazać ostatnie powiadomienia.**
-- **Odpowiadać na pytania o Vallax**: plany, tokeny AI, punkty i limity.
+- **Podać Twój plan, saldo tokenów i punkty** oraz Twój kod zaproszenia.
+- **Odpowiadać na pytania o Vallax**: plany, tokeny AI, punkty lub limity.
 
 ## Limity
 
 Wyszukiwania utworzone przez asystenta liczą się tak samo jak te z aplikacji, więc obowiązują te same [limity Twojego planu](/pl/docs/guides/plans).
 
-Wyszukiwanie ogłoszeń na żywo i ceny rynkowe są **bez limitu w Plus i Pro**. W planie **Darmowym** masz kilka zapytań dziennie.
+Wyszukiwanie ogłoszeń na żywo i sprawdzanie cen rynkowych:
+
+- W planie **Darmowym** masz **2 zapytania dziennie**, łącznie dla wyszukiwania ogłoszeń i cen. Odnawiają się o północy (czasu hiszpańskiego), a nieudane zapytania się nie liczą.
+- W **Plus i Pro** nie ma dziennego limitu.
+- We wszystkich planach, dla ochrony, obowiązuje maksymalnie **20 zapytań na 10 minut**.
 
 ## Prywatność i odłączanie
 

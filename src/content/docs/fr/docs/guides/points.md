@@ -5,7 +5,7 @@ sidebar:
   order: 5
 ---
 
-Les **points** sont une monnaie interne de Vallax qui s'échange dans la **boutique de points**. Tout se trouve dans la section **Inviter et gagner** de l'application.
+Les **points** sont une monnaie interne de Vallax qui s'échange dans la **boutique de points**. Tout se trouve dans **Perfil → Invita y gana puntos** (« Profil → Invitez et gagnez des points »).
 
 Les points **ne sont pas des tokens IA** : ce sont deux choses différentes, même si vous pouvez aussi obtenir des tokens avec des points.
 
@@ -13,12 +13,12 @@ Les points **ne sont pas des tokens IA** : ce sont deux choses différentes, mê
 
 Vous gagnez **1 point pour chaque ami** qui utilise votre code et crée sa première recherche.
 
-1. Dans **Inviter et gagner → Inviter**, vous trouverez **votre code**. Copiez-le ou appuyez sur **Partager le code**.
+1. Dans **Invita y gana → Invitar** (« Invitez et gagnez → Inviter »), vous trouverez **votre code**. Copiez-le ou appuyez sur **Compartir código** (« Partager le code »).
 2. Votre ami télécharge Vallax et crée un compte.
-3. Dans l'application, votre ami va dans **Inviter et gagner → Gagner** et saisit votre code. Il doit le faire pendant ses **2 premiers jours** après la création du compte.
+3. Dans l'application, votre ami va dans **Invita y gana → Ganar** (« Gagner ») et saisit votre code. Il doit le faire pendant ses **2 premiers jours** après la création du compte.
 4. Quand votre ami crée sa **première recherche**, vous recevez **1 point** et une notification.
 
-> **Important :** le lien d'invitation mène seulement au téléchargement de l'application. **Il ne compte pas à lui seul** : votre ami doit saisir le code dans **Inviter et gagner → Gagner**.
+> **Important :** le lien d'invitation mène seulement au téléchargement de l'application. **Il ne compte pas à lui seul** : votre ami doit saisir le code dans **Invita y gana → Ganar**.
 
 ### Conditions
 
@@ -54,4 +54,4 @@ Nous vous prévenons avant la fin des jours échangés. Quand ils se terminent, 
 
 ## Mouvements
 
-Dans **Inviter et gagner**, vous voyez votre solde, le nombre d'amis invités et l'historique des **mouvements** : codes utilisés, échanges dans la boutique et points reçus.
+Dans **Invita y gana**, vous voyez votre solde, combien de points vous avez gagnés ce mois-ci (sur un maximum de 20), combien d'amis vous avez invités, combien n'ont pas encore créé leur première recherche et l'historique des **mouvements** : codes utilisés, échanges dans la boutique et points reçus.

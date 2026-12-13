@@ -7,7 +7,7 @@ sidebar:
 
 Puoi collegare il tuo account Vallax a **ChatGPT**, **Claude**, **Gemini**, **Grok** o qualsiasi assistente compatibile con **MCP** e chiedergli le cose con parole tue, come le chiederesti a una persona:
 
-- «Avvisami quando esce una Nintendo Switch Lite sotto i 90 € su Vinted»
+- «Avvisami quando esce una Nintendo Switch Lite sotto i 90 € su Wallapop»
 - «Quanto si vende un iPhone 13 da 128 GB usato?»
 - «Quali ricerche ho attive?»
 - «Metti in pausa le mie ricerche di sneaker»
@@ -63,18 +63,23 @@ Vallax funziona con qualsiasi assistente che permetta di aggiungere connettori *
 ## Cosa può fare l'assistente
 
 - **Vedere le tue ricerche** e spiegarti cosa controlla ognuna.
-- **Creare nuove ricerche** con parole chiave, parole da escludere, prezzo, piattaforme e categoria.
+- **Creare nuove ricerche** con parole chiave, parole da escludere, prezzo, piattaforme, categoria e zona. Può anche aggiungere venditori, istruzioni per l'IA e, con Pro, regex. Può crearne diverse in una volta (fino a 20).
 - **Modificare, mettere in pausa, riattivare o eliminare** ricerche.
-- **Trovare annunci pubblicati in questo momento** su Wallapop, Vinted e Todocoleccion.
+- **Cercare annunci pubblicati in questo momento** su Wallapop, Vinted e Todocoleccion.
 - **Dirti a quanto si vende un articolo** usato prima di creare la ricerca.
-- **Mostrarti gli ultimi avvisi.**
+- **Mostrarti i tuoi ultimi avvisi.**
+- **Dirti il tuo piano, il saldo di token e i tuoi punti**, e darti il tuo codice di invito.
 - **Rispondere a domande su Vallax**: piani, token IA, punti o limiti.
 
 ## Limiti
 
 Le ricerche create dall'assistente contano come quelle che crei nell'app, quindi valgono gli stessi [limiti del tuo piano](/it/docs/guides/plans).
 
-La ricerca di annunci in diretta e i prezzi di mercato sono **illimitati con Plus e Pro**. Con il piano **Gratis** hai poche consultazioni al giorno.
+Cercare annunci in diretta e consultare i prezzi di mercato:
+
+- Con il piano **Gratis** hai **2 consultazioni al giorno**, tra ricerche di annunci e prezzi. Si rinnovano a mezzanotte (ora spagnola) e le consultazioni che non vanno a buon fine non contano.
+- Con **Plus e Pro** non c'è un limite giornaliero.
+- Su tutti i piani, come protezione, c'è un massimo di **20 consultazioni ogni 10 minuti**.
 
 ## Privacy e scollegamento
 

@@ -16,7 +16,7 @@ You get a notification and the question is always the same: **is it a good price
 ## What it shows you
 
 - **Sells for about…** The reference price that item is selling for.
-- **Costs you about…** What the listing would cost you, adding buyer protection and shipping. Shipping is approximate.
+- **It costs you about…** What the listing would cost you, adding buyer protection and shipping. Shipping is approximate.
 - **Margin.** The difference, as a percentage, between what it costs you and what you could get by reselling it.
 - **Relevant listings.** The listings used to calculate the price. Check them before deciding.
 
@@ -28,11 +28,11 @@ Each check uses **AI tokens** based on its real cost, and at the end you will se
 
 - You need some balance (more than **20 tokens**) to run a check.
 - It is available on **every plan**, including Free, as long as you have tokens.
-- If you already checked a notification's price using the full photo, checking it again does not spend tokens again.
+- If you already checked a notification's price using the full photo and it found enough similar listings, checking it again does not spend tokens again. Checks with a crop always spend tokens.
 
 How to get tokens: [Plans and AI tokens](/en/docs/guides/plans#ai-tokens).
 
 ## Keep in mind
 
 - It is an **estimate** based on published listings, not a guaranteed price.
-- It only works on notifications that still exist. If the notification was deleted and only the copy in your favourites remains, it cannot be calculated.
+- It only works on notifications that still exist. Notifications are deleted after 24 hours: if only the copy in your favourites remains, it cannot be calculated.

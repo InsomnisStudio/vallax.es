@@ -1,73 +1,39 @@
 ---
-import MetaPixel from "../components/analytics/MetaPixel.astro";
-import { GA_MEASUREMENT_ID } from "../components/analytics/config";
-
-const title = "Redirecting...";
-const description = "Tracking QR entry and redirecting to the homepage.";
-const measurementId = GA_MEASUREMENT_ID;
+// QR entry point for printed material: /go?from=<origen>[&to=/ruta].
+// Turns `from` into UTM params and forwards them to the landing, so GA attributes
+// the session to the campaign and StoreButtons tags the store links with it.
+// UTM params already present in the QR URL take precedence.
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang="es">
     <head>
         <meta charset="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
         <meta name="robots" content="noindex,nofollow" />
-        <meta name="description" content={description} />
-        <meta http-equiv="refresh" content="3;url=/" />
-        <title>{title}</title>
-        <MetaPixel />
-    </head>
-    <body>
-        <p>Redirecting...</p>
-
-        <script define:vars={{ measurementId }}>
+        <title>Vallax</title>
+        <noscript><meta http-equiv="refresh" content="0;url=/" /></noscript>
+        <script is:inline>
             const params = new URLSearchParams(window.location.search);
             const from = (params.get("from") || "unknown")
                 .trim()
                 .toLowerCase()
                 .replace(/[^a-z0-9_-]/g, "")
                 .slice(0, 64) || "unknown";
-            const redirectTarget = params.get("to") || "/";
-            const redirectTo = redirectTarget.startsWith("/")
-                ? redirectTarget
-                : "/";
 
-            function finishRedirect() {
-                window.location.replace(redirectTo);
-            }
+            // Same-origin paths only: "//host" and "/\host" would leave the site.
+            const to = params.get("to") || "/";
+            const target = new URL(
+                /^\/(?![/\\])/.test(to) ? to : "/",
+                window.location.origin,
+            );
 
-            if (!measurementId) {
-                finishRedirect();
-            } else {
-                window.dataLayer = window.dataLayer || [];
-                window.gtag = window.gtag || function () {
-                    window.dataLayer.push(arguments);
-                };
+            target.searchParams.set("utm_source", params.get("utm_source") || "qr");
+            target.searchParams.set("utm_medium", params.get("utm_medium") || "print");
+            target.searchParams.set("utm_campaign", params.get("utm_campaign") || from);
 
-                const script = document.createElement("script");
-                script.async = true;
-                script.src =
-                    `https://www.googletagmanager.com/gtag/js?id=${measurementId}`;
-
-                script.addEventListener("load", () => {
-                    window.gtag("js", new Date());
-                    window.gtag("config", measurementId, {
-                        send_page_view: true,
-                    });
-                    window.gtag("event", "qr_visit", {
-                        entry_from: from,
-                        redirect_to: redirectTo,
-                    });
-
-                    // setTimeout(finishRedirect, 250);
-                });
-
-                script.addEventListener("error", finishRedirect);
-                document.head.appendChild(script);
-
-                setTimeout(finishRedirect, 1500);
-            }
+            window.location.replace(target.pathname + target.search + target.hash);
         </script>
-    </body>
+    </head>
+    <body></body>
 </html>

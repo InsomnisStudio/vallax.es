@@ -1,6 +1,7 @@
 ---
 import { getCollection, render } from "astro:content";
 import LandingLayout from "../../../layouts/LandingLayout.astro";
+import StoreButtons from "../../../components/landing/StoreButtons.astro";
 import { translations } from "../../../i18n";
 
 export async function getStaticPaths() {
@@ -67,32 +68,32 @@ const postHref = (id: string) => `/es/blog/${id.replace(/\.md$/, "")}/`;
     publishedAt={publishedAt}
     modifiedAt={modifiedAt}
     onlyCurrentLocale
+    adaptiveTheme
 >
-    <article class="blog-article text-white">
-        <header class="px-6 pb-14 pt-36 md:px-16 md:pb-20 md:pt-44">
-            <div class="mx-auto max-w-5xl">
-                <a href="/es/blog/" class="text-xs font-black uppercase tracking-[0.2em] text-primary">Blog de Vallax</a>
-                <h1 class="mt-7 max-w-5xl text-4xl font-black leading-[1.02] tracking-[-0.045em] md:text-6xl lg:text-7xl">{post.data.title}</h1>
-                <p class="mt-7 max-w-3xl text-xl leading-8 text-white/60">{post.data.excerpt}</p>
-                <div class="mt-8 flex flex-wrap gap-x-5 gap-y-2 text-sm text-white/40">
+    <div class="casual">
+        <article>
+            <header class="mx-auto max-w-4xl px-6 pb-10 pt-32 md:px-16 lg:pt-40">
+                <a href="/es/blog/" class="muted inline-flex items-center gap-1 text-sm font-semibold hover:underline">
+                    <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_back</span>Blog
+                </a>
+                <h1 class="font-app mt-5 text-4xl font-extrabold leading-[1.1] tracking-tight sm:text-5xl">{post.data.title}</h1>
+                <p class="muted mt-5 text-lg leading-relaxed sm:text-xl">{post.data.excerpt}</p>
+                <p class="muted mt-6 flex flex-wrap gap-x-4 gap-y-1 text-sm">
                     <time datetime={publishedAt}>Publicado el {formatDate(post.data.publishedAt)}</time>
                     {modifiedAt !== publishedAt && <time datetime={modifiedAt}>Actualizado el {formatDate(post.data.modifiedAt)}</time>}
-                    <span>Por Vallax</span>
-                </div>
-            </div>
-        </header>
-
-        <div class="mx-auto max-w-7xl px-6 md:px-16">
-            <img src={post.data.image} width="1200" height="630" alt={post.data.imageAlt} fetchpriority="high" decoding="async" class="aspect-[1200/630] w-full object-cover" />
-            {post.data.imageCredit && post.data.imageCreditUrl && (
-                <p class="mt-3 text-right text-xs text-white/35">
-                    Foto: <a href={post.data.imageCreditUrl} target="_blank" rel="noreferrer" class="transition hover:text-primary">{post.data.imageCredit}</a>
                 </p>
-            )}
-        </div>
+            </header>
 
-        <div class="mx-auto grid max-w-7xl gap-14 px-6 py-16 md:px-16 md:py-24 lg:grid-cols-[minmax(0,760px)_220px] lg:justify-between">
-            <div class="blog-prose">
+            <figure class="mx-auto max-w-5xl px-6 md:px-16">
+                <img src={post.data.image} width="1200" height="630" alt={post.data.imageAlt} fetchpriority="high" decoding="async" class="aspect-[1200/630] w-full rounded-[2rem] object-cover" />
+                {post.data.imageCredit && post.data.imageCreditUrl && (
+                    <figcaption class="muted mt-3 text-right text-xs">
+                        Foto: <a href={post.data.imageCreditUrl} target="_blank" rel="noreferrer" class="hover:underline">{post.data.imageCredit}</a>
+                    </figcaption>
+                )}
+            </figure>
+
+            <div class="blog-prose mx-auto max-w-3xl px-6 py-14 md:px-0 md:py-20">
                 <Content />
                 {faq.length > 0 && (
                     <>
@@ -106,27 +107,33 @@ const postHref = (id: string) => `/es/blog/${id.replace(/\.md$/, "")}/`;
                     </>
                 )}
             </div>
-            <aside class="lg:sticky lg:top-28 lg:self-start">
-                <p class="text-xs font-black uppercase tracking-[0.2em] text-white/35">Pasa a la acción</p>
-                <a href={post.data.ctaHref} class="mt-5 block border-l-2 border-primary pl-5 text-lg font-black leading-7 text-white transition hover:text-primary">{post.data.ctaLabel}</a>
-                <p class="mt-10 text-xs leading-5 text-white/35">
+        </article>
+
+        <section class="alt py-20">
+            <div class="mx-auto max-w-3xl px-6 text-center">
+                <h2 class="font-app text-3xl font-extrabold tracking-tight sm:text-4xl">{post.data.ctaLabel}</h2>
+                <p class="muted mt-4 text-lg">Dinos qué buscas y te avisamos en cuanto salga. Es gratis.</p>
+                <StoreButtons lang="es" class="mt-8 justify-center" />
+            </div>
+        </section>
+
+        {allPosts.length > 0 && (
+            <section class="mx-auto max-w-3xl px-6 py-20 md:px-0">
+                <h2 class="font-app text-xl font-bold">Sigue leyendo</h2>
+                <ul class="line-t mt-4">
+                    {allPosts.map((related) => (
+                        <li class="line-b">
+                            <a href={postHref(related.id)} class="group flex items-center justify-between gap-6 py-5">
+                                <span class="font-semibold group-hover:underline">{related.data.title}</span>
+                                <span class="material-symbols-outlined muted" aria-hidden="true">arrow_forward</span>
+                            </a>
+                        </li>
+                    ))}
+                </ul>
+                <p class="muted mt-10 text-xs leading-relaxed">
                     Vallax es un servicio independiente. No está afiliado, patrocinado ni avalado por Wallapop, Vinted, Milanuncios ni Todocolección. Son marcas registradas de sus respectivos titulares y se citan únicamente con fines descriptivos.
                 </p>
-            </aside>
-        </div>
-    </article>
-
-    <section class="border-t border-white/10 px-6 py-20 text-white md:px-16 md:py-28">
-        <div class="mx-auto max-w-7xl">
-            <h2 class="text-3xl font-black tracking-tight md:text-5xl">Sigue afinando la búsqueda</h2>
-            <div class="mt-10 border-t border-white/10">
-                {allPosts.map((related) => (
-                    <a href={postHref(related.id)} class="group grid gap-3 border-b border-white/10 py-7 md:grid-cols-[1fr_auto] md:items-center">
-                        <span class="text-xl font-bold transition group-hover:text-primary md:text-2xl">{related.data.title}</span>
-                        <span class="material-symbols-outlined text-primary">north_east</span>
-                    </a>
-                ))}
-            </div>
-        </div>
-    </section>
+            </section>
+        )}
+    </div>
 </LandingLayout>

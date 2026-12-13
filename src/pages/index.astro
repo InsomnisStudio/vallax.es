@@ -50,7 +50,8 @@ const languages = [
                 navigator.language.slice(0, 2),
             ];
             const locale = browser.find((l) => supported.includes(l)) || "es";
-            location.replace(`/${locale}/`);
+            // Keep the query so UTM params (e.g. from /go) reach the landing.
+            location.replace(`/${locale}/${location.search}${location.hash}`);
         </script>
     </head>
     <body>

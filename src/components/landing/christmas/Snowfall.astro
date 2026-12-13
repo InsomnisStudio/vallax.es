@@ -1,0 +1,59 @@
+---
+// Light snow across the page during the Christmas campaign. It sits under the
+// navbar, never catches clicks and stays off with reduced motion.
+import { christmas } from "../../../data/christmas";
+
+// [left %, size px, duration s, delay s]
+const flakes = Array.from({ length: 28 }, (_, i) => [(i * 37) % 100, 3 + (i % 3) * 1.5, 12 + (i % 5) * 3, -((i * 7) % 20)]);
+---
+
+<div class="snowfall" aria-hidden="true" data-xmas>
+    {flakes.map(([left, size, duration, delay]) => (
+        <span style={`left:${left}%;width:${size}px;height:${size}px;animation-duration:${duration}s;animation-delay:${delay}s`} />
+    ))}
+</div>
+
+<!-- Drops the campaign once it ends, even if the site wasn't rebuilt. -->
+<script is:inline define:vars={{ end: christmas.end }}>
+    if (Date.now() >= new Date(end).getTime()) {
+        document.querySelectorAll("[data-xmas]").forEach((el) => el.remove());
+        document.querySelectorAll("[data-xmas-off]").forEach((el) => (el.hidden = false));
+    }
+</script>
+
+<style>
+    .snowfall {
+        position: fixed;
+        inset: 0;
+        z-index: 40;
+        overflow: hidden;
+        pointer-events: none;
+    }
+
+    .snowfall span {
+        position: absolute;
+        top: -10px;
+        border-radius: 999px;
+        background: #ffffff;
+        opacity: 0.7;
+        animation: snowfall linear infinite;
+    }
+
+    /* White snow is invisible on the off-white background: use the brand teal. */
+    :global(:root[data-theme="light"] .adaptive-theme) .snowfall span {
+        background: #07d9c4;
+        opacity: 0.45;
+    }
+
+    @keyframes snowfall {
+        to {
+            transform: translate3d(30px, calc(100vh + 20px), 0);
+        }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .snowfall {
+            display: none;
+        }
+    }
+</style>

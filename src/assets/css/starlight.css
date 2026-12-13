@@ -1,3 +1,5 @@
+@import url("https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap");
+
 :root {
   --sl-text-h2: 1.875rem;
   --sl-text-h3: 1.125rem;
@@ -18,4 +20,25 @@
     --sl-text-h2: 2.125rem;
     --sl-text-h3: 1.25rem;
   }
+}
+
+/* The app's palette and typeface (flutter_vallax AppPalette), so the docs
+   read as the same product as the app and vallax.es. */
+:root {
+  --sl-font: "Manrope", sans-serif;
+  --sl-color-accent-low: #0b3a36;
+  --sl-color-accent: #07d9c4;
+  --sl-color-accent-high: #b4f5ee;
+  --sl-color-bg: #0c1014;
+  --sl-color-bg-nav: #11171f;
+  --sl-color-bg-sidebar: #0c1014;
+}
+
+:root[data-theme="light"] {
+  --sl-color-accent-low: #c9f3ee;
+  --sl-color-accent: #007a6e;
+  --sl-color-accent-high: #00413b;
+  --sl-color-bg: #effefb;
+  --sl-color-bg-nav: #effefb;
+  --sl-color-bg-sidebar: #effefb;
 }

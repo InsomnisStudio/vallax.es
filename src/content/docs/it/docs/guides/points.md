@@ -5,7 +5,7 @@ sidebar:
   order: 5
 ---
 
-I **punti** sono una moneta interna di Vallax che si riscatta nel **negozio punti**. È tutto nella sezione **Invita e guadagna** dell'app.
+I **punti** sono una moneta interna di Vallax che si riscatta nel **negozio punti**. È tutto in **Perfil → Invita y gana puntos** (Profilo → Invita e guadagna punti).
 
 I punti **non sono token IA**: sono cose diverse, anche se con i punti puoi ottenere anche token.
 
@@ -13,12 +13,12 @@ I punti **non sono token IA**: sono cose diverse, anche se con i punti puoi otte
 
 Guadagni **1 punto per ogni amico** che usa il tuo codice e crea la sua prima ricerca.
 
-1. In **Invita e guadagna → Invita** trovi **il tuo codice**. Copialo o tocca **Condividi codice**.
+1. In **Invita y gana → Invitar** (Invita e guadagna → Invita) trovi **il tuo codice**. Copialo o tocca **Compartir código** (Condividi codice).
 2. Il tuo amico scarica Vallax e crea un account.
-3. Nell'app, il tuo amico va in **Invita e guadagna → Guadagna** e inserisce il tuo codice. Deve farlo entro i suoi **primi 2 giorni** dalla creazione dell'account.
+3. Nell'app, il tuo amico va in **Invita y gana → Ganar** (Guadagna) e inserisce il tuo codice. Deve farlo entro i suoi **primi 2 giorni** dalla creazione dell'account.
 4. Quando il tuo amico crea la sua **prima ricerca**, ricevi **1 punto** e una notifica.
 
-> **Importante:** il link di invito porta solo al download dell'app. **Da solo non conta**: il tuo amico deve inserire il codice in **Invita e guadagna → Guadagna**.
+> **Importante:** il link di invito porta solo al download dell'app. **Da solo non conta**: il tuo amico deve inserire il codice in **Invita y gana → Ganar**.
 
 ### Condizioni
 
@@ -54,4 +54,4 @@ Ti avvisiamo prima che finiscano i giorni riscattati. Quando finiscono, il tuo p
 
 ## Movimenti
 
-In **Invita e guadagna** puoi vedere il tuo saldo, quanti amici hai invitato e lo storico dei **movimenti**: codici usati, riscatti nel negozio e punti ricevuti.
+In **Invita y gana** puoi vedere il tuo saldo, quanti punti hai guadagnato questo mese (su un massimo di 20), quanti amici hai invitato, quanti non hanno ancora creato la loro prima ricerca e lo storico dei **movimientos** (movimenti): codici usati, riscatti nel negozio e punti ricevuti.

@@ -1,41 +1,48 @@
 ---
 title: Limits and safety pauses
-description: Understand why a search may temporarily stop notifying you.
+description: Understand why a search may stop notifying you or disappear.
 sidebar:
   order: 6
 ---
 
-There is one important thing worth knowing: Vallax has safety limits to prevent your account from generating too many notifications in a very short time.
+There is one important thing worth knowing: Vallax has a few safety limits to prevent your account from generating too many notifications in a very short time.
 
 It is not a bug. It is a protection to avoid abnormal behaviour and keep the system stable. These limits are **the same on every plan**.
 
 ## Global notification limit
 
-Your account has a global limit of **240 notifications per minute**.
+Your account has a global limit of **240 matched listings per minute**, across all your searches. Every listing that matches your filters counts, including the ones the AI discards afterwards.
 
-That means that, across all your searches, with or without AI, you cannot exceed that rate.
+If together they exceed that limit, Vallax **turns off all your searches** and sends you a notification. Then:
 
-If together they exceed that limit, Vallax **will temporarily stop all your searches**. During that time:
-
-- Even if you turn them back on, **you will not receive notifications**.
-- You will have to wait **1 minute** for them to work normally again.
+- Your searches **do not turn back on by themselves**: you have to turn them back on yourself from the **Searches** tab.
+- For **1 minute** after the cut-off you will not receive notifications, even if you turn them on.
 
 ## AI search limit
 
-Searches that use AI have a stricter global limit: **20 analyses per minute**.
+Searches that use AI have a stricter global limit: **20 analyses per minute** across all of them.
 
-That means that, across all your AI searches, you cannot exceed that cap.
+If the AI has to review more than 20 listings in one minute, Vallax **turns off all your searches that use AI**. Your other searches keep working. To use them again, turn them back on, ideally after refining them so the AI reviews fewer listings.
 
-If AI analysis fires more than 20 times in one minute across all of them, Vallax **will turn off all your searches that use AI**. In that case:
+## Paused because notifications are not getting through
 
-- Even if you turn them back on, **you will not receive notifications**.
-- You will have to wait **2 minutes** for them to work again.
+If Vallax cannot deliver notifications to any phone on your account (for example, because you uninstalled the app or turned off notifications), it **pauses all your searches** and lets you know. Open the app again, check that notifications are allowed and turn your searches back on.
 
 ## Paused by your plan
 
 This is different from safety pauses. If you see a search marked **Paused by your plan**, your current plan does not cover it: you have more active searches than it allows, or it uses regex, keywords or platforms above its limit.
 
 You can edit it to fit or upgrade your plan. See [If you downgrade](/en/docs/guides/plans#if-you-downgrade).
+
+## Searches with no notifications for a month
+
+If a search goes **30 days without finding any listing and without you editing it**, Vallax deletes it and sends you a notification. This includes paused searches, including those **paused by your plan**, because while they are paused they find nothing.
+
+If you want to keep a search that has gone a while without notifications, edit it: any change restarts the month from zero. And if it does get deleted, you can create it again whenever you want.
+
+## Your notifications last 24 hours
+
+Notifications are deleted from the **Alerts** tab after 24 hours. If you want to keep one, mark it with the **heart** and you will have it in **Favorites**.
 
 ## What this means in practice
 
@@ -47,11 +54,11 @@ If a search triggers too often, it is usually too broad. For example:
 
 ## Recommendation
 
-If a search keeps stopping, make it more precise:
+If a search keeps getting turned off, make it more precise:
 
 - Refine your **keywords**.
 - Add **ignored words** and a **maximum price** to remove noise.
-- Use **See latest matches** to check how many notifications per day it generates before saving it.
+- Check how many **alerts a day** the form shows before saving it, or use **Test search** on a search you already saved.
 - Use **AI** only when you really need it.
 
 The more refined a search is, the more useful your notifications will be and the less likely you are to hit these limits.

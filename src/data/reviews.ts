@@ -29,36 +29,18 @@ export const featuredReviews = [
 
 export const reviewsUi: Record<
     Locale,
-    { eyebrow: string; title: string; description: string; source: string }
+    {
+        title: string;
+        // Only for locales whose App Store storefront actually has ratings.
+        appStoreRating?: { value: string; label: string };
+    }
 > = {
     es: {
-        eyebrow: "Opiniones verificadas",
-        title: "Lo que dicen quienes llegan primero",
-        description: "Reseñas publicadas por usuarios reales de Vallax en Google Play.",
-        source: "Ver Vallax en Google Play",
+        title: "Lo que dicen quienes ya la usan",
+        appStoreRating: { value: "5,0", label: "en el App Store" },
     },
-    en: {
-        eyebrow: "Verified reviews",
-        title: "What early adopters say",
-        description: "Reviews posted by real Vallax users on Google Play.",
-        source: "View Vallax on Google Play",
-    },
-    fr: {
-        eyebrow: "Avis vérifiés",
-        title: "Ce qu'en disent les utilisateurs",
-        description: "Avis publiés par de vrais utilisateurs de Vallax sur Google Play.",
-        source: "Voir Vallax sur Google Play",
-    },
-    it: {
-        eyebrow: "Recensioni verificate",
-        title: "Cosa dicono gli utenti",
-        description: "Recensioni pubblicate da utenti reali di Vallax su Google Play.",
-        source: "Vedi Vallax su Google Play",
-    },
-    pl: {
-        eyebrow: "Zweryfikowane opinie",
-        title: "Co mówią użytkownicy",
-        description: "Opinie prawdziwych użytkowników Vallax opublikowane w Google Play.",
-        source: "Zobacz Vallax w Google Play",
-    },
+    en: { title: "What people who use it say" },
+    fr: { title: "Ce qu'en disent ceux qui l'utilisent" },
+    it: { title: "Cosa dice chi la usa già" },
+    pl: { title: "Co mówią użytkownicy" },
 };

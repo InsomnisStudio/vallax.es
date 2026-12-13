@@ -4,7 +4,10 @@ import GoogleAnalytics from "../components/analytics/GoogleAnalytics.astro";
 import MetaPixel from "../components/analytics/MetaPixel.astro";
 import Logo from "../images/logo_vertical.svg";
 import { locales, type Translation, type Locale } from "../i18n";
-import { proposalsUi } from "../data/proposals";
+import { platformPages, solutionPages } from "../data/seo-pages";
+import { isChristmasLive } from "../data/christmas";
+import SantaHat from "../components/landing/christmas/SantaHat.astro";
+import Snowfall from "../components/landing/christmas/Snowfall.astro";
 
 interface Props {
     lang: Locale;
@@ -18,6 +21,8 @@ interface Props {
     modifiedAt?: string;
     onlyCurrentLocale?: boolean;
     noindex?: boolean;
+    // Light by default, with a sun/moon toggle in the navbar. Pages without it stay dark.
+    adaptiveTheme?: boolean;
 }
 
 const {
@@ -32,8 +37,16 @@ const {
     modifiedAt,
     onlyCurrentLocale = false,
     noindex = false,
+    adaptiveTheme = false,
 } = Astro.props as Props;
 const site = Astro.site ?? new URL("https://vallax.es");
+const themeToggleLabel = {
+    es: "Cambiar entre modo claro y oscuro",
+    en: "Switch between light and dark mode",
+    fr: "Basculer entre mode clair et sombre",
+    it: "Passa dalla modalità chiara a quella scura",
+    pl: "Przełącz tryb jasny i ciemny",
+}[lang];
 const hreflangByLocale: Record<Locale, string> = {
     es: "es-ES",
     en: "en",
@@ -67,6 +80,18 @@ const xDefault = isLocalizedPath
     ? new URL(`/es${pathWithoutLocale}`, site)
     : canonical;
 const homeHref = `/${lang}/`;
+const christmas = isChristmasLive();
+const guidesTitle: Record<Locale, string> = {
+    es: "Guías",
+    en: "Guides",
+    fr: "Guides",
+    it: "Guide",
+    pl: "Poradniki",
+};
+const guideLinks = [
+    ...platformPages.map((page) => ({ href: `/${lang}/platforms/${page.slug}/`, title: page.locale[lang].title })),
+    ...solutionPages.map((page) => ({ href: `/${lang}/solutions/${page.slug}/`, title: page.locale[lang].title })),
+];
 const languageLinks = isLocalizedPath
     ? localeAlternates.map((alternate) => ({
           href: alternate.url.pathname,
@@ -93,8 +118,19 @@ const rights = footer.rights.replace(/©\s*\d{4}/, `© ${currentYear}`);
 ---
 
 <!doctype html>
-<html lang={lang}>
+<html lang={lang} data-theme={adaptiveTheme ? "light" : "dark"}>
     <head>
+        {adaptiveTheme && (
+            // Before first paint, so a saved dark choice doesn't flash light.
+            // Shares Starlight's key, so the docs and the site keep one choice.
+            <script is:inline>
+                try {
+                    if (localStorage.getItem("starlight-theme") === "dark") {
+                        document.documentElement.dataset.theme = "dark";
+                    }
+                } catch {}
+            </script>
+        )}
         <meta charset="UTF-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
 
@@ -152,15 +188,16 @@ const rights = footer.rights.replace(/©\s*\d{4}/, `© ${currentYear}`);
             rel="stylesheet"
         />
     </head>
-    <body class="dark selection:bg-primary/30">
+    <body class:list={["selection:bg-primary/30", adaptiveTheme ? "adaptive-theme" : "dark"]}>
         <nav
             class="fixed top-0 z-50 w-full border-b border-white/5 bg-background/80 backdrop-blur-xl"
         >
             <div
                 class="mx-auto flex h-20 w-full max-w-7xl items-center justify-between px-6 md:px-16"
             >
-                <a href={homeHref} class="flex h-8 items-center md:h-10">
+                <a href={homeHref} class="relative flex h-8 items-center md:h-10">
                     <Logo class="site-logo" />
+                    {christmas && <SantaHat />}
                 </a>
                 <div class="hidden items-center gap-10 md:flex">
                     <a
@@ -187,12 +224,6 @@ const rights = footer.rights.replace(/©\s*\d{4}/, `© ${currentYear}`);
                     >
                         {navbar.links.community}
                     </a>
-                    <a
-                        class="text-sm font-semibold text-on-surface-variant transition-colors hover:text-primary"
-                        href={`/${lang}/proposals/`}
-                    >
-                        {proposalsUi[lang].navLabel}
-                    </a>
                     {lang === "es" && (
                         <a
                             class="text-sm font-semibold text-on-surface-variant transition-colors hover:text-primary"
@@ -202,7 +233,24 @@ const rights = footer.rights.replace(/©\s*\d{4}/, `© ${currentYear}`);
                         </a>
                     )}
                 </div>
-                <div class="flex items-center">
+                <div class="flex items-center gap-2">
+                    {adaptiveTheme && (
+                        <button
+                            type="button"
+                            class="theme-toggle flex h-9 w-9 items-center justify-center rounded-full border border-white/10 bg-white/5 text-white/70 transition-colors hover:border-white/30 hover:text-white"
+                            aria-label={themeToggleLabel}
+                            title={themeToggleLabel}
+                            data-theme-toggle
+                        >
+                            <svg class="icon-moon h-[18px] w-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z" />
+                            </svg>
+                            <svg class="icon-sun h-[18px] w-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <circle cx="12" cy="12" r="4" />
+                                <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+                            </svg>
+                        </button>
+                    )}
                     <details class="language-dropdown hidden lg:block">
                         <summary
                             class="flex cursor-pointer items-center gap-2 rounded-full border border-white/10 bg-white/5 px-3 py-2 text-xs font-bold text-white/70 transition-colors hover:border-white/30 hover:text-white"
@@ -236,6 +284,16 @@ const rights = footer.rights.replace(/©\s*\d{4}/, `© ${currentYear}`);
                 </div>
             </div>
         </nav>
+        {christmas && <Snowfall />}
+
+        {adaptiveTheme && (
+            <svg class="absolute h-0 w-0" aria-hidden="true">
+                <!-- Turns the white marketplace logos solid dark on light backgrounds, dropping their soft shadows. -->
+                <filter id="logo-ink" color-interpolation-filters="sRGB">
+                    <feColorMatrix type="matrix" values="0 0 0 0 0.05  0 0 0 0 0.06  0 0 0 0 0.08  2 0 0 1 -2" />
+                </filter>
+            </svg>
+        )}
 
         <main>
             <slot />
@@ -243,7 +301,7 @@ const rights = footer.rights.replace(/©\s*\d{4}/, `© ${currentYear}`);
 
         <footer class="w-full border-t border-white/5 bg-black/40 py-14">
             <div class="mx-auto max-w-7xl px-6 md:px-16">
-                <div class="mb-10 grid grid-cols-2 gap-10 md:grid-cols-4">
+                <div class="mb-10 grid grid-cols-2 gap-10 lg:grid-cols-6">
                     <div class="col-span-2 space-y-6">
                         <div class="mb-6 flex h-8 items-center md:h-10">
                             <Logo class="site-logo" />
@@ -333,14 +391,6 @@ const rights = footer.rights.replace(/©\s*\d{4}/, `© ${currentYear}`);
                                     {navbar.links.pricing}
                                 </a>
                             </li>
-                            <li>
-                                <a
-                                    class="text-sm text-on-surface-variant transition-colors hover:text-primary"
-                                    href={`/${lang}/proposals/`}
-                                >
-                                    {proposalsUi[lang].navLabel}
-                                </a>
-                            </li>
                             {lang === "es" && (
                                 <li>
                                     <a
@@ -369,6 +419,28 @@ const rights = footer.rights.replace(/©\s*\d{4}/, `© ${currentYear}`);
                                             href={item.href ?? "#"}
                                         >
                                             {item.label}
+                                        </a>
+                                    </li>
+                                ))
+                            }
+                        </ul>
+                    </div>
+
+                    <div class="col-span-2 space-y-6">
+                        <p
+                            class="text-xs font-black uppercase tracking-widest text-white"
+                        >
+                            {guidesTitle[lang]}
+                        </p>
+                        <ul class="space-y-2.5">
+                            {
+                                guideLinks.map((link) => (
+                                    <li>
+                                        <a
+                                            class="text-sm text-on-surface-variant transition-colors hover:text-primary"
+                                            href={link.href}
+                                        >
+                                            {link.title}
                                         </a>
                                     </li>
                                 ))
@@ -429,6 +501,15 @@ const rights = footer.rights.replace(/©\s*\d{4}/, `© ${currentYear}`);
                 });
             });
 
+            document.querySelector("[data-theme-toggle]")?.addEventListener("click", () => {
+                const root = document.documentElement;
+                const theme = root.dataset.theme === "dark" ? "light" : "dark";
+                root.dataset.theme = theme;
+                try {
+                    localStorage.setItem("starlight-theme", theme);
+                } catch {}
+            });
+
             const observerOptions = { threshold: 0.1 };
             const observer = new IntersectionObserver((entries) => {
                 entries.forEach((entry) => {
@@ -468,7 +549,65 @@ const rights = footer.rights.replace(/©\s*\d{4}/, `© ${currentYear}`);
         list-style: none;
     }
 
+    /* The toggle shows the mode it switches to. */
+    :root[data-theme="light"] .theme-toggle .icon-sun,
+    :root[data-theme="dark"] .theme-toggle .icon-moon {
+        display: none;
+    }
+
     .language-dropdown summary::-webkit-details-marker {
         display: none;
+    }
+</style>
+
+<style is:global>
+    /* Light chrome for pages with the theme toggle; dark is the base style. */
+    :root[data-theme="light"] body.adaptive-theme {
+        background-color: #effefb;
+        color: #0c1014;
+        color-scheme: light;
+    }
+
+    :root[data-theme="light"] .adaptive-theme > nav {
+        background-color: rgb(239 254 251 / 0.85);
+        border-color: rgb(12 16 20 / 0.08);
+    }
+
+    :root[data-theme="light"] .adaptive-theme > footer {
+        background-color: #e0f4f0;
+        border-color: rgb(12 16 20 / 0.08);
+    }
+
+    :root[data-theme="light"] .adaptive-theme :is(nav, footer) .text-on-surface-variant {
+        color: #4d5a58;
+    }
+
+    :root[data-theme="light"] .adaptive-theme :is(nav, footer) .text-white,
+    :root[data-theme="light"] .adaptive-theme :is(nav, footer) .hover\:text-white:hover {
+        color: #0c1014;
+    }
+
+    :root[data-theme="light"] .adaptive-theme :is(nav, footer) .hover\:text-primary:hover {
+        color: #007a6e;
+    }
+
+    :root[data-theme="light"] .adaptive-theme :is(nav, footer) :is(.border-white\/5, .border-white\/10) {
+        border-color: rgb(12 16 20 / 0.1);
+    }
+
+    :root[data-theme="light"] .adaptive-theme :is(nav, footer) .bg-white\/5 {
+        background-color: #ffffff;
+    }
+
+    :root[data-theme="light"] .adaptive-theme nav .text-white\/70 {
+        color: #4d5a58;
+    }
+
+    :root[data-theme="light"] .adaptive-theme nav .bg-\[\#11161d\] {
+        background-color: #ffffff;
+    }
+
+    :root[data-theme="light"] .adaptive-theme .site-logo .cls-1 {
+        fill: #0c1014;
     }
 </style>

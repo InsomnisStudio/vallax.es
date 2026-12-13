@@ -1,0 +1,38 @@
+---
+// A real second-hand photo with the Vallax notification it would trigger.
+import { Image } from "astro:assets";
+import type { SeoPhoto } from "../../data/seo-photos";
+import type { Locale } from "../../i18n";
+
+interface Props {
+    photo: SeoPhoto;
+    lang: Locale;
+    now: string;
+    eager?: boolean;
+    class?: string;
+}
+
+const { photo, lang, now, eager = false, class: className } = Astro.props as Props;
+---
+
+<figure class:list={["relative aspect-[4/3] w-full overflow-hidden rounded-[2rem]", className]}>
+    <Image
+        src={photo.image}
+        alt={photo.item[lang]}
+        widths={[640, 960]}
+        sizes="(min-width: 1024px) 560px, 100vw"
+        loading={eager ? "eager" : "lazy"}
+        class="h-full w-full object-cover"
+        style={photo.position ? `object-position: ${photo.position}` : undefined}
+    />
+    <div class="noti absolute inset-x-3 top-3 flex items-center gap-3 rounded-2xl px-3.5 py-3 sm:inset-x-5 sm:top-5" aria-hidden="true">
+        <img src="/favicon-d.svg" alt="" class="h-9 w-9 shrink-0 rounded-[10px] bg-[#0C1014] p-1.5" />
+        <div class="min-w-0 flex-1">
+            <p class="flex justify-between gap-2 text-[11px] font-semibold uppercase tracking-wide text-black/45">
+                <span>Vallax · {photo.platform}</span><span class="normal-case tracking-normal">{now}</span>
+            </p>
+            <p class="truncate text-sm font-bold text-black">{photo.item[lang]}</p>
+            <p class="truncate text-sm text-black/70">{photo.price} · {photo.city}</p>
+        </div>
+    </div>
+</figure>

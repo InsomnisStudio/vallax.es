@@ -5,7 +5,7 @@ sidebar:
   order: 5
 ---
 
-**Points** are Vallax's in-app currency, redeemed in the **points shop**. Everything is in the **Invite and earn** section of the app.
+**Points** are Vallax's in-app currency, redeemed in the **points shop**. Everything is in **Profile → Invite and earn points**.
 
 Points **are not AI tokens**: they are different things, although you can also get tokens with points.
 
@@ -54,4 +54,4 @@ We notify you before redeemed days run out. When they end, your plan goes down a
 
 ## Activity
 
-In **Invite and earn** you can see your balance, how many friends you have invited and the **activity** history: redeemed codes, shop redemptions and points received.
+In **Invite and earn** you can see your balance, how many points you have earned this month (out of a maximum of 20), how many friends you have invited, how many have not created their first search yet and the **activity** history: redeemed codes, shop redemptions and points received.

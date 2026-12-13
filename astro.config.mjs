@@ -12,6 +12,17 @@ export default defineConfig({
     plugins: [tailwindcss()],
   },
 
+  // Removed pages (paid-ads landing, feature proposals): old links land on the home.
+  redirects: {
+    "/proposals": "/es/",
+    ...Object.fromEntries(
+      ["es", "en", "fr", "it", "pl"].flatMap((lang) => [
+        [`/${lang}/app`, `/${lang}/`],
+        [`/${lang}/proposals`, `/${lang}/`],
+      ]),
+    ),
+  },
+
   prefetch: {
     prefetchAll: true,
   },
@@ -25,10 +36,7 @@ export default defineConfig({
   },
 
   integrations: [
-    sitemap({
-      // Paid-ads landing pages are noindex.
-      filter: (page) => !/\/[a-z]{2}\/app\/$/.test(page),
-    }),
+    sitemap(),
     starlight({
       title: "Vallax",
       favicon: "/favicon.svg",

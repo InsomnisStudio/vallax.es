@@ -5,7 +5,7 @@ sidebar:
   order: 5
 ---
 
-**Punkty** to wewnętrzna waluta Vallax, którą wymieniasz w **sklepie punktów**. Wszystko znajdziesz w sekcji **Zaproś i zyskaj** w aplikacji.
+**Punkty** to wewnętrzna waluta Vallax, którą wymieniasz w **sklepie punktów**. Wszystko znajdziesz w **Perfil → Invita y gana puntos** (profil → zaproś i zdobywaj punkty).
 
 Punkty **to nie tokeny AI**: to dwie różne rzeczy, choć za punkty możesz też zdobyć tokeny.
 
@@ -13,12 +13,12 @@ Punkty **to nie tokeny AI**: to dwie różne rzeczy, choć za punkty możesz te�
 
 Dostajesz **1 punkt za każdego znajomego**, który użyje Twojego kodu i utworzy pierwsze wyszukiwanie.
 
-1. W **Zaproś i zyskaj → Zaproś** znajdziesz **swój kod**. Skopiuj go lub dotknij **Udostępnij kod**.
+1. W **Invita y gana → Invitar** (zaproś i zyskaj → zaproś) znajdziesz **swój kod**. Skopiuj go lub stuknij **Compartir código** (udostępnij kod).
 2. Znajomy pobiera Vallax i zakłada konto.
-3. W aplikacji znajomy przechodzi do **Zaproś i zyskaj → Zyskaj** i wpisuje Twój kod. Musi to zrobić w ciągu **pierwszych 2 dni** od założenia konta.
+3. W aplikacji znajomy przechodzi do **Invita y gana → Ganar** (zyskaj) i wpisuje Twój kod. Musi to zrobić w ciągu **pierwszych 2 dni** od założenia konta.
 4. Gdy znajomy utworzy **pierwsze wyszukiwanie**, dostajesz **1 punkt** i powiadomienie.
 
-> **Ważne:** link z zaproszeniem prowadzi tylko do pobrania aplikacji. **Sam w sobie się nie liczy**: znajomy musi wpisać kod w **Zaproś i zyskaj → Zyskaj**.
+> **Ważne:** link z zaproszeniem prowadzi tylko do pobrania aplikacji. **Sam w sobie się nie liczy**: znajomy musi wpisać kod w **Invita y gana → Ganar**.
 
 ### Warunki
 
@@ -54,4 +54,4 @@ Przed końcem wymienionych dni wyślemy Ci przypomnienie. Gdy się skończą, Tw
 
 ## Historia
 
-W **Zaproś i zyskaj** widzisz swoje saldo, liczbę zaproszonych znajomych i historię **operacji**: wykorzystane kody, wymiany w sklepie i otrzymane punkty.
+W **Invita y gana** widzisz swoje saldo, ile punktów zdobyłeś w tym miesiącu (z maksymalnie 20), ilu znajomych zaprosiłeś, ilu z nich nie utworzyło jeszcze pierwszego wyszukiwania i historię **operacji** (**Movimientos**): wykorzystane kody, wymiany w sklepie i otrzymane punkty.

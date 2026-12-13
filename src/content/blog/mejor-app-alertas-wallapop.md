@@ -14,9 +14,9 @@ faq:
   - question: "¿Existe un bot de alertas de Wallapop?"
     answer: "Sí. Hay bots de Telegram de código abierto que vigilan búsquedas de Wallapop, pero normalmente tienes que instalarlos y mantenerlos en un servidor propio. Vallax hace el mismo trabajo desde una app para iPhone y Android, sin configurar nada técnico."
   - question: "¿Vallax es gratis?"
-    answer: "Tiene un plan gratuito con 1 búsqueda activa en 1 plataforma. Plus cuesta 3,99 € al mes (5 búsquedas, todas las plataformas) y Pro 11,99 € al mes (50 búsquedas, regex y 25.000 tokens de IA al mes, con 7 días de prueba gratis). Todos los planes reciben los anuncios a la misma velocidad."
+    answer: "Tiene un plan gratuito con 2 búsquedas activas en las 4 plataformas y avisos 10 minutos después de publicarse el anuncio. Plus cuesta 3,99 € al mes (5 búsquedas y avisos al instante) y Pro 11,99 € al mes (búsquedas ilimitadas, regex y 25.000 tokens de IA al mes, con 7 días de prueba gratis)."
   - question: "¿Vallax funciona también con Vinted y Milanuncios?"
-    answer: "Sí. Vallax vigila Wallapop, Vinted, Milanuncios y Todocolección. En los planes Plus y Pro una misma búsqueda puede revisar las cuatro plataformas a la vez."
+    answer: "Sí. Vallax vigila Wallapop, Vinted, Milanuncios y Todocolección, y en cualquier plan una misma búsqueda puede revisar las cuatro plataformas a la vez."
   - question: "¿Es oficial Vallax?"
     answer: "No. Vallax es una app independiente y no está afiliada ni respaldada por Wallapop, Vinted, Milanuncios ni Todocolección."
 ---
@@ -68,9 +68,9 @@ Lo que la diferencia:
 - **Prueba antes de guardar.** Vallax te enseña qué anuncios de las últimas 24 horas habrían encajado y cuántos avisos al día recibirías.
 - **¿Cuánto cuesta?** Desde un aviso puedes calcular un precio de referencia con anuncios parecidos, útil para saber si es un chollo de verdad.
 
-**Limitaciones:** no es una app oficial de Wallapop. El plan gratuito permite una búsqueda activa en una plataforma; para vigilar varias cosas a la vez necesitas Plus o Pro. En Vinted la ubicación no se aplica porque la plataforma no ofrece una localización lo bastante precisa.
+**Limitaciones:** no es una app oficial de Wallapop. El plan gratuito permite 2 búsquedas activas, pero los avisos llegan 10 minutos después de publicarse el anuncio; para enterarte al instante o vigilar más cosas a la vez necesitas Plus o Pro. En Vinted la ubicación no se aplica porque la plataforma no ofrece una localización lo bastante precisa.
 
-Todos los planes reciben los anuncios a la misma velocidad. Pagar no te hace llegar antes; te da más búsquedas, más palabras clave e IA incluida. Tienes los detalles en [planes y tokens de IA](/es/docs/guides/plans/).
+Con Plus y Pro el aviso llega en cuanto se publica el anuncio, que es lo que marca la diferencia en las gangas que vuelan. Además tienes más búsquedas, más palabras clave y, en Pro, IA incluida. Tienes los detalles en [planes y tokens de IA](/es/docs/guides/plans/).
 
 ## ¿Cuál te conviene?
 

@@ -63,18 +63,23 @@ Vallax funciona con cualquier asistente que permita añadir conectores **MCP**, 
 ## Qué puede hacer el asistente
 
 - **Ver tus búsquedas** y explicarte qué vigila cada una.
-- **Crear búsquedas nuevas** con palabras clave, palabras a excluir, precio, plataformas y categoría.
+- **Crear búsquedas nuevas** con palabras clave, palabras a excluir, precio, plataformas, categoría y zona. También puede añadir vendedores, instrucciones para la IA y, en Pro, regex. Puede crear varias de una vez (hasta 20).
 - **Cambiar, pausar, reactivar o borrar** búsquedas.
 - **Buscar anuncios publicados ahora mismo** en Wallapop, Vinted y Todocolección.
 - **Decirte a cuánto se vende algo** de segunda mano antes de crear la búsqueda.
 - **Enseñarte tus últimos avisos.**
+- **Decirte tu plan, tu saldo de tokens y tus puntos**, y darte tu código de invitación.
 - **Responder dudas sobre Vallax**: planes, tokens de IA, puntos o límites.
 
 ## Límites
 
 Las búsquedas que crea el asistente cuentan igual que las que creas en la app, así que se aplican los mismos [límites de tu plan](/es/docs/guides/plans).
 
-Buscar anuncios en directo y consultar precios de mercado es **ilimitado en Plus y Pro**. En el plan **Gratis** tienes unas pocas consultas al día.
+Buscar anuncios en directo y consultar precios de mercado:
+
+- En el plan **Gratis** tienes **2 consultas al día**, entre búsquedas de anuncios y precios. Se renuevan a medianoche (hora de España) y las consultas que fallan no cuentan.
+- En **Plus y Pro** no hay límite diario.
+- En todos los planes, como protección, hay un máximo de **20 consultas cada 10 minutos**.
 
 ## Privacidad y desconexión
 

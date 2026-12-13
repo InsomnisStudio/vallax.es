@@ -1,13 +1,16 @@
-@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap");
 @import "tailwindcss";
 
 @theme {
-  --font-display: "Inter", sans-serif;
-  --font-body: "Inter", sans-serif;
+  /* Manrope everywhere, as in the app. */
+  --font-display: "Manrope", sans-serif;
+  --font-body: "Manrope", sans-serif;
+  --font-app: "Manrope", sans-serif;
   --color-primary: #07d9c4;
   --color-secondary: #e0e938;
   --color-background: #0c1014;
-  --color-on-primary: #003731;
+  /* The brand's off-black on teal fills, never white or a dark teal. */
+  --color-on-primary: #0c1014;
   --color-on-surface: #ffffff;
   --color-on-surface-variant: #bbcac6;
 }
@@ -53,287 +56,232 @@
       "opsz" 24;
     vertical-align: middle;
   }
-
-  .review-star {
-    font-variation-settings:
-      "FILL" 1,
-      "wght" 600,
-      "GRAD" 0,
-      "opsz" 24;
-  }
-
-  .glass-card {
-    background: rgba(255, 255, 255, 0.03);
-    backdrop-filter: blur(20px);
-    border: 1px solid rgba(255, 255, 255, 0.05);
-  }
-
-  .premium-border {
-    border: 1px solid rgba(7, 217, 196, 0.2);
-  }
-
-  .gradient-text {
-    background: linear-gradient(to right, #07d9c4, #e0e938);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-  }
-
-  .hero-glow {
-    background: radial-gradient(
-      circle at center,
-      rgba(7, 217, 196, 0.08) 0%,
-      transparent 70%
-    );
-  }
-
-  .screen-shadow {
-    box-shadow: 0 40px 80px -20px rgba(0, 0, 0, 0.8);
-  }
-
-  .seo-detail-hero,
-  .seo-solution-hero,
-  .seo-directory {
-    background:
-      linear-gradient(180deg, rgba(12, 16, 20, 0.72), #0c1014),
-      radial-gradient(circle at 80% 30%, rgba(7, 217, 196, 0.12), transparent 34%);
-  }
-
-  .seo-orbit {
-    position: absolute;
-    border: 1px solid rgba(255, 255, 255, 0.055);
-    border-radius: 999px;
-    pointer-events: none;
-  }
-
-  .seo-orbit-one {
-    width: min(70vw, 920px);
-    aspect-ratio: 1;
-    right: -28%;
-    top: -48%;
-  }
-
-  .seo-orbit-two {
-    width: min(48vw, 680px);
-    aspect-ratio: 1;
-    right: -15%;
-    top: -5%;
-    box-shadow:
-      0 0 0 80px rgba(255, 255, 255, 0.012),
-      0 0 0 160px rgba(255, 255, 255, 0.008);
-  }
-
-  .seo-radar {
-    position: absolute;
-    inset: 50% auto auto 50%;
-    width: min(92vw, 430px);
-    aspect-ratio: 1;
-    transform: translate(-50%, -50%);
-    border: 1px solid rgba(7, 217, 196, 0.18);
-    border-radius: 999px;
-  }
-
-  .seo-radar::before,
-  .seo-radar::after,
-  .seo-radar span {
-    content: "";
-    position: absolute;
-    inset: 50%;
-    border: 1px solid rgba(7, 217, 196, 0.11);
-    border-radius: 999px;
-    transform: translate(-50%, -50%);
-  }
-
-  .seo-radar::before {
-    width: 72%;
-    height: 72%;
-  }
-
-  .seo-radar::after {
-    width: 42%;
-    height: 42%;
-  }
-
-  .seo-radar span:nth-child(1) {
-    width: 7px;
-    height: 7px;
-    border: 0;
-    background: #07d9c4;
-    box-shadow: 0 0 22px 7px rgba(7, 217, 196, 0.28);
-  }
-
-  .seo-radar span:nth-child(2) {
-    width: 11px;
-    height: 11px;
-    inset: 20% auto auto 76%;
-    border: 0;
-    background: #e0e938;
-    box-shadow: 0 0 20px rgba(224, 233, 56, 0.5);
-  }
-
-  .seo-radar span:nth-child(3) {
-    width: 32%;
-    height: 1px;
-    inset: 50% auto auto 50%;
-    border: 0;
-    border-radius: 0;
-    background: linear-gradient(90deg, #07d9c4, transparent);
-    transform-origin: left center;
-    animation: seo-radar-sweep 5s linear infinite;
-  }
-
-  .seo-notification {
-    margin-inline: auto;
-    width: min(90%, 360px);
-    padding: 1.5rem;
-    border: 1px solid rgba(255, 255, 255, 0.13);
-    border-radius: 1.6rem;
-    background: rgba(17, 23, 29, 0.82);
-    box-shadow: 0 30px 90px rgba(0, 0, 0, 0.52);
-    backdrop-filter: blur(24px);
-  }
-
-  .seo-cta-stripe {
-    background:
-      radial-gradient(circle at 86% 20%, rgba(255, 255, 255, 0.22), transparent 22%),
-      #07d9c4;
-  }
-
-  .seo-solution-grid {
-    position: absolute;
-    inset: 0;
-    opacity: 0.2;
-    background-image:
-      linear-gradient(rgba(255, 255, 255, 0.07) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(255, 255, 255, 0.07) 1px, transparent 1px);
-    background-size: 72px 72px;
-    mask-image: linear-gradient(to bottom right, transparent 5%, #000 45%, transparent 90%);
-  }
-
-  @keyframes seo-radar-sweep {
-    to {
-      transform: rotate(360deg);
-    }
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .seo-radar span:nth-child(3) {
-      animation: none;
-    }
-  }
-
-  .blog-index-hero {
-    background:
-      radial-gradient(circle at 82% 25%, rgba(7, 217, 196, 0.14), transparent 28%),
-      linear-gradient(135deg, #0c1014 35%, #10191c 100%);
-  }
-
-  .blog-grid-glow {
-    position: absolute;
-    inset: 0;
-    opacity: 0.18;
-    background-image:
-      linear-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(255, 255, 255, 0.08) 1px, transparent 1px);
-    background-size: 64px 64px;
-    mask-image: linear-gradient(110deg, transparent 12%, #000 62%, transparent 100%);
-  }
-
-  .blog-prose {
-    color: rgba(255, 255, 255, 0.72);
-    font-size: 1.0625rem;
-    line-height: 1.85;
-  }
-
-  .blog-prose > :first-child {
-    margin-top: 0;
-    color: rgba(255, 255, 255, 0.9);
-    font-size: 1.25rem;
-    line-height: 1.7;
-  }
-
-  .blog-prose h2 {
-    margin: 4.5rem 0 1.5rem;
-    color: #fff;
-    font-size: clamp(1.85rem, 4vw, 2.75rem);
-    font-weight: 900;
-    line-height: 1.12;
-    letter-spacing: -0.035em;
-  }
-
-  .blog-prose h3 {
-    margin: 2.75rem 0 1rem;
-    color: #fff;
-    font-size: 1.4rem;
-    font-weight: 800;
-  }
-
-  .blog-prose p,
-  .blog-prose table,
-  .blog-prose blockquote {
-    margin-block: 1.35rem;
-  }
-
-  .blog-prose a {
-    color: #07d9c4;
-    text-decoration: underline;
-    text-decoration-color: rgba(7, 217, 196, 0.4);
-    text-underline-offset: 0.24em;
-  }
-
-  .blog-prose a:hover {
-    text-decoration-color: #07d9c4;
-  }
-
-  .blog-prose table {
-    display: block;
-    width: 100%;
-    overflow-x: auto;
-    border-collapse: collapse;
-    font-size: 0.95rem;
-  }
-
-  .blog-prose th,
-  .blog-prose td {
-    min-width: 10rem;
-    padding: 1rem;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
-    text-align: left;
-  }
-
-  .blog-prose th {
-    color: #e0e938;
-    font-size: 0.72rem;
-    font-weight: 900;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-  }
-
-  .blog-prose blockquote {
-    padding: 1.2rem 1.5rem;
-    border-left: 3px solid #e0e938;
-    background: rgba(224, 233, 56, 0.06);
-    color: #fff;
-    font-weight: 700;
-  }
-
-  .blog-prose .blog-screenshot {
-    margin: 2.5rem auto;
-    max-width: 25rem;
-  }
-
-  .blog-prose .blog-screenshot img {
-    width: 100%;
-    border: 1px solid rgba(255, 255, 255, 0.12);
-    border-radius: 1.5rem;
-    box-shadow: 0 2rem 5rem rgba(0, 0, 0, 0.35);
-  }
-
-  .blog-prose .blog-screenshot figcaption {
-    margin-top: 0.8rem;
-    color: rgba(255, 255, 255, 0.42);
-    font-size: 0.8rem;
-    line-height: 1.5;
-    text-align: center;
-  }
-
 }
+
+/* Casual-audience pages (home, platform and use-case pages, blog): plain
+   surfaces, light by default, dark when the visitor picks it in the navbar.
+   Both follow the app's palette (flutter_vallax AppPalette). */
+.casual {
+  --bg: #0c1014;
+  --bg-alt: #11171f;
+  --text: #ffffff;
+  --muted: #a9b6b3;
+  --line: rgba(255, 255, 255, 0.08);
+  --line-strong: rgba(255, 255, 255, 0.14);
+  --accent-text: #07d9c4;
+  --logo: none;
+  background: var(--bg);
+  color: var(--text);
+}
+
+:root[data-theme="light"] .casual {
+  /* The brand book's "blanco roto", with white surfaces on it. */
+  --bg: #effefb;
+  --bg-alt: #ffffff;
+  --text: #0c1014;
+  --muted: #4d5a58;
+  --line: rgba(12, 16, 20, 0.08);
+  --line-strong: rgba(12, 16, 20, 0.14);
+  /* The teal darkened until it reads as text on white (4.5:1). */
+  --accent-text: #007a6e;
+  --logo: url(#logo-ink);
+}
+
+/* The app's buttons: a teal pill with off-black text for the main action,
+   an outlined one beside it. */
+.casual .pill {
+  display: inline-flex;
+  height: 3rem;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: 999px;
+  padding: 0 1.5rem;
+  font-weight: 700;
+  transition: transform 0.15s, filter 0.15s;
+}
+
+.casual .pill:active {
+  transform: scale(0.98);
+}
+
+.casual .pill-fill {
+  background: #07d9c4;
+  color: #0c1014;
+}
+
+.casual .pill-fill:hover {
+  filter: brightness(1.06);
+}
+
+.casual .pill-line {
+  border: 1px solid var(--line-strong);
+  color: var(--text);
+}
+
+.casual .pill-line:hover {
+  border-color: var(--accent-text);
+}
+
+.casual .muted {
+  color: var(--muted);
+}
+
+.casual .strong {
+  color: var(--text);
+}
+
+.casual .accent-text {
+  color: var(--accent-text);
+}
+
+.casual .alt {
+  background: var(--bg-alt);
+}
+
+.casual .line-y {
+  border-block: 1px solid var(--line);
+}
+
+.casual .line-t {
+  border-top: 1px solid var(--line);
+}
+
+.casual .line-b {
+  border-bottom: 1px solid var(--line);
+}
+
+.casual .logo {
+  filter: var(--logo);
+  opacity: 0.8;
+  transition: opacity 0.2s;
+}
+
+.casual .logo-link:hover .logo,
+.casual .logo-link:focus-visible .logo {
+  opacity: 1;
+}
+
+/* An app notification laid over a listing photo. */
+.casual .noti {
+  background: rgba(255, 255, 255, 0.86);
+  backdrop-filter: blur(16px);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
+}
+
+/* Blog post body, written in Markdown. */
+.casual .blog-prose {
+  color: var(--muted);
+  font-size: 1.0625rem;
+  line-height: 1.85;
+}
+
+.casual .blog-prose > :first-child {
+  margin-top: 0;
+  color: var(--text);
+  font-size: 1.25rem;
+  line-height: 1.7;
+}
+
+.casual .blog-prose h2 {
+  margin: 4rem 0 1.25rem;
+  color: var(--text);
+  font-family: var(--font-app);
+  font-size: clamp(1.6rem, 3.5vw, 2.25rem);
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+
+.casual .blog-prose h3 {
+  margin: 2.5rem 0 0.9rem;
+  color: var(--text);
+  font-family: var(--font-app);
+  font-size: 1.3rem;
+  font-weight: 700;
+}
+
+.casual .blog-prose strong {
+  color: var(--text);
+}
+
+.casual .blog-prose p,
+.casual .blog-prose ul,
+.casual .blog-prose ol,
+.casual .blog-prose table,
+.casual .blog-prose blockquote {
+  margin-block: 1.25rem;
+}
+
+.casual .blog-prose ul,
+.casual .blog-prose ol {
+  padding-left: 1.4rem;
+}
+
+.casual .blog-prose ul {
+  list-style: disc;
+}
+
+.casual .blog-prose ol {
+  list-style: decimal;
+}
+
+.casual .blog-prose li + li {
+  margin-top: 0.4rem;
+}
+
+.casual .blog-prose a {
+  color: var(--accent-text);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.casual .blog-prose table {
+  display: block;
+  width: 100%;
+  overflow-x: auto;
+  border-collapse: collapse;
+  font-size: 0.95rem;
+}
+
+.casual .blog-prose th,
+.casual .blog-prose td {
+  min-width: 10rem;
+  padding: 0.85rem 1rem;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+}
+
+.casual .blog-prose th {
+  color: var(--text);
+  font-weight: 700;
+}
+
+.casual .blog-prose blockquote {
+  padding: 1rem 1.25rem;
+  border-left: 3px solid #07d9c4;
+  border-radius: 0 1rem 1rem 0;
+  background: var(--bg-alt);
+  color: var(--text);
+  font-weight: 600;
+}
+
+.casual .blog-prose .blog-screenshot {
+  margin: 2.5rem auto;
+  max-width: 25rem;
+}
+
+.casual .blog-prose .blog-screenshot img {
+  width: 100%;
+  border: 1px solid var(--line);
+  border-radius: 1.5rem;
+}
+
+.casual .blog-prose .blog-screenshot figcaption {
+  margin-top: 0.8rem;
+  color: var(--muted);
+  font-size: 0.8rem;
+  line-height: 1.5;
+  text-align: center;
+}
+

@@ -9,6 +9,8 @@ Vallax es un servicio independiente desarrollado en España. No está afiliado n
 - Alertas de anuncios nuevos de Wallapop, Vinted, Milanuncios y Todocolección en una sola app.
 - Notificaciones push al momento en cuanto aparece un anuncio que cumple los filtros. Revisa anuncios nuevos, no listados antiguos.
 - Filtros: palabras clave (varias combinaciones alternativas), palabras a excluir, precio mínimo y máximo, ubicación y radio (Wallapop, Milanuncios y Todocolección), categoría, vendedores a seguir o excluir y elegir si se filtra por título, descripción o ambos. El plan Pro añade expresiones regulares.
+- Búsqueda escribiendo una frase: "carrito bugaboo en Madrid por menos de 200" y la IA crea la búsqueda (palabras, precio, zona, plataformas y categoría), sin gastar tokens. Las búsquedas guardadas también se pueden cambiar con una frase ("me llegan muchas fundas").
+- Filtros propios de Wallapop y Vinted (km, año, marca, estado, talla, color, material…), importados pegando el enlace de una búsqueda hecha en la plataforma.
 - Filtro de IA: una instrucción en lenguaje natural ("solo consolas completas con mando, sin cajas vacías") que la IA aplica a cada anuncio (texto, precio y hasta 10 fotos) antes de avisar.
 - Botón "¿Cuánto cuesta?": calcula un precio de referencia a partir de anuncios parecidos.
 - Vista previa de una búsqueda antes de guardarla: muestra los anuncios de las últimas 24 horas que habrían encajado y cuántos avisos al día generaría.
@@ -23,10 +25,9 @@ Vallax es un servicio independiente desarrollado en España. No está afiliado n
 
 ## Planes (precios en España, IVA incluido)
 
-- Gratis: 0 €. 1 búsqueda activa, 5 palabras clave, 1 plataforma por búsqueda.
-- Plus: 3,99 €/mes o 29,99 €/año. 5 búsquedas activas, 15 palabras clave, las 4 plataformas en cada búsqueda.
-- Pro: 11,99 €/mes o 99,99 €/año. 50 búsquedas, 50 palabras clave, regex y 25.000 tokens de IA al mes. Prueba gratuita de 7 días.
-- Todos los planes reciben los anuncios a la misma velocidad; ningún plan llega antes que otro.
+- Gratis: 0 €. 2 búsquedas activas, 5 palabras clave, las 4 plataformas en cada búsqueda. Avisos 10 minutos después de publicarse el anuncio.
+- Plus: 3,99 €/mes o 29,99 €/año. 5 búsquedas activas, 15 palabras clave, avisos al instante.
+- Pro: 11,99 €/mes o 99,99 €/año. búsquedas y palabras clave ilimitadas, avisos al instante, regex y 25.000 tokens de IA al mes. Prueba gratuita de 7 días.
 
 ## Descarga
 

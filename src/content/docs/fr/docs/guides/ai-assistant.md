@@ -7,7 +7,7 @@ sidebar:
 
 Vous pouvez connecter votre compte Vallax à **ChatGPT**, **Claude**, **Gemini**, **Grok** ou tout assistant compatible **MCP** et lui demander les choses avec vos propres mots, comme vous le demanderiez à une personne :
 
-- « Préviens-moi quand une Nintendo Switch Lite à moins de 90 € apparaît sur Vinted »
+- « Préviens-moi quand une Nintendo Switch Lite à moins de 90 € apparaît sur Wallapop »
 - « À combien se vend un iPhone 13 128 Go d'occasion ? »
 - « Quelles recherches ai-je actives ? »
 - « Mets en pause mes recherches de baskets »
@@ -50,7 +50,7 @@ C'est prêt. Dans une nouvelle conversation, appuyez sur **+ → Connecteurs** e
 
 Dans le chat, activez Vallax avec le bouton **+** si ChatGPT ne l'utilise pas tout seul.
 
-> Les noms des menus peuvent varier légèrement selon votre version et votre forfait. Avec le forfait gratuit de Claude, vous pouvez ajouter un connecteur personnalisé.
+> Les noms des menus peuvent varier légèrement selon votre version et votre offre. Avec l'offre gratuite de Claude, vous pouvez ajouter un connecteur personnalisé.
 
 ## Connecter d'autres assistants (Gemini, Grok…)
 
@@ -63,18 +63,23 @@ Vallax fonctionne avec n'importe quel assistant qui permet d'ajouter des connect
 ## Ce que l'assistant peut faire
 
 - **Voir vos recherches** et vous expliquer ce que surveille chacune.
-- **Créer de nouvelles recherches** avec mots-clés, mots exclus, prix, plateformes et catégorie.
+- **Créer de nouvelles recherches** avec mots-clés, mots exclus, prix, plateformes, catégorie et zone. Il peut aussi ajouter des vendeurs, des instructions pour l'IA et, avec Pro, des regex. Il peut en créer plusieurs d'un coup (jusqu'à 20).
 - **Modifier, mettre en pause, réactiver ou supprimer** des recherches.
 - **Trouver des annonces publiées en ce moment** sur Wallapop, Vinted et Todocoleccion.
 - **Vous dire à combien se vend un article** d'occasion avant de créer la recherche.
 - **Vous montrer vos dernières notifications.**
-- **Répondre à vos questions sur Vallax** : forfaits, jetons IA, points ou limites.
+- **Vous indiquer votre plan, votre solde de tokens et vos points**, et vous donner votre code d'invitation.
+- **Répondre à vos questions sur Vallax** : plans, tokens IA, points ou limites.
 
 ## Limites
 
-Les recherches créées par l'assistant comptent comme celles que vous créez dans l'app : les mêmes [limites de votre forfait](/fr/docs/guides/plans) s'appliquent.
+Les recherches créées par l'assistant comptent comme celles que vous créez dans l'app : les mêmes [limites de votre plan](/fr/docs/guides/plans) s'appliquent.
 
-La recherche d'annonces en direct et les prix du marché sont **illimités en Plus et Pro**. Avec le forfait **Gratuit**, vous avez quelques consultations par jour.
+Recherche d'annonces en direct et consultation des prix du marché :
+
+- Avec le plan **Gratuit**, vous avez **2 consultations par jour**, recherches d'annonces et prix confondus. Elles se renouvellent à minuit (heure d'Espagne) et les consultations qui échouent ne comptent pas.
+- En **Plus et Pro**, il n'y a pas de limite quotidienne.
+- Sur tous les plans, par mesure de protection, il y a un maximum de **20 consultations toutes les 10 minutes**.
 
 ## Confidentialité et déconnexion
 

@@ -5,7 +5,7 @@ sidebar:
   order: 5
 ---
 
-Los **puntos** son una moneda interna de Vallax que se canjea en la **tienda de puntos**. Todo está en la sección **Invita y gana** de la app.
+Los **puntos** son una moneda interna de Vallax que se canjea en la **tienda de puntos**. Todo está en **Perfil → Invita y gana puntos**.
 
 Los puntos **no son tokens de IA**: son cosas distintas, aunque con puntos también puedes conseguir tokens.
 
@@ -54,4 +54,4 @@ Antes de que terminen unos días canjeados te avisaremos. Cuando acaben, tu plan
 
 ## Movimientos
 
-En **Invita y gana** puedes ver tu saldo, cuántos amigos has invitado y el historial de **movimientos**: códigos canjeados, canjes en la tienda y puntos recibidos.
+En **Invita y gana** puedes ver tu saldo, cuántos puntos llevas este mes (de un máximo de 20), cuántos amigos has invitado, cuántos todavía no han creado su primera búsqueda y el historial de **movimientos**: códigos canjeados, canjes en la tienda y puntos recibidos.

@@ -63,18 +63,23 @@ Vallax works with any assistant that lets you add **MCP** connectors, not just C
 ## What the assistant can do
 
 - **See your searches** and explain what each one watches.
-- **Create new searches** with keywords, excluded words, price, platforms and category.
+- **Create new searches** with keywords, excluded words, price, platforms, category and area. It can also add sellers, AI instructions and, on Pro, regex. It can create several at once (up to 20).
 - **Edit, pause, resume or delete** searches.
 - **Find listings published right now** on Wallapop, Vinted and Todocoleccion.
 - **Tell you what something sells for** second-hand before you create the search.
 - **Show you your latest notifications.**
+- **Tell you your plan, your token balance and your points**, and give you your invitation code.
 - **Answer questions about Vallax**: plans, AI tokens, points or limits.
 
 ## Limits
 
 Searches created by the assistant count the same as the ones you create in the app, so the same [plan limits](/en/docs/guides/plans) apply.
 
-Live listing searches and market prices are **unlimited on Plus and Pro**. On the **Free** plan you get a few per day.
+Finding live listings and checking market prices:
+
+- On the **Free** plan you get **2 checks a day**, counting both listing searches and price checks. They reset at midnight (Spain time), and checks that fail do not count.
+- On **Plus and Pro** there is no daily limit.
+- On every plan, as a safeguard, there is a maximum of **20 checks every 10 minutes**.
 
 ## Privacy and disconnecting
 

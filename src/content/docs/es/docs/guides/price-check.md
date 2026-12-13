@@ -28,11 +28,11 @@ Cada consulta usa **tokens de IA** según su coste real, y al terminar verás cu
 
 - Necesitas tener algo de saldo (más de **20 tokens**) para lanzar una consulta.
 - Está disponible en **cualquier plan**, también en Gratis, siempre que tengas tokens.
-- Si ya calculaste el precio de un aviso con la foto completa, volver a consultarlo no gasta tokens otra vez.
+- Si ya calculaste el precio de un aviso con la foto completa y encontró suficientes anuncios parecidos, volver a consultarlo no gasta tokens otra vez. Las consultas con un recorte siempre gastan tokens.
 
 Cómo conseguir tokens: [Planes y tokens de IA](/es/docs/guides/plans#tokens-de-ia).
 
 ## Ten en cuenta
 
 - Es una **estimación** a partir de anuncios publicados, no un precio garantizado.
-- Solo funciona sobre avisos que siguen existiendo. Si el aviso se ha borrado y solo queda la copia en tus favoritos, no se puede calcular.
+- Solo funciona sobre avisos que siguen existiendo. Los avisos se borran a las 24 horas: si solo queda la copia en tus favoritos, no se puede calcular.
