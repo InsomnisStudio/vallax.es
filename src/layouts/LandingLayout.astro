@@ -227,6 +227,14 @@ const rights = footer.rights.replace(/©\s*\d{4}/, `© ${currentYear}`);
                     {lang === "es" && (
                         <a
                             class="text-sm font-semibold text-on-surface-variant transition-colors hover:text-primary"
+                            href="/es/segunda-mano/"
+                        >
+                            Precios
+                        </a>
+                    )}
+                    {lang === "es" && (
+                        <a
+                            class="text-sm font-semibold text-on-surface-variant transition-colors hover:text-primary"
                             href="/es/blog/"
                         >
                             Blog
@@ -391,6 +399,16 @@ const rights = footer.rights.replace(/©\s*\d{4}/, `© ${currentYear}`);
                                     {navbar.links.pricing}
                                 </a>
                             </li>
+                            {lang === "es" && (
+                                <li>
+                                    <a
+                                        class="text-sm text-on-surface-variant transition-colors hover:text-primary"
+                                        href="/es/segunda-mano/"
+                                    >
+                                        Precios de segunda mano
+                                    </a>
+                                </li>
+                            )}
                             {lang === "es" && (
                                 <li>
                                     <a

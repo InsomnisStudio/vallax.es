@@ -1,0 +1,248 @@
+---
+import LandingLayout from "../../../layouts/LandingLayout.astro";
+import StoreButtons from "../../../components/landing/StoreButtons.astro";
+import { translations } from "../../../i18n";
+import { goodPrice, priceGuides, pricesSampledAt, type PriceGuide } from "../../../data/price-guides";
+
+export function getStaticPaths() {
+    return priceGuides.map((guide) => ({ params: { slug: guide.slug }, props: { guide } }));
+}
+
+const { guide } = Astro.props as { guide: PriceGuide };
+const t = translations.es;
+const canonical = `https://vallax.es/es/segunda-mano/${guide.slug}/`;
+const euros = new Intl.NumberFormat("es-ES", { style: "currency", currency: "EUR", maximumFractionDigits: 0 });
+const sampledOn = new Intl.DateTimeFormat("es-ES", {
+    day: "numeric",
+    month: "long",
+    year: "numeric",
+    timeZone: "Europe/Madrid",
+}).format(pricesSampledAt);
+const monthYear = new Intl.DateTimeFormat("es-ES", { month: "long", year: "numeric", timeZone: "Europe/Madrid" }).format(pricesSampledAt);
+const listings = guide.variants.reduce((sum, variant) => sum + variant.listings, 0);
+const headline = guide.variants[guide.headline];
+const headlineGood = goodPrice(headline);
+const related = priceGuides.filter((other) => other.slug !== guide.slug);
+
+// The first questions are answered from the data, so they stay in sync with the table.
+const faq = [
+    {
+        question: guide.h1,
+        answer: `${guide.variants
+            .map((variant) => `${variant.name}: entre ${euros.format(variant.p25)} y ${euros.format(variant.p75)}`)
+            .join("; ")}. Son los precios que se piden en Wallapop, revisados el ${sampledOn}.`,
+    },
+    {
+        question: `¿Cuál es un buen precio para ${headline.name} de segunda mano?`,
+        answer: `Por debajo de ${euros.format(headlineGood)}. Solo una de cada cuatro se anuncia por menos.`,
+    },
+    ...guide.faq,
+];
+
+const structuredData: Record<string, unknown>[] = [
+    {
+        "@context": "https://schema.org",
+        "@type": "Article",
+        headline: guide.h1,
+        description: guide.description,
+        author: { "@type": "Organization", name: "Vallax" },
+        publisher: { "@type": "Organization", name: "Vallax", url: "https://vallax.es/es/" },
+        dateModified: pricesSampledAt.toISOString(),
+        mainEntityOfPage: canonical,
+    },
+    {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        itemListElement: [
+            { "@type": "ListItem", position: 1, name: "Vallax", item: "https://vallax.es/es/" },
+            { "@type": "ListItem", position: 2, name: "Precios de segunda mano", item: "https://vallax.es/es/segunda-mano/" },
+            { "@type": "ListItem", position: 3, name: guide.name, item: canonical },
+        ],
+    },
+    {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        mainEntity: faq.map((item) => ({
+            "@type": "Question",
+            name: item.question,
+            acceptedAnswer: { "@type": "Answer", text: item.answer },
+        })),
+    },
+];
+---
+
+<LandingLayout
+    lang="es"
+    seo={{ title: `${guide.seoTitle} (${monthYear})`, description: guide.description }}
+    navbar={t.navbar}
+    footer={t.footer}
+    structuredData={structuredData}
+    ogType="article"
+    modifiedAt={pricesSampledAt.toISOString()}
+    onlyCurrentLocale
+    adaptiveTheme
+>
+    <div class="casual">
+        <article>
+            <header class="mx-auto max-w-3xl px-6 pb-12 pt-32 md:px-0 lg:pt-40">
+                <nav class="muted text-sm font-semibold" aria-label="Ruta">
+                    <a href="/es/segunda-mano/" class="hover:underline">Precios de segunda mano</a>
+                    <span aria-hidden="true"> › </span>
+                    <span>{guide.name}</span>
+                </nav>
+                <h1 class="font-app mt-5 text-4xl font-extrabold leading-[1.1] tracking-tight sm:text-5xl">{guide.h1}</h1>
+                <p class="muted mt-5 text-lg leading-relaxed sm:text-xl">{guide.intro}</p>
+
+                <p class="mt-10 flex flex-wrap items-baseline gap-x-4 gap-y-1">
+                    <span class="font-app text-5xl font-extrabold tracking-tight tabular-nums sm:text-6xl">{euros.format(headline.median)}</span>
+                    <span class="muted text-lg">{guide.headlineLabel}</span>
+                </p>
+                <p class="muted mt-3 text-sm">
+                    <time datetime={pricesSampledAt.toISOString()}>Actualizado el {sampledOn}</time> · {listings} anuncios de Wallapop revisados
+                </p>
+            </header>
+
+            <section class="mx-auto max-w-3xl px-6 md:px-0" aria-labelledby="prices">
+                <h2 id="prices" class="font-app text-2xl font-extrabold tracking-tight sm:text-3xl">Precios por modelo</h2>
+                <div class="price-table mt-6">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th scope="col">Modelo</th>
+                                <th scope="col" class="num">Lo normal</th>
+                                <th scope="col" class="num">Buen precio</th>
+                                <th scope="col" class="num">Anuncios</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {guide.variants.map((variant) => (
+                                <tr>
+                                    <th scope="row">
+                                        {variant.name}
+                                        {variant.note && <span class="muted block text-sm font-normal">{variant.note}</span>}
+                                    </th>
+                                    <td class="num">{euros.format(variant.p25)}–{euros.format(variant.p75)}</td>
+                                    <td class="num accent-text">menos de {euros.format(goodPrice(variant))}</td>
+                                    <td class="num muted">{variant.listings}</td>
+                                </tr>
+                            ))}
+                        </tbody>
+                    </table>
+                </div>
+                <p class="muted mt-5 text-sm leading-relaxed">
+                    «Lo normal» es la franja en la que se anuncia la mitad de las unidades; «buen precio», lo que solo pide una de cada cuatro. Son precios de anuncio: con una oferta razonable, muchas veces se cierra por algo menos. Dejamos fuera las búsquedas («busco…»), las averiadas, los accesorios sueltos y los precios sin sentido.
+                </p>
+            </section>
+
+            <section class="alt mt-16 py-16">
+                <div class="mx-auto flex max-w-3xl flex-col gap-6 px-6 md:px-0">
+                    <h2 class="font-app text-2xl font-extrabold tracking-tight sm:text-3xl">
+                        Que no se te escape una por menos de {euros.format(headlineGood)}
+                    </h2>
+                    <p class="muted text-lg leading-relaxed">
+                        Crea una búsqueda de «{guide.alertSearch}» con precio máximo de {euros.format(headlineGood)} y Vallax te avisa en cuanto se publique una en Wallapop, Vinted, Milanuncios o Todocolección. Es gratis.
+                    </p>
+                    <StoreButtons lang="es" />
+                </div>
+            </section>
+
+            <section class="mx-auto grid max-w-3xl grid-cols-1 gap-12 px-6 py-16 md:grid-cols-2 md:px-0">
+                <div>
+                    <h2 class="font-app text-xl font-extrabold tracking-tight">Antes de pagar</h2>
+                    <ul class="tips mt-4">
+                        {guide.checks.map((check) => <li>{check}</li>)}
+                    </ul>
+                </div>
+                <div>
+                    <h2 class="font-app text-xl font-extrabold tracking-tight">Señales de alarma</h2>
+                    <ul class="tips mt-4">
+                        {guide.warnings.map((warning) => <li>{warning}</li>)}
+                    </ul>
+                    <a href="/es/blog/estafas-wallapop/" class="accent-text mt-5 inline-flex items-center gap-1 text-sm font-semibold hover:underline">
+                        Las estafas más comunes en Wallapop
+                        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+                    </a>
+                </div>
+            </section>
+
+            <section class="blog-prose mx-auto max-w-3xl px-6 pb-8 md:px-0">
+                <h2>Preguntas frecuentes</h2>
+                {faq.map((item) => (
+                    <>
+                        <h3>{item.question}</h3>
+                        <p>{item.answer}</p>
+                    </>
+                ))}
+            </section>
+        </article>
+
+        <section class="mx-auto max-w-3xl px-6 py-16 md:px-0">
+            <h2 class="font-app text-xl font-bold">Más precios de segunda mano</h2>
+            <ul class="line-t mt-4">
+                {related.map((other) => (
+                    <li class="line-b">
+                        <a href={`/es/segunda-mano/${other.slug}/`} class="group flex items-center justify-between gap-6 py-5">
+                            <span class="font-semibold group-hover:underline">{other.name} de segunda mano</span>
+                            <span class="muted tabular-nums">desde {euros.format(goodPrice(other.variants[other.headline]))}</span>
+                        </a>
+                    </li>
+                ))}
+            </ul>
+            <p class="muted mt-10 text-xs leading-relaxed">
+                Vallax es un servicio independiente. No está afiliado, patrocinado ni avalado por Wallapop, Vinted, Milanuncios, Todocolección ni por los fabricantes citados. Son marcas registradas de sus respectivos titulares y se citan únicamente con fines descriptivos.
+            </p>
+        </section>
+    </div>
+</LandingLayout>
+
+<style>
+    .price-table {
+        overflow-x: auto;
+        border-top: 2px solid var(--text);
+    }
+
+    .price-table table {
+        width: 100%;
+        min-width: 32rem;
+        border-collapse: collapse;
+    }
+
+    .price-table th,
+    .price-table td {
+        padding: 1rem 1rem 1rem 0;
+        border-bottom: 1px solid var(--line);
+        text-align: left;
+        vertical-align: top;
+    }
+
+    .price-table thead th {
+        color: var(--muted);
+        font-size: 0.75rem;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+    }
+
+    .price-table tbody th {
+        font-weight: 700;
+    }
+
+    .price-table .num {
+        text-align: right;
+        font-variant-numeric: tabular-nums;
+        white-space: nowrap;
+    }
+
+    .price-table tbody td.num {
+        font-weight: 600;
+    }
+
+    .tips {
+        display: grid;
+        gap: 0.75rem;
+        padding-left: 1.2rem;
+        list-style: disc;
+        color: var(--muted);
+        line-height: 1.6;
+    }
+</style>

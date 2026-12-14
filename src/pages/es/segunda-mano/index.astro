@@ -1,0 +1,62 @@
+---
+import LandingLayout from "../../../layouts/LandingLayout.astro";
+import { translations } from "../../../i18n";
+import { goodPrice, priceGuides, pricesSampledAt } from "../../../data/price-guides";
+
+const t = translations.es;
+const euros = new Intl.NumberFormat("es-ES", { style: "currency", currency: "EUR", maximumFractionDigits: 0 });
+const sampledOn = new Intl.DateTimeFormat("es-ES", {
+    day: "numeric",
+    month: "long",
+    year: "numeric",
+    timeZone: "Europe/Madrid",
+}).format(pricesSampledAt);
+const seo = {
+    title: "Precios de segunda mano: cuánto pagar por lo que buscas | Vallax",
+    description:
+        "Lo que se pide de verdad en Wallapop por consolas, móviles, bicis eléctricas y muebles de segunda mano, y a partir de qué precio es un chollo.",
+};
+---
+
+<LandingLayout
+    lang="es"
+    seo={seo}
+    navbar={t.navbar}
+    footer={t.footer}
+    modifiedAt={pricesSampledAt.toISOString()}
+    onlyCurrentLocale
+    adaptiveTheme
+>
+    <div class="casual">
+        <section class="mx-auto max-w-3xl px-6 pb-12 pt-32 md:px-0 lg:pt-40">
+            <h1 class="font-app text-4xl font-extrabold leading-[1.08] tracking-tight sm:text-5xl">
+                Cuánto pagar <span class="accent-text">de segunda mano</span>
+            </h1>
+            <p class="muted mt-5 text-lg leading-relaxed sm:text-xl">
+                Lo que se pide de verdad por lo más buscado de segunda mano y a partir de qué precio merece la pena darse prisa. Lo sacamos de anuncios reales y lo actualizamos cada mes.
+            </p>
+            <p class="muted mt-4 text-sm"><time datetime={pricesSampledAt.toISOString()}>Actualizado el {sampledOn}</time></p>
+        </section>
+
+        <section class="mx-auto max-w-3xl px-6 pb-24 md:px-0">
+            <ul class="line-t">
+                {priceGuides.map((guide) => {
+                    const headline = guide.variants[guide.headline];
+                    return (
+                        <li class="line-b">
+                            <a href={`/es/segunda-mano/${guide.slug}/`} class="group grid grid-cols-[1fr_auto] items-baseline gap-x-6 gap-y-1 py-6">
+                                <span class="font-app text-xl font-extrabold tracking-tight group-hover:underline">{guide.name}</span>
+                                <span class="font-app text-xl font-extrabold tabular-nums">{euros.format(headline.median)}</span>
+                                <span class="muted text-sm">media de {headline.name}</span>
+                                <span class="accent-text text-sm font-semibold tabular-nums">buen precio: menos de {euros.format(goodPrice(headline))}</span>
+                            </a>
+                        </li>
+                    );
+                })}
+            </ul>
+            <p class="muted mt-6 text-sm leading-relaxed">
+                Dentro de cada producto tienes todos los modelos, qué revisar antes de pagar y las señales de alarma.
+            </p>
+        </section>
+    </div>
+</LandingLayout>

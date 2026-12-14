@@ -3,7 +3,7 @@ title: "Cómo conseguir una PS5 barata de segunda mano en 2026"
 description: "Precios reales de PS5 Slim y Pro de segunda mano y una alerta de Vallax paso a paso para filtrar consolas baratas en Wallapop y Vinted sin perder oportunidades."
 excerpt: "Precios de referencia para PS5 Slim y Pro, la alerta exacta que usaríamos en Vallax y las señales que hacen descartar un anuncio."
 publishedAt: 2026-08-13T09:00:00+02:00
-modifiedAt: 2026-08-13T16:00:00+02:00
+modifiedAt: 2026-12-14T12:00:00+01:00
 image: "/images/blog/ps5.webp"
 imageAlt: "Consola PlayStation 5 con un mando sobre su carcasa blanca"
 imageCredit: "Kerde Severin / Pexels"
@@ -13,6 +13,8 @@ ctaHref: "/es/#download-app"
 ---
 
 El objetivo no es encontrar cualquier PS5 Slim de segunda mano, sino detectar una que sea una ganga de verdad. Cuando alguien publica una consola completa bastante por debajo de su precio habitual, el anuncio puede volar en cuestión de minutos.
+
+> Actualización de diciembre de 2026: los precios de la PS5 de segunda mano casi se han duplicado desde agosto. Consulta los [precios actuales de la PS5 de segunda mano](/es/segunda-mano/ps5/) antes de fijar el máximo de tu alerta.
 
 La configuración que usamos aquí está pensada para llegar a tiempo: Vallax avisa de consolas especialmente baratas y quita de en medio buena parte de los juegos, mandos y accesorios que no nos interesan.
 
