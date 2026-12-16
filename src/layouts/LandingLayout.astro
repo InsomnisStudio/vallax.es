@@ -81,6 +81,14 @@ const xDefault = isLocalizedPath
     : canonical;
 const homeHref = `/${lang}/`;
 const christmas = isChristmasLive();
+const docsLabel: Record<Locale, string> = {
+    es: "Ayuda",
+    en: "Help",
+    fr: "Aide",
+    it: "Aiuto",
+    pl: "Pomoc",
+};
+const docsHref = `/${lang}/docs/`;
 const guidesTitle: Record<Locale, string> = {
     es: "Guías",
     en: "Guides",
@@ -223,6 +231,12 @@ const rights = footer.rights.replace(/©\s*\d{4}/, `© ${currentYear}`);
                         href={`${homeHref}#community`}
                     >
                         {navbar.links.community}
+                    </a>
+                    <a
+                        class="text-sm font-semibold text-on-surface-variant transition-colors hover:text-primary"
+                        href={docsHref}
+                    >
+                        {docsLabel[lang]}
                     </a>
                     {lang === "es" && (
                         <a
@@ -397,6 +411,14 @@ const rights = footer.rights.replace(/©\s*\d{4}/, `© ${currentYear}`);
                                     href={`${homeHref}#pricing`}
                                 >
                                     {navbar.links.pricing}
+                                </a>
+                            </li>
+                            <li>
+                                <a
+                                    class="text-sm text-on-surface-variant transition-colors hover:text-primary"
+                                    href={docsHref}
+                                >
+                                    {docsLabel[lang]}
                                 </a>
                             </li>
                             {lang === "es" && (
