@@ -1,64 +1,43 @@
 ---
-title: Limites et pauses de sécurité
-description: Comprenez pourquoi une recherche peut cesser de vous avertir ou disparaître.
+title: Problèmes et limites
+description: Que faire si vous ne recevez pas d'alertes, si une recherche a été mise en pause ou a disparu.
 sidebar:
-  order: 6
+  order: 10
 ---
 
-Il y a un point important à bien comprendre : Vallax applique des limites de sécurité pour éviter que votre compte génère trop de notifications en très peu de temps.
+## Je ne reçois pas d'alertes
 
-Ce n'est pas un bug. C'est une protection pour éviter les comportements anormaux et garder le système stable. Ces limites sont **les mêmes pour tous les plans**.
+- **Vérifiez les notifications.** Elles doivent être autorisées pour Vallax dans les réglages du téléphone.
+- **Vérifiez que la recherche est active** dans l'onglet **Recherches**.
+- **Testez la recherche :** touchez **⋮ → Tester la recherche** pour voir ce qu'elle aurait trouvé ces dernières 24 heures. Si rien ne s'affiche, la recherche est peut-être trop stricte, ou rien n'a été publié.
+- **Avec le forfait Gratuit**, les alertes arrivent 10 minutes après la publication.
 
-## Limite globale de notifications
+## Mes recherches ont été désactivées
 
-Votre compte a une limite globale de **240 annonces trouvées par minute**, entre toutes vos recherches. Toutes les annonces qui correspondent à vos filtres comptent, y compris celles que l'IA écarte ensuite.
+Vallax a des limites de sécurité, les mêmes pour tous les forfaits, pour qu'une recherche trop large ne vous inonde pas :
 
-Si elles dépassent cette limite ensemble, Vallax **désactive toutes vos recherches** et vous envoie une notification. Ensuite :
+| Ce qui s'est passé | Ce qui est désactivé |
+|---|---|
+| Vos recherches trouvent plus de **240 annonces en une minute** | Toutes vos recherches |
+| L'IA doit vérifier plus de **20 annonces en une minute** | Vos recherches avec IA |
+| On ne peut pas envoyer d'alertes à votre téléphone (notifications désactivées, app désinstallée…) | Toutes vos recherches |
 
-- Les recherches **ne se réactivent pas seules** : vous devez les réactiver vous-même depuis l'onglet **Búsquedas** (« Recherches »).
-- Pendant **1 minute** après la coupure, vous ne recevrez pas de notifications, même si vous les réactivez.
+On vous prévient quand ça arrive. Pour les réutiliser, **réactivez-les vous-même** depuis **Recherches**. Si ça se reproduit, la recherche est trop large : ajoutez des mots, des mots à exclure ou un prix maximum.
 
-## Limite des recherches avec IA
+## C'est marqué « En pause à cause de votre forfait »
 
-Les recherches qui utilisent l'IA ont une limite globale plus stricte : **20 analyses par minute** entre toutes.
+Votre forfait actuel ne couvre pas cette recherche : vous avez plus de recherches qu'il n'en permet, ou elle utilise plus de mots ou des regex qu'il n'inclut pas. Modifiez-la pour qu'elle rentre ou [passez à un forfait supérieur](/fr/docs/guides/plans#si-vous-passez-à-un-forfait-inférieur).
 
-Si l'IA doit examiner plus de 20 annonces en une minute, Vallax **désactive toutes vos recherches qui utilisent l'IA**. Les autres recherches continuent de fonctionner. Pour les utiliser à nouveau, réactivez-les, de préférence après les avoir affinées pour que l'IA examine moins d'annonces.
+## Une recherche a disparu
 
-## En pause parce que les notifications n'arrivent pas
+Si une recherche passe **un mois sans alertes et sans que vous la modifiiez**, elle est supprimée et on vous prévient. C'est aussi le cas des recherches en pause. Pour la garder, modifiez-la : n'importe quel changement relance le mois.
 
-Si Vallax n'arrive à envoyer les notifications à aucun téléphone de votre compte (par exemple parce que vous avez désinstallé l'application ou désactivé les notifications), il **met en pause toutes vos recherches** et vous en avertit. Rouvrez l'application, vérifiez que les notifications sont autorisées et réactivez vos recherches.
+## Une alerte a disparu
 
-## En pause à cause de votre plan
+Les alertes durent **24 heures**. Gardez celles qui vous intéressent avec le **cœur** et vous les retrouverez dans **Favoris**.
 
-C'est différent des pauses de sécurité. Si une recherche est marquée **Pausada por tu plan** (« En pause à cause de votre plan »), votre plan actuel ne la couvre pas : vous avez plus de recherches actives que permis, ou elle utilise des regex, des mots-clés ou des plateformes au-delà de la limite.
+## Plus d'aide
 
-Vous pouvez la modifier pour qu'elle rentre dans le plan ou passer à un plan supérieur. Voir [Si vous changez pour un plan inférieur](/fr/docs/guides/plans#si-vous-changez-pour-un-plan-inférieur).
-
-## Recherches sans notification pendant un mois
-
-Si une recherche passe **30 jours sans trouver aucune annonce et sans que vous la modifiiez**, Vallax la supprime et vous envoie une notification. Cela inclut les recherches en pause, y compris celles **en pause à cause de votre plan**, car tant qu'elles sont en pause elles ne trouvent rien.
-
-Pour conserver une recherche qui ne génère plus de notifications depuis un moment, modifiez-la : toute modification remet le compteur du mois à zéro. Et si elle est supprimée, vous pouvez la recréer quand vous voulez.
-
-## Vos notifications durent 24 heures
-
-Les notifications sont supprimées de l'onglet **Avisos** (« Notifications ») au bout de 24 heures. Pour en garder une, marquez-la avec le **cœur** et vous la retrouverez dans **Favoritos** (« Favoris »).
-
-## Ce que cela signifie en pratique
-
-Si une recherche se déclenche trop souvent, elle est généralement trop large. Par exemple :
-
-- Des mots-clés très génériques.
-- Peu de filtres.
-- L'IA utilisée sur des recherches qui laissent encore passer trop d'annonces.
-
-## Recommandation
-
-Si une recherche se désactive souvent, rendez-la plus précise :
-
-- Affinez les **mots-clés**.
-- Ajoutez des **mots à ignorer** et un **prix maximum** pour réduire le bruit.
-- Regardez combien de **notifications par jour** le formulaire vous indique avant de l'enregistrer, ou utilisez **Probar búsqueda** (« Tester la recherche ») sur une recherche déjà enregistrée.
-- N'utilisez l'**IA** que quand c'est vraiment nécessaire.
-
-Plus une recherche est affinée, plus les notifications sont utiles et moins vous risquez d'atteindre ces limites.
+- **Restaurer un achat :** **Profil → Votre forfait → Restaurer l'achat**.
+- **Supprimer votre compte :** **Profil → Supprimer le compte**. C'est définitif.
+- **Toujours bloqué ?** Écrivez-nous dans le [groupe Telegram](https://t.me/vallax_group) ou à [vallaxdev@gmail.com](mailto:vallaxdev@gmail.com).

@@ -2,7 +2,8 @@
 title: Crea alertas con ChatGPT, Claude, Gemini o Grok
 description: Conecta tu cuenta de Vallax a tu asistente de IA y gestiona tus búsquedas hablando con él.
 sidebar:
-  order: 7
+  order: 6
+  label: Asistentes de IA
 ---
 
 Conecta Vallax a tu asistente de IA y pídele las cosas con tus palabras:

@@ -1,38 +1,31 @@
 ---
-title: Combien ça coûte ? Prix du marché avec l'IA
-description: Estimez à quel prix se vend un article à partir de la photo d'une notification.
+title: Combien ça vaut ?
+description: Découvrez à combien se vend un article à partir de la photo d'une alerte.
 sidebar:
-  order: 4
+  order: 5
 ---
 
-Vous recevez une notification et la question est toujours la même : **est-ce un bon prix ?** Le bouton **¿Cuánto cuesta?** (« Combien ça coûte ? ») vous aide à y répondre en moins d'une minute.
+Vous recevez une alerte et voulez savoir si c'est un **bon prix**. Le bouton **Combien ça vaut ?** vous le dit en moins d'une minute.
 
-## Comment ça marche
+## Comment l'utiliser
 
-1. Ouvrez une notification et appuyez sur **¿Cuánto cuesta?**
-2. **Recadrez l'article** sur la photo avec le doigt. S'il y a plusieurs objets sur l'image, recadrez seulement celui qui vous intéresse.
-3. Vallax cherche avec l'IA des **annonces similaires** sur Vinted et Todocoleccion. Cela peut prendre jusqu'à une minute.
+1. Ouvrez une alerte et touchez **Combien ça vaut ?**
+2. **Recadrez l'article** sur la photo avec le doigt.
+3. Vallax cherche des annonces similaires sur **Vinted** et **Todocoleccion**.
 
-## Ce qu'il vous montre
+## Ce qu'il vous dit
 
-- **Se vende por unos…** (« Se vend environ… ») Le prix de référence auquel cet article se vend.
-- **Te cuesta unos…** (« Vous coûte environ… ») Ce que l'annonce vous coûterait, protection acheteurs et livraison comprises. La livraison est approximative.
-- **Margen** (« Marge »). L'écart, en pourcentage, entre ce que l'article vous coûte et ce que vous pourriez en tirer en le revendant.
-- **Anuncios relevantes** (« Annonces pertinentes »). Les annonces utilisées pour calculer le prix. Vérifiez-les avant de décider.
+| | |
+|---|---|
+| **Se vend environ…** | Le prix auquel cet article se vend. |
+| **Il vous coûte environ…** | Ce que vous paieriez, avec la protection acheteur et la livraison approximative. |
+| **Marge** | Ce que vous pourriez gagner en le revendant. |
+| **Annonces pertinentes** | Les annonces utilisées pour le calcul. Vérifiez-les avant de décider. |
 
-S'il n'y a pas assez d'annonces similaires, Vallax vous le dit au lieu d'inventer un prix. Essayez de recadrer seulement l'article et relancez la recherche.
+S'il n'y a pas assez d'annonces similaires, il vous le dit au lieu d'inventer un prix. Essayez de recadrer uniquement l'article.
 
-## Tokens IA
+## Ce que ça coûte
 
-Chaque estimation consomme des **tokens IA** selon son coût réel ; à la fin, vous voyez combien elle a coûté et combien il vous en reste.
+Chaque estimation consomme des [jetons IA](/fr/docs/guides/ai-tokens) et il en faut plus de **20** pour la lancer. Ça marche avec tous les forfaits.
 
-- Il faut un peu de solde (plus de **20 tokens**) pour lancer une estimation.
-- C'est disponible sur **tous les plans**, y compris Gratuit, tant que vous avez des tokens.
-- Si vous avez déjà estimé le prix d'une notification avec la photo entière et que suffisamment d'annonces similaires ont été trouvées, la consulter à nouveau ne consomme pas de tokens. Les estimations faites avec un recadrage consomment toujours des tokens.
-
-Comment obtenir des tokens : [Plans et tokens IA](/fr/docs/guides/plans#tokens-ia).
-
-## À savoir
-
-- C'est une **estimation** basée sur des annonces publiées, pas un prix garanti.
-- Cela ne fonctionne que sur les notifications qui existent encore. Les notifications sont supprimées au bout de 24 heures : s'il ne reste que la copie dans vos favoris, le calcul est impossible.
+C'est une **estimation**, pas un prix garanti. Ça ne fonctionne que tant que l'alerte existe (24 heures).

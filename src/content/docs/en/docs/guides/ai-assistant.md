@@ -2,7 +2,8 @@
 title: Create alerts with ChatGPT, Claude, Gemini or Grok
 description: Connect your Vallax account to your AI assistant and manage your searches by talking to it.
 sidebar:
-  order: 7
+  order: 6
+  label: AI assistants
 ---
 
 Connect Vallax to your AI assistant and ask for things in your own words:

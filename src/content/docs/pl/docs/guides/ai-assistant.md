@@ -2,7 +2,8 @@
 title: Twórz alerty z ChatGPT, Claude, Gemini lub Grok
 description: Połącz konto Vallax ze swoim asystentem AI i zarządzaj wyszukiwaniami, rozmawiając z nim.
 sidebar:
-  order: 7
+  order: 6
+  label: Asystenci AI
 ---
 
 Połącz Vallax ze swoim asystentem AI i proś go o wszystko własnymi słowami:

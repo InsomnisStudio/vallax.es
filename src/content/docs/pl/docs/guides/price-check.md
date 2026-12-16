@@ -1,38 +1,31 @@
 ---
-title: Ile to kosztuje? Cena rynkowa z AI
+title: Ile to kosztuje?
 description: Sprawdź, za ile sprzedaje się przedmiot, na podstawie zdjęcia z powiadomienia.
 sidebar:
-  order: 4
+  order: 5
 ---
 
-Dostajesz powiadomienie i pytanie jest zawsze to samo: **czy to dobra cena?** Przycisk **¿Cuánto cuesta?** (ile to kosztuje?) pomaga odpowiedzieć w mniej niż minutę.
+Dostajesz powiadomienie i chcesz wiedzieć, czy to **dobra cena**. Przycisk **¿Cuánto cuesta?** (ile to kosztuje?) powie Ci to w niecałą minutę.
 
-## Jak to działa
+## Jak go używać
 
-1. Otwórz powiadomienie i stuknij **¿Cuánto cuesta?**
-2. **Zaznacz palcem** przedmiot na zdjęciu. Jeśli na zdjęciu jest kilka rzeczy, zaznacz tylko tę, która Cię interesuje.
-3. Vallax z pomocą AI szuka **podobnych ogłoszeń** w Vinted i Todocoleccion. Może to potrwać do minuty.
+1. Otwórz powiadomienie i kliknij **¿Cuánto cuesta?**
+2. **Zaznacz palcem** przedmiot na zdjęciu.
+3. Vallax szuka podobnych ogłoszeń na **Vinted** i **Todocoleccion**.
 
-## Co pokazuje
+## Co Ci pokaże
 
-- **Se vende por unos…** (sprzedaje się za około…) Orientacyjna cena, za jaką sprzedaje się ten przedmiot.
-- **Te cuesta unos…** (kosztuje Cię około…) Ile kosztowałoby Cię to ogłoszenie z ochroną kupującego i wysyłką. Koszt wysyłki jest przybliżony.
-- **Margen** (marża). Różnica procentowa między tym, ile Cię to kosztuje, a tym, ile możesz uzyskać przy odsprzedaży.
-- **Anuncios relevantes** (trafne ogłoszenia). Ogłoszenia użyte do obliczenia ceny. Przejrzyj je przed podjęciem decyzji.
+| | |
+|---|---|
+| **Se vende por unos…** | Cena, za jaką ten przedmiot się sprzedaje. |
+| **Te cuesta unos…** | Ile zapłacisz z ochroną kupującego i przybliżoną wysyłką. |
+| **Margen** | Ile możesz zarobić, jeśli go odsprzedasz. |
+| **Anuncios relevantes** | Ogłoszenia użyte do wyliczenia. Przejrzyj je przed decyzją. |
 
-Jeśli nie ma wystarczająco wielu podobnych ogłoszeń, Vallax powie Ci o tym zamiast wymyślać cenę. Spróbuj zaznaczyć tylko przedmiot i wyszukać ponownie.
+Jeśli nie ma wystarczająco podobnych ogłoszeń, powie Ci to zamiast wymyślać cenę. Spróbuj zaznaczyć sam przedmiot.
 
-## Tokeny AI
+## Ile to kosztuje
 
-Każde sprawdzenie zużywa **tokeny AI** według rzeczywistego kosztu; na końcu zobaczysz, ile zużyło i ile Ci zostało.
+Każde sprawdzenie zużywa [tokeny AI](/pl/docs/guides/ai-tokens), a do jego uruchomienia potrzebujesz ich ponad **20**. Działa w każdym planie.
 
-- Potrzebujesz trochę salda (ponad **20 tokenów**), żeby uruchomić sprawdzenie.
-- Funkcja jest dostępna w **każdym planie**, także Darmowym, o ile masz tokeny.
-- Jeśli już sprawdziłeś cenę powiadomienia na całym zdjęciu i znaleziono wystarczająco wiele podobnych ogłoszeń, ponowne sprawdzenie nie zużywa tokenów. Sprawdzenia z zaznaczonym fragmentem zdjęcia zawsze zużywają tokeny.
-
-Jak zdobyć tokeny: [Plany i tokeny AI](/pl/docs/guides/plans#tokeny-ai).
-
-## Pamiętaj
-
-- To **szacunek** na podstawie opublikowanych ogłoszeń, a nie gwarantowana cena.
-- Działa tylko dla powiadomień, które nadal istnieją. Powiadomienia są usuwane po 24 godzinach: jeśli została tylko kopia w ulubionych, nie da się obliczyć ceny.
+To **szacunek**, nie gwarantowana cena. Działa tylko, dopóki powiadomienie istnieje (24 godziny).

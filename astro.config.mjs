@@ -73,13 +73,35 @@ export default defineConfig({
         },
       ],
       sidebar: [
-        { slug: "docs/guides/start" },
-        { slug: "docs/guides/first-alert" },
-        { slug: "docs/guides/plans" },
-        { slug: "docs/guides/price-check" },
-        { slug: "docs/guides/points" },
-        { slug: "docs/guides/limits" },
-        { slug: "docs/guides/ai-assistant" },
+        {
+          label: "Primeros pasos",
+          translations: { en: "Get started", fr: "Premiers pas", it: "Primi passi", pl: "Pierwsze kroki" },
+          items: [{ slug: "docs/guides/start" }, { slug: "docs/guides/first-alert" }],
+        },
+        {
+          label: "Usar Vallax",
+          translations: { en: "Using Vallax", fr: "Utiliser Vallax", it: "Usare Vallax", pl: "Korzystanie z Vallax" },
+          items: [
+            { slug: "docs/guides/search-filters" },
+            { slug: "docs/guides/alerts" },
+            { slug: "docs/guides/price-check" },
+            { slug: "docs/guides/ai-assistant" },
+          ],
+        },
+        {
+          label: "Tu cuenta",
+          translations: { en: "Your account", fr: "Votre compte", it: "Il tuo account", pl: "Twoje konto" },
+          items: [
+            { slug: "docs/guides/plans" },
+            { slug: "docs/guides/ai-tokens" },
+            { slug: "docs/guides/points" },
+          ],
+        },
+        {
+          label: "Ayuda",
+          translations: { en: "Help", fr: "Aide", it: "Aiuto", pl: "Pomoc" },
+          items: [{ slug: "docs/guides/limits" }],
+        },
       ],
     }),
   ],

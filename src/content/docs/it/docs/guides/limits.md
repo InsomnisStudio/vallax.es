@@ -1,64 +1,43 @@
 ---
-title: Limiti e pause di sicurezza
-description: Capisci perché una ricerca può smettere di avvisarti o sparire.
+title: Problemi e limiti
+description: Cosa fare se non ti arrivano avvisi, se una ricerca è stata messa in pausa o è sparita.
 sidebar:
-  order: 6
+  order: 10
 ---
 
-C'è un punto importante da avere chiaro: Vallax ha alcuni limiti di sicurezza per impedire che il tuo account generi troppi avvisi in pochissimo tempo.
+## Non mi arrivano avvisi
 
-Non è un errore. È una protezione per evitare comportamenti anomali e mantenere stabile il sistema. Questi limiti sono **uguali per tutti i piani**.
+- **Controlla le notifiche.** Devono essere consentite per Vallax nelle impostazioni del telefono.
+- **Controlla che la ricerca sia attiva** nella scheda **Ricerche**.
+- **Prova la ricerca:** tocca **⋮ → Prova ricerca** per vedere cosa avrebbe trovato nelle ultime 24 ore. Se non esce niente, la ricerca potrebbe essere troppo rigida, o semplicemente non è stato pubblicato nulla.
+- **Con il piano Gratuito**, gli avvisi arrivano 10 minuti dopo la pubblicazione.
 
-## Limite globale di avvisi
+## Le mie ricerche sono state disattivate
 
-Il tuo account ha un limite globale di **240 annunci trovati al minuto**, tra tutte le tue ricerche. Contano tutti gli annunci che corrispondono ai tuoi filtri, anche quelli che l'IA scarta dopo.
+Vallax ha dei limiti di sicurezza, uguali per tutti i piani, perché una ricerca troppo ampia non ti sommerga:
 
-Se insieme superano il limite, Vallax **disattiva tutte le tue ricerche** e ti invia una notifica. A quel punto:
+| Cosa è successo | Cosa si disattiva |
+|---|---|
+| Le tue ricerche trovano più di **240 annunci in un minuto** | Tutte le tue ricerche |
+| L'IA deve controllare più di **20 annunci in un minuto** | Le tue ricerche con IA |
+| Non riusciamo a inviare avvisi al tuo telefono (notifiche disattivate, app disinstallata…) | Tutte le tue ricerche |
 
-- Le ricerche **non si riattivano da sole**: devi riattivarle tu dalla scheda **Búsquedas** (Ricerche).
-- Per **1 minuto** dopo il blocco non riceverai avvisi anche se le riattivi.
+Ti avvisiamo quando succede. Per usarle di nuovo, **riattivale tu** da **Ricerche**. Se ricapita, la ricerca è troppo ampia: aggiungi parole, parole da escludere o un prezzo massimo.
 
-## Limite delle ricerche con IA
+## C'è scritto «In pausa per il tuo piano»
 
-Le ricerche che usano l'IA hanno un limite globale più severo: **20 analisi al minuto** tra tutte.
+Il tuo piano attuale non copre quella ricerca: hai più ricerche di quante ne permetta, o usa più parole o regex di quante ne includa. Modificala perché rientri o [passa a un piano superiore](/it/docs/guides/plans#se-passi-a-un-piano-inferiore).
 
-Se l'IA deve controllare più di 20 annunci in un minuto, Vallax **disattiva tutte le tue ricerche che usano l'IA**. Le altre ricerche continuano a funzionare. Per usarle di nuovo, riattivale, meglio dopo averle rifinite perché l'IA controlli meno annunci.
+## È sparita una ricerca
 
-## In pausa perché gli avvisi non arrivano
+Se una ricerca passa **un mese senza avvisi e senza che tu la modifichi**, viene eliminata e ti avvisiamo. Vale anche per quelle in pausa. Per tenerla, modificala: qualsiasi cambiamento fa ripartire il mese.
 
-Se Vallax non riesce a inviare gli avvisi a nessun telefono del tuo account (per esempio perché hai disinstallato l'app o disattivato le notifiche), **mette in pausa tutte le tue ricerche** e te lo notifica. Riapri l'app, controlla che le notifiche siano consentite e riattivale.
+## È sparito un avviso
 
-## In pausa per il tuo piano
+Gli avvisi durano **24 ore**. Salva quelli che ti interessano con il **cuore** e li troverai in **Preferiti**.
 
-È diverso dalle pause di sicurezza. Se vedi una ricerca segnata come **Pausada por tu plan** (In pausa per il tuo piano), il tuo piano attuale non la copre: hai più ricerche attive di quante ne permetta, oppure usa regex, parole chiave o piattaforme oltre il limite.
+## Altro aiuto
 
-Puoi modificarla perché rientri nel piano o passare a un piano superiore. È spiegato in [Se passi a un piano inferiore](/it/docs/guides/plans#se-passi-a-un-piano-inferiore).
-
-## Ricerche senza avvisi per un mese
-
-Se una ricerca passa **30 giorni senza trovare nessun annuncio e senza che tu la modifichi**, Vallax la elimina e ti invia una notifica. Questo vale anche per le ricerche in pausa, comprese quelle **in pausa per il tuo piano**, perché mentre sono in pausa non trovano nulla.
-
-Se vuoi conservare una ricerca che da tempo non dà avvisi, modificala: qualsiasi modifica fa ripartire il mese da zero. E se viene eliminata, puoi ricrearla quando vuoi.
-
-## I tuoi avvisi durano 24 ore
-
-Gli avvisi vengono eliminati dalla scheda **Avisos** (Avvisi) dopo 24 ore. Se vuoi conservarne qualcuno, segnalo con il **cuore** e lo troverai nei **Favoritos** (Preferiti).
-
-## Cosa significa in pratica
-
-Se una ricerca scatta troppo spesso, di solito è troppo ampia. Per esempio:
-
-- Parole chiave molto generiche.
-- Pochi filtri.
-- IA usata in ricerche che lasciano ancora passare troppi annunci.
-
-## Consiglio
-
-Se una ricerca viene disattivata spesso, la cosa migliore è renderla più precisa:
-
-- Affina le **parole chiave**.
-- Aggiungi **parole da ignorare** e un **prezzo massimo** per togliere rumore.
-- Guarda quanti **avvisi al giorno** ti indica il modulo prima di salvarla, oppure usa **Probar búsqueda** (Prova ricerca) su una ricerca già salvata.
-- Usa l'**IA** solo quando serve davvero.
-
-Più una ricerca è precisa, più utili saranno gli avvisi e meno probabile sarà raggiungere questi limiti.
+- **Ripristinare un acquisto:** **Profilo → Il tuo piano → Ripristina acquisto**.
+- **Eliminare l'account:** **Profilo → Elimina account**. È definitivo.
+- **Ancora niente?** Scrivici nel [gruppo Telegram](https://t.me/vallax_group) o a [vallaxdev@gmail.com](mailto:vallaxdev@gmail.com).

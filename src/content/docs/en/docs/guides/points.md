@@ -1,57 +1,39 @@
 ---
 title: Points and invitations
-description: Earn points by inviting friends and redeem them for days of Plus, Pro or AI tokens.
+description: Invite your friends, earn points and redeem them for days of Plus, Pro or AI tokens.
 sidebar:
-  order: 5
+  order: 9
 ---
 
-**Points** are Vallax's in-app currency, redeemed in the **points shop**. Everything is in **Profile → Invite and earn points**.
+Invite your friends and earn **points** to redeem for days of Plus, Pro or AI tokens. You'll find it in **Profile → Invite and earn points**.
 
-Points **are not AI tokens**: they are different things, although you can also get tokens with points.
+## Earn points
 
-## How to earn points
-
-You earn **1 point for every friend** who uses your code and creates their first search.
-
-1. In **Invite and earn → Invite** you will find **your code**. Copy it or tap **Share code**.
+1. In the **Invite** tab, share **your code**.
 2. Your friend downloads Vallax and creates an account.
-3. In the app, your friend goes to **Invite and earn → Earn** and enters your code. They must do it within their **first 2 days** after creating the account.
-4. When your friend creates their **first search**, you get **1 point** and a notification.
+3. Within their **first 2 days**, your friend enters your code in the **Earn** tab.
+4. When they create their **first search**, you earn **1 point**.
 
-> **Important:** the invitation link only leads to the app download. **It does not count on its own**: your friend must enter the code in **Invite and earn → Earn**.
+:::caution
+The link you share only leads to the app download. **Your friend has to enter your code in "Earn"** for it to count.
+:::
 
-### Conditions
+- Only **new accounts** count, from someone who hasn't used Vallax on that phone before.
+- You can earn up to **20 points a month**.
 
-- It must be a **new account** from someone who has never had a Vallax account, including from the same phone.
-- You cannot invite yourself or use the code from a phone where the inviter's account was already used.
-- You can earn at most **20 points from invitations per month**. Friends beyond that limit do not give a point.
-- Each friend gives a point **only once**, even if they later delete the search.
+## Redeem your points
 
-## Points shop
-
-| What you get | Cost |
+| What you get | Points |
 |---|---|
-| 7 days of Plus | 3 points |
-| 30 days of Plus | 10 points |
-| 7 days of Pro (no AI tokens) | 7 points |
-| 30 days of Pro + 25,000 AI tokens | 25 points |
-| 10,000 AI tokens | 15 points |
+| 7 days of Plus | 3 |
+| 30 days of Plus | 10 |
+| 7 days of Pro (no tokens) | 7 |
+| 30 days of Pro + 25,000 tokens | 25 |
+| 10,000 AI tokens | 15 |
 
-With just **3 friends** you can already redeem a week of Plus.
+With **3 friends** you already have a week of Plus.
 
-### Redemption rules
-
-- **7 days of Pro do not include tokens.** You get every Pro feature, but to use AI you need tokens from another source.
-- The **25,000 tokens** from 30 days of Pro expire when those days end.
-- The **10,000 tokens** from the shop work like a pack: they never expire.
-- You cannot redeem days of a plan **equal to or lower than the one you already pay for**. For example, if you subscribe to Pro you cannot redeem days of Plus. If you pay for Plus, you can redeem days of Pro.
-- Plan days cannot be redeemed during the Pro **free trial**.
-- Tokens can always be redeemed.
-- If you redeem days of Plus while Pro is active, the Plus days start counting when Pro ends. You lose nothing.
-- If you redeem several times, the days add up.
-
-We notify you before redeemed days run out. When they end, your plan goes down and the rules in [If you downgrade](/en/docs/guides/plans#if-you-downgrade) apply.
-
-## Activity
-
-In **Invite and earn** you can see your balance, how many points you have earned this month (out of a maximum of 20), how many friends you have invited, how many have not created their first search yet and the **activity** history: redeemed codes, shop redemptions and points received.
+- Days add up to the ones you already have.
+- You can't redeem a plan your subscription already includes, or redeem days during the free trial.
+- If you redeem Plus while on Pro, the Plus days start when Pro ends.
+- When the days run out, you go back to your previous plan. [What happens to your searches](/en/docs/guides/plans#if-you-downgrade).
