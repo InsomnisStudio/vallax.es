@@ -131,12 +131,21 @@ const rights = footer.rights.replace(/©\s*\d{4}/, `© ${currentYear}`);
         {adaptiveTheme && (
             // Before first paint, so a saved dark choice doesn't flash light.
             // Shares Starlight's key, so the docs and the site keep one choice.
+            // Like Starlight, anything but "light"/"dark" (its "auto") follows the OS.
             <script is:inline>
-                try {
-                    if (localStorage.getItem("starlight-theme") === "dark") {
-                        document.documentElement.dataset.theme = "dark";
-                    }
-                } catch {}
+                (() => {
+                    const system = matchMedia("(prefers-color-scheme: dark)");
+                    const apply = () => {
+                        let saved = null;
+                        try {
+                            saved = localStorage.getItem("starlight-theme");
+                        } catch {}
+                        document.documentElement.dataset.theme =
+                            saved === "light" || saved === "dark" ? saved : system.matches ? "dark" : "light";
+                    };
+                    apply();
+                    system.addEventListener("change", apply);
+                })();
             </script>
         )}
         <meta charset="UTF-8" />
