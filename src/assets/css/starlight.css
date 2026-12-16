@@ -42,3 +42,21 @@
   --sl-color-bg-nav: #effefb;
   --sl-color-bg-sidebar: #effefb;
 }
+
+/* Smaller hero logo on phones, so the title and buttons fit on screen.
+   :root and div raise specificity over Starlight's scoped hero styles. */
+@media (max-width: 50rem) {
+  :root .hero > div.hero-html.sl-flex {
+    width: min(40%, 9rem);
+  }
+}
+
+/* The logo <img> tags carry width="400"; keep them inside their box. */
+.hero > .hero-html > div {
+  width: 100%;
+}
+
+.hero > .hero-html img {
+  width: 100%;
+  height: auto;
+}
