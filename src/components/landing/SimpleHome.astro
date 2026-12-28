@@ -23,7 +23,6 @@ import Mesa from "../../images/everyday/mesa.jpg";
 import TelegramLogo from "../../images/telegram-logo.png";
 import StoreButtons from "./StoreButtons.astro";
 import { featuredReviews, reviewsUi } from "../../data/reviews";
-import { christmas, christmasCopy, isChristmasLive } from "../../data/christmas";
 import type { Locale, Translation } from "../../i18n";
 
 interface Props {
@@ -79,22 +78,12 @@ const logos = [
 // All of them: the page's FAQPage structured data lists every question.
 const faqs = t.faq.items;
 
-const xmas = isChristmasLive() ? christmasCopy[lang] : undefined;
-const percent = new Intl.NumberFormat(lang, { style: "percent" });
-const centimos = new Intl.NumberFormat(lang, { style: "currency", currency: "EUR", minimumFractionDigits: 2 });
 ---
 
 <div class="casual">
     <!-- Hero -->
     <section class="mx-auto grid max-w-7xl grid-cols-1 items-center gap-12 px-6 pb-20 pt-32 md:px-16 lg:grid-cols-2 lg:gap-16 lg:pt-40">
         <div>
-            {xmas && (
-                <a href="#pricing" class="xmas-pill mb-6 inline-flex items-center gap-2 rounded-full py-1.5 pl-2 pr-4 text-sm font-bold" data-xmas>
-                    <span class="material-symbols-outlined xmas-flake text-[20px]" aria-hidden="true">ac_unit</span>
-                    {xmas.heroPill}
-                    <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
-                </a>
-            )}
             <h1 class="font-app text-4xl font-extrabold leading-[1.08] tracking-tight sm:text-5xl lg:text-6xl">
                 {home.titleLead} <span class="accent-text">{home.titleAccent}</span>.
             </h1>
@@ -231,44 +220,18 @@ const centimos = new Intl.NumberFormat(lang, { style: "currency", currency: "EUR
         <div class="mx-auto max-w-7xl px-6 md:px-16">
             <h2 class="font-app text-3xl font-extrabold tracking-tight sm:text-4xl">{t.pricing.title}</h2>
             <p class="muted mt-4 max-w-2xl text-lg">{t.pricing.description}</p>
-            {xmas && (
-                <div class="xmas-strip mt-10 flex flex-col gap-3 rounded-2xl px-5 py-4 sm:flex-row sm:items-center sm:justify-between" data-xmas>
-                    <p class="flex items-start gap-3">
-                        <span class="material-symbols-outlined xmas-flake accent-text mt-0.5" aria-hidden="true">ac_unit</span>
-                        <span><strong class="font-app">{xmas.label}.</strong> {xmas.description}</span>
-                    </p>
-                    <p class="muted shrink-0 text-sm sm:pl-6" data-countdown={christmas.end} data-units={JSON.stringify(xmas.units)}>
-                        {xmas.countdown} <strong class="strong tabular-nums" data-countdown-value></strong>
-                    </p>
-                </div>
-            )}
             <div class="mt-12 grid grid-cols-1 md:grid-cols-3">
-                {t.pricing.plans.map((plan, index) => {
-                    const promo = xmas && christmas.firstMonth[plan.name];
-                    return (
+                {t.pricing.plans.map((plan, index) => (
                     <div class:list={["plan flex flex-col py-8 md:px-8 md:py-2", index === 0 && "md:pl-0"]}>
                         <p class="flex items-center gap-3">
                             <span class="font-app text-lg font-bold">{plan.name}</span>
-                            {promo && <span class="xmas-tag rounded-full px-2.5 py-0.5 text-xs font-bold" data-xmas>{percent.format(-0.5)}</span>}
                             {plan.badge && <span class="badge rounded-full px-2.5 py-0.5 text-xs font-bold">{plan.badge}</span>}
                         </p>
-                        {promo && (
-                            <div data-xmas>
-                                <p class="mt-3 flex flex-wrap items-baseline gap-x-2">
-                                    <span class="font-app text-4xl font-extrabold">{centimos.format(promo)}</span>
-                                    <s class="muted text-lg">{plan.price}</s>
-                                    <span class="muted">{xmas.firstMonth}</span>
-                                </p>
-                                <p class="muted mt-1 text-sm">{xmas.then.replace("{price}", plan.price)}</p>
-                            </div>
-                        )}
-                        <div hidden={Boolean(promo)} data-xmas-off={promo ? "" : undefined}>
-                            <p class="mt-3">
-                                <span class="font-app text-4xl font-extrabold">{plan.price}</span>
-                                {plan.period && <span class="muted ml-1">{plan.period}</span>}
-                            </p>
-                            {plan.annualPrice && <p class="muted mt-1 text-sm">{plan.annualPrice}</p>}
-                        </div>
+                        <p class="mt-3">
+                            <span class="font-app text-4xl font-extrabold">{plan.price}</span>
+                            {plan.period && <span class="muted ml-1">{plan.period}</span>}
+                        </p>
+                        {plan.annualPrice && <p class="muted mt-1 text-sm">{plan.annualPrice}</p>}
                         <p class="mt-4 font-semibold">{plan.description}</p>
                         <ul class="muted mb-6 mt-4 space-y-2 text-sm leading-relaxed">
                             {plan.features.map((feature) => (
@@ -282,8 +245,7 @@ const centimos = new Intl.NumberFormat(lang, { style: "currency", currency: "EUR
                             {plan.ctaLabel}
                         </a>
                     </div>
-                    );
-                })}
+                ))}
             </div>
         </div>
     </section>
@@ -372,30 +334,6 @@ const centimos = new Intl.NumberFormat(lang, { style: "currency", currency: "EUR
             slides[current].classList.add("is-on");
         }, 4200);
     }
-
-    // Christmas offer: live countdown, and back to regular prices once it ends.
-    const countdown = document.querySelector<HTMLElement>("[data-countdown]");
-    if (countdown) {
-        const end = new Date(countdown.dataset.countdown!).getTime();
-        const units = JSON.parse(countdown.dataset.units!);
-        const value = countdown.querySelector<HTMLElement>("[data-countdown-value]")!;
-        const pad = (n: number) => String(n).padStart(2, "0");
-        const tick = () => {
-            const left = end - Date.now();
-            if (left <= 0) {
-                document.querySelectorAll("[data-xmas]").forEach((el) => el.remove());
-                document.querySelectorAll<HTMLElement>("[data-xmas-off]").forEach((el) => (el.hidden = false));
-                return false;
-            }
-            const minutes = Math.floor(left / 60000);
-            const days = Math.floor(minutes / 1440);
-            value.textContent = `${days} ${units.d} ${pad(Math.floor(minutes / 60) % 24)} ${units.h} ${pad(minutes % 60)} ${units.m}`;
-            return true;
-        };
-        if (tick()) {
-            const timer = setInterval(() => tick() || clearInterval(timer), 30000);
-        }
-    }
 </script>
 
 <style>
@@ -426,38 +364,6 @@ const centimos = new Intl.NumberFormat(lang, { style: "currency", currency: "EUR
     .badge {
         background: #e0e938;
         color: #1d2000;
-    }
-
-    /* Christmas: the brand's yellow and teal. */
-    .xmas-pill {
-        background: #e0e938;
-        color: #1d2000;
-        transition: filter 0.15s;
-    }
-
-    .xmas-pill:hover {
-        filter: brightness(1.05);
-    }
-
-    .xmas-pill .xmas-flake {
-        display: inline-flex;
-        height: 1.75rem;
-        width: 1.75rem;
-        align-items: center;
-        justify-content: center;
-        border-radius: 999px;
-        background: #0c1014;
-        color: #07d9c4;
-    }
-
-    .xmas-strip {
-        background: color-mix(in srgb, #07d9c4 10%, transparent);
-        border: 1px solid color-mix(in srgb, #07d9c4 35%, transparent);
-    }
-
-    .xmas-tag {
-        background: #07d9c4;
-        color: #0c1014;
     }
 
     .quote {
